@@ -4450,7 +4450,7 @@ func _draw_entry_mark(o: Node2D, view: Rect2, place: Vector2) -> void:
 	var inner := view.grow(-78.0)
 	var at := place.clamp(inner.position, inner.end)
 	var dirn := (place - view.get_center()).normalized()
-	at = _clear_of_hud(at - view.position, dirn) + view.position
+	at = _clear_of_hud(at - view.position, dirn, 34.0) + view.position
 	var side := dirn.orthogonal()
 	var k := 1.0 if Access.reduce_motion() else 1.0 + 0.12 * sin(time_total * 8.0)
 	var red: Color = Pal.pick("bad", UI.RED)
@@ -4466,12 +4466,12 @@ func _draw_entry_mark(o: Node2D, view: Rect2, place: Vector2) -> void:
 	HudSkin.draw_sprite(o, "i_foe", Rect2(at - Vector2(h, h), Vector2(h, h) * 2.0))
 
 
-## An edge arrow under a plate or a button tells nothing: it slides in towards the middle until it is free.
-func _clear_of_hud(p: Vector2, dirn: Vector2) -> Vector2:
+## An edge arrow under a plate or a button tells nothing: it slides in towards the middle until it is free (`room`: it is that wide).
+func _clear_of_hud(p: Vector2, dirn: Vector2, room: float = 0.0) -> Vector2:
 	for i in 40:
 		var under := false
 		for r in _hud_rects:
-			if r.has_point(p):
+			if r.grow(room).has_point(p):
 				under = true
 				break
 		if not under:

@@ -14,7 +14,7 @@ func _initialize() -> void:
 	var saved_path: String = str(_save.path)
 	_save.path = "user://_touch_hud_test_save.json"
 	_save.d = _save._defaults()
-	for t in [test_ring, test_line_clear, test_glass]:
+	for t in [test_ring, test_line_clear, test_glass, test_words_in_3d]:
 		var before := _fail
 		await t.call()
 		print("%s  %s" % ["PASS" if _fail == before else "FAIL", t.get_method()])
@@ -148,3 +148,38 @@ func test_line_clear() -> void:
 			await _free(r)
 	_set_left(false)
 	root.size = Vector2i(1280, 720)
+
+
+## 3D view: words over a place come back into the picture and out from under the plates, the small map and the thumb buttons.
+func test_words_in_3d() -> void:
+	_save.d["touch"] = true
+	root.size = Vector2i(844, 390)
+	_set_left(false)
+	var r: Node = await _make("ep00_tiensu_dongson")
+	await _refresh(r)
+	r.call("_note_hud_rects")
+	var x = load("res://src/view3d/extras.gd").new()
+	x.run = r
+	var screen := Rect2(0, 0, float(r.VW), float(r.H))
+	var half := 90.0
+	var under := 0
+	var moved := 0
+	for ix in 27:
+		for iy in 13:
+			var at := Vector2(screen.size.x * ix / 26.0, screen.size.y * iy / 12.0)
+			x.said.clear()
+			var to: Vector2 = x.fit(screen, at, half, 30.0, 18.0)
+			moved += int(to != at)
+			var words := Rect2(to.x - half, to.y - 30.0, half * 2.0, 48.0)
+			if not screen.encloses(words):
+				under += 1
+			for h: Rect2 in r._hud_rects:
+				if h.grow(-12.5).intersects(words):
+					under += 1
+	_check(r._hud_rects.size() > 5 and moved > 20, "the words of the 3D view make way for the HUD (%d rects, %d moved)" % [r._hud_rects.size(), moved])
+	_check(under == 0, "words of the 3D view stay readable: %d places left under the HUD" % under)
+	x.said.clear()
+	_check(x.fit(screen, screen.get_center() + Vector2(-120, 0), half, 30.0, 18.0) == screen.get_center() + Vector2(-120, 0), "words in the open stay where they are")
+	x.fit(screen, screen.get_center() + Vector2(-100, 5), half, 30.0, 18.0)
+	_check(x.said.size() == 2 and not x.said[0].grow(-0.5).intersects(x.said[1]), "two words over one spot do not lie on each other")
+	await _free(r)

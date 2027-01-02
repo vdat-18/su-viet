@@ -44,18 +44,24 @@ func _wanted() -> bool:
 
 func _paint() -> void:
 	var screen := Rect2(Vector2.ZERO, view.canvas)
+	view.extras.said.clear()
 	if run.elites != null and is_instance_valid(run.elites.champ) and run.elites._marks.size() > 1 and is_instance_valid(run.elites._marks[1]):
-		_at(view.head(run.elites.champ) + Vector2(0, -16))
+		_at(view.head(run.elites.champ) + Vector2(0, -16), 1.2)
 		run.elites._marks[1].paint(pen)
 	if run.events != null and str(run.events.state) == "on" and not (str(run.events.plan["id"]) == "flank" and run.events.spawned):
 		var p: Vector2 = view.to_screen(run.events.pos, 1.0)
-		_at(Vector2(clampf(p.x, 170.0, screen.size.x - 170.0), clampf(p.y, 190.0, screen.size.y - 90.0)))
-		run.events._draw_label(pen, Vector2.ZERO)
+		var px := 27 if run.hud_touchy else 22
+		p = Vector2(p.x, clampf(p.y, 190.0, screen.size.y - 90.0)) + Vector2(0, -66)
+		p = view.extras.fit(screen, p, maxf(view.extras.wide(run.events._title, px) * 0.5, 62.0), px, 14.0)
+		_at(Vector2.ZERO)
+		view.extras.text(pen, p, run.events._title, px, UI.GOLD_LIGHT)
+		DrawKit.rect(pen, Rect2(p + Vector2(-60, 6), Vector2(120, 7)), UI.INK)
+		DrawKit.rect(pen, Rect2(p + Vector2(-59, 7), Vector2(118.0 * clampf(run.events.t / run.events.limit, 0.0, 1.0), 5)), UI.GOLD)
 	if run.hero_ally != null and is_instance_valid(run.hero_ally.unit):
-		_at(view.head(run.hero_ally.unit) - run.hero_ally.unit.position + Vector2(0, run.hero_ally.unit.tex_h * 0.5 - 4.0))
+		_at(view.head(run.hero_ally.unit) + Vector2(0, -4), 1.4, run.hero_ally.unit.position - Vector2(0, run.hero_ally.unit.tex_h * 0.5))
 		run.hero_ally.draw_tag(pen)
 	if run.coop != null and is_instance_valid(run.coop.unit):
-		_at(view.head(run.coop.unit) - run.coop.unit.position + Vector2(0, run.coop.unit.tex_h * 0.5 - 4.0))
+		_at(view.head(run.coop.unit) + Vector2(0, -4), 1.4, run.coop.unit.position - Vector2(0, run.coop.unit.tex_h * 0.5))
 		run.coop.draw_tag(pen)
 	_at(Vector2.ZERO)
 	view.extras.paint(pen, screen)
@@ -79,8 +85,11 @@ func _paint() -> void:
 		DrawKit.rect(pen, screen, Color(UI.PAPER_LIGHT, 0.5))
 
 
-func _at(p: Vector2) -> void:
-	pen.draw_set_transform(p)
+## What is drawn at `from` stands at `p`; a phone shows the canvas at half its size, so the small names are `k` times as big there.
+func _at(p: Vector2, k := 1.0, from := Vector2.ZERO) -> void:
+	if not run.hud_touchy:
+		k = 1.0
+	pen.draw_set_transform(p - from * k, 0.0, Vector2(k, k))
 
 
 ## Trees hide who stands under them, the flat picture does not: the ring of such an enemy is drawn through, and a point over a commander.

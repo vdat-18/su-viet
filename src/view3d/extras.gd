@@ -30,6 +30,7 @@ var link = null              # the connector, or null: then the 2D drawings of t
 var folk_key := "villager/0"
 var _key := -1
 var _amb := false
+var said: Array[Rect2] = []   # where words stand in this picture, so that the next ones make way (labels.gd empties it)
 
 
 func setup(view) -> void:
@@ -249,7 +250,7 @@ func arrow(pen: Node2D, screen: Rect2, p: Vector2, tone: Color) -> void:
 	var d := at - inner.get_center()
 	var k := minf(absf(inner.size.x * 0.5 / maxf(absf(d.x), 0.01)), absf(inner.size.y * 0.5 / maxf(absf(d.y), 0.01)))
 	var way := d.normalized()
-	var q: Vector2 = run._clear_of_hud(inner.get_center() + d * k, way)
+	var q: Vector2 = run._clear_of_hud(inner.get_center() + d * k, way, 14.0)
 	var s := way.orthogonal()
 	DrawKit.disc(pen, q, 23.0, UI.INK)
 	DrawKit.disc(pen, q, 20.0, UI.PAPER)
@@ -268,12 +269,15 @@ func _target(pen: Node2D, screen: Rect2) -> void:
 	var size: Vector2 = w.BAR
 	var top: Vector2 = v.head(t) + Vector2(-size.x * 0.5, -6.0)
 	if screen.grow(60.0).has_point(top):
+		var px := 27 if run.hud_touchy else 18
+		var half := maxf(size.x * 0.5 + w.RIM, wide(w._label, px) * 0.5)
+		top = fit(screen, top + Vector2(size.x * 0.5, 0.0), half, px + 6.0 if w._label != "" else 4.0, size.y + 4.0) - Vector2(size.x * 0.5, 0.0)
 		pen.draw_style_box(w._track, Rect2(top, size).grow(w.RIM))
 		pen.draw_style_box(w._fills[0 if share > 0.5 else (1 if share > 0.25 else 2)], Rect2(top, Vector2(maxf(size.x * share, 10.0), size.y)))
 		for k: float in [0.25, 0.5]:
 			pen.draw_rect(Rect2(top + Vector2(size.x * k - 1.0, size.y - 5.0), Vector2(2.0, 5.0)), UI.INK)
 		if w._label != "":
-			text(pen, top + Vector2(size.x * 0.5, -7.0), w._label, 23 if run.hud_touchy else 18, UI.PAPER)
+			text(pen, top + Vector2(size.x * 0.5, -7.0), w._label, px, UI.PAPER)
 	if w._alert > 0.0:
 		arrow(pen, screen, t.position, UI.JADE)
 
@@ -308,17 +312,64 @@ func _word(pen: Node2D, screen: Rect2, w: Dictionary) -> void:
 	var at: Vector2 = v.to_screen(w["p"], float(w.get("up", 6.0)))
 	if not screen.grow(80.0).has_point(at):
 		return
-	at = run._clear_of_hud(at, Vector2.UP)   # a place at the top of the picture: its words slide out from under the plates
-	var big := 23 if run.hud_touchy else 19
+	var big := 27 if run.hud_touchy else 19   # a phone shows the canvas at half its size
 	var bar := float(w.get("bar", -1.0))
+	var first := str(w.get("text", ""))
+	var second := str(w.get("sub", ""))
+	var done := second == "✓" or first.ends_with("✓")   # drawn: the sign in our font is a speck on a phone
+	if done:
+		first = first.trim_suffix("✓").strip_edges()
+		second = second.trim_suffix("✓")
+	at = fit(screen, at, maxf(maxf(wide(first, big), wide(second, big - 3)), 92.0 if bar >= 0.0 else 0.0) * 0.5,
+			big * (1.0 if first == "" or second == "" else 2.0), 30.0 if done else (18.0 if bar >= 0.0 else 6.0))
+	if done:
+		var tick := PackedVector2Array([at + Vector2(-13, 15), at + Vector2(-4, 24), at + Vector2(14, 5)])
+		DrawKit.pline(pen, tick, UI.INK, 13.0)
+		DrawKit.pline(pen, tick, Color("b9e08a"), 6.0)
 	if bar >= 0.0:
 		pen.draw_rect(Rect2(at + Vector2(-46, 4), Vector2(92, 12)), UI.INK)
 		pen.draw_rect(Rect2(at + Vector2(-44, 6), Vector2(88.0 * minf(bar, 1.0), 8)), UI.GREEN if bar >= 1.0 else UI.GOLD)
-	if str(w.get("sub", "")) != "":
-		text(pen, at, str(w["sub"]), big - 3, UI.PAPER)
+	if second != "":
+		text(pen, at, second, big - 3, UI.PAPER)
 		at.y -= big + 2.0
-	if str(w.get("text", "")) != "":
-		text(pen, at, str(w["text"]), big, w.get("col", UI.GOLD_LIGHT))
+	if first != "":
+		text(pen, at, first, big, w.get("col", UI.GOLD_LIGHT))
+
+
+## Words centred on `at`, `half` to each side, from `up` over it to `down` under it: back into the picture, and out from under
+## the plates, the small map, the thumb buttons and other words by the shortest way.
+func fit(screen: Rect2, at: Vector2, half: float, up: float, down: float) -> Vector2:
+	var free := Rect2(screen.position + Vector2(half + 6.0, up + 6.0), (screen.size - Vector2(half * 2.0 + 12.0, up + down + 12.0)).max(Vector2.ZERO))
+	at = at.clamp(free.position, free.end)
+	var bad: Array[Rect2] = []   # where `at` may not be; the HUD's rects already have room for arrows round them
+	var hit := false
+	for r: Rect2 in run._hud_rects:
+		bad.append(Rect2(r.position - Vector2(half, down), r.size + Vector2(half * 2.0, up + down)).grow(-10.0))
+		hit = hit or bad[-1].has_point(at)
+	for r in said:
+		bad.append(Rect2(r.position - Vector2(half, down), r.size + Vector2(half * 2.0, up + down)))
+		hit = hit or bad[-1].has_point(at)
+	var best := at
+	var least := INF
+	for b in bad if hit else [] as Array[Rect2]:
+		for q: Vector2 in [Vector2(at.x, b.position.y - 0.1), Vector2(at.x, b.end.y), Vector2(b.position.x - 0.1, at.y), Vector2(b.end.x, at.y)]:
+			var far := q.distance_squared_to(at)
+			if far >= least or q != q.clamp(free.position, free.end):
+				continue
+			var open := true
+			for c in bad:
+				if c.has_point(q):
+					open = false
+					break
+			if open:
+				best = q
+				least = far
+	said.append(Rect2(best.x - half, best.y - up, half * 2.0, up + down))
+	return best
+
+
+static func wide(s: String, px: int) -> float:
+	return UI.FONT_STRONG.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x if s != "" else 0.0
 
 
 static func text(pen: Node2D, at: Vector2, s: String, px: int, tone: Color) -> void:
