@@ -46,7 +46,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 				Troop.crossbow(k, Color("a8763e"), Color("3b2416"), RED)
 		4, 5:
 			k.stance = 2 if variant == 4 else 1
-			_body(k, SKIN if variant == 4 else TAN, Color("a05c40") if variant == 4 else LEAF, STRAW, Color("d9b25a") if variant == 4 else RED)
+			_body(k, SKIN if variant == 4 else TAN, Color("8e4c38") if variant == 4 else LEAF, STRAW, Color("d9b25a") if variant == 4 else RED)
 			Own.turban(k, LEAF if variant == 4 else EARTH)
 			Own.sprigs(k)
 			if variant == 4:
@@ -57,7 +57,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 			_ambush(k)
 		7, 8:
 			k.stance = 2 if variant == 7 else 1
-			_body(k, SKIN, Color("a4563c") if variant == 7 else STRAW, STRAW if variant == 7 else RED, INDIGO, 0.64, Color("e6d2a5"))
+			_body(k, SKIN, Color("96482f") if variant == 7 else STRAW, STRAW if variant == 7 else RED, INDIGO, 0.64, Color("e6d2a5"))
 			Own.lacquer_hat(k, Color("d2301c"), Color("f0b62f"))
 			if variant == 7:
 				Troop.spear(k, Color("a8432c"), STRAW)
@@ -65,7 +65,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 				Troop.bow(k, Color("e8bf63"), STRAW, RED)
 		9, 10:
 			k.stance = 2 if variant == 9 else 1
-			_body(k, SKIN if variant == 9 else TAN, Color("ad7848") if variant == 9 else INDIGO, STRAW, RED, 0.64, Color("e6d2a5"))
+			_body(k, SKIN if variant == 9 else TAN, Color("8a4e38") if variant == 9 else INDIGO, STRAW, RED, 0.64, Color("e6d2a5"))
 			Own.headscarf(k, Color("d8321e"))
 			if variant == 9:
 				Troop.spear(k, Own.BAMBOO, RED)
@@ -82,7 +82,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 				Troop.bow(k, Color("8a5a2e"), STRAW, RED)
 		13, 14:
 			k.stance = 2 if variant == 13 else 3
-			_body(k, SKIN if variant == 13 else TAN, Color("94623e") if variant == 13 else INDIGO, STRAW, Color("c9a15a") if variant == 13 else Color("c9a15a"), 0.62, Color("e0cfa0") if variant == 14 else Color("5a5078"))
+			_body(k, SKIN if variant == 13 else TAN, Color("7c5444") if variant == 13 else INDIGO, STRAW, Color("c9a15a") if variant == 13 else Color("c9a15a"), 0.62, Color("e0cfa0") if variant == 14 else Color("5a5078"))
 			Own.turban(k, Color("a8783e") if variant == 13 else Color("e0cfa0"))
 			if variant == 13:
 				Troop.spear(k, Own.BAMBOO)
@@ -141,8 +141,8 @@ static func _ambush(k: MeshKit) -> void:
 	k.xf = was * Transform3D(Basis(), low)
 	k.figure(was * low)
 	k.stance = 2
-	Own.jacket(k, Color("a05c40"), STRAW, LEAF)
-	Troop.arms(k, Color("a05c40"), TAN, TAN)
+	Own.jacket(k, Color("8e4c38"), STRAW, LEAF)
+	Troop.arms(k, Color("8e4c38"), TAN, TAN)
 	Troop.head(k, TAN)
 	Own.turban(k, LEAF)
 	Own.sprigs(k)

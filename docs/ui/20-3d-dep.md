@@ -75,7 +75,11 @@ Người phải khác đất ít nhất một bậc. Nét mực giữ cho ngư�
 ## Người
 - Dáng lùn, to hơn thật, chân trần; khăn, nón, giáp phải nhận ra được từ xa.
 - Mỗi tốp **một màu vải chính và một màu nhấn** (cổ áo, đai, khăn) sáng hơn hẳn. Đừng để nâu trên nâu: quân sứ quân (ep12) có áo nâu đỏ, mũ da sẫm, cổ áo vàng đất.
-- Da: `#e3b081` làm gốc. Mặt trong bóng vẫn phải thấy là mặt.
+- Da: `#e6aa80` làm gốc, hơi hồng (vàng hơn thì ra nắng thành màu chanh). Mặt trong bóng vẫn phải thấy là mặt: bóng trên người ấm hơn bóng trên đồ vật (`dark` trong toon.gdshader).
+- Áo nâu phải **sẫm hơn da** một bậc (`#8e4c38`), không thì người thành một khối đất; mép áo, đai sáng.
+- Cằm hơi ngẩng (`nod` trong toon.gdshader): máy quay nhìn từ trên xuống, không ngẩng thì chỉ thấy mũ. Mắt to, ở cao 1,665 m; băng đầu, mũ không xuống dưới 1,78.
+- Tay chân, tay áo vẽ bằng `Figure.pipe` / `Troop.limb`, áo và vạt bằng `Figure.gown` / `Era.gown` (sáu nếp), đầu bằng `Figure.skull`, mắt mày râu bằng `Figure.mark` (không lưng, không nét), đầu to ra bằng `Figure.grow_head` gọi **cuối cùng**. Đừng dùng hộp cho thứ gì bằng thịt hay vải.
+- Áo choàng của tướng có viền (`cape_trim`, `Figure.cape_border`): nhìn từ sau lưng, viền ấy là thứ tách tướng khỏi cỏ.
 - Phe không chỉ nhờ màu: vòng chân (ta xanh, địch đỏ, tướng vàng có viền mực), mũi nhọn vàng trên đầu tướng, dáng mũ và vũ khí.
 
 ## Nước

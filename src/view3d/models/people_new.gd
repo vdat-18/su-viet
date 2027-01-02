@@ -52,7 +52,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 			Modern.floppy_hat(k, Color("8a9a5c"))
 			Modern.shovel(k)
 		7:
-			_shirt(k, Color("ae7046"), BLACK, TAN)
+			_shirt(k, Color("98583e"), BLACK, TAN)
 			Modern.cone_hat(k)
 			_bag(k)
 		8, 9:
@@ -153,7 +153,7 @@ static func _screen(k: MeshKit) -> void:
 ## On a log, hands out to the warmth; the shader seats him (stance of the rowers).
 static func _sitting(k: MeshKit) -> void:
 	k.stance = Figure.STANCE["none"]
-	_shirt(k, Color("ae7046"), INDIGO, SKIN)
+	_shirt(k, Color("98583e"), INDIGO, SKIN)
 	_turban(k, Color("4a3a52"))
 	k.part(MeshKit.P_BODY)
 	k.tone = Color("7a5030")
