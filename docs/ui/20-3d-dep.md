@@ -111,4 +111,12 @@ bash tools/shot3d.sh url out/do "--scene=run,--ep=ep05_batrieu,--nobrief,--view=
 3. Phần lớn trận chỉ cần đổi năm tới mười dòng JSON. Cần mô hình mới thì làm **một** thứ làm nên nơi ấy.
 4. Chạy `EPS=ep05 ... view3d_scenes_tests.gd`, rồi đo đông quân: 60 hình/giây, lệnh vẽ không tăng quá 5.
 
-Giá của bộ hình này, ep12 với 45 địch, Chrome ngầm 1280x720, máy rảnh: 60 hình/giây; mã 10,6–10,9 ms (trước khi đổi 10,4–10,9 ms); 92–102 lệnh vẽ (trước 88–111). Cỏ của cả trận là ba lệnh vẽ, bóng vật đứng yên không tốn lệnh nào trong trận.
+Giá của bộ hình này, 45 địch, Chrome ngầm 1280x720, đo xen kẽ với bản trước khi đổi (máy nóng thì cả hai cùng chậm đi):
+
+| Trận, lượt đo | Trước | Sau |
+|---|---|---|
+| ep12, máy mát | 60 hình/giây, mã 10,4–10,8 ms, 88–92 lệnh vẽ | 60, 10,7–10,9 ms, 100–111 |
+| ep12, máy nóng | 58–59, 13,8–14,9 ms, 91–99 | 58, 15,4–15,5 ms, 103–113 |
+| ep22 | 59–60, 7,9–8,2 ms, 56–60 | 59–60, 10,4–11,1 ms, 56–64 |
+
+Vậy bộ hình mới **vẫn nặng hơn** chừng 0,3 đến 3 ms và 5 đến 15 lệnh vẽ: thêm gì thì phải bớt chỗ khác. Cỏ của cả trận là ba lệnh vẽ; bóng vật đứng yên không tốn lệnh nào trong trận.
