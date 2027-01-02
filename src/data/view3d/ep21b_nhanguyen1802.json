@@ -11,7 +11,7 @@
   "ally:archer": "soldier_dai/12"
  },
  "end": "yield",
- "ground": {"grass": "#b0a046", "grass2": "#5f9058", "earth": "#d8a868", "road": "#ecc888", "day": "#fff6e4", "mist": "#c4e2e6"},
+ "ground": {"grass": "#aea44c", "grass2": "#869a4e", "earth": "#d8a868", "road": "#ecc888", "day": "#fff6e4", "mist": "#c4e2e6"},
  "props": [
   {"m": "field/3", "at": [0.6098, 0.6651], "thin": false},
   {"m": "field/3", "at": [0.6558, 0.6651], "thin": false},

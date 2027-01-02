@@ -14,7 +14,7 @@
  },
  "as": {"light": "cloud", "archer": "cloud", "heavy": "cloud", "boss": "cloud"},
  "end": "calm",
- "ground": {"grass": "#8a8f74", "grass2": "#5e7478", "earth": "#a8704c", "road": "#cc9468", "day": "#8298bc", "mist": "#25323f"},
+ "ground": {"grass": "#8a8f74", "grass2": "#5e7478", "earth": "#a8704c", "road": "#e0a064", "day": "#8298bc", "mist": "#25323f"},
  "features": {"hut": "hut/0", "palisade": "wall/6", "forest": {"m": "tree_light/0", "scale": 1.1}},
  "border": {"north": ["tree/1", "tree/4", "tree_light/0", "tree/1"], "south": ["reeds/1"], "every": 58},
  "clear": [[0.4, 0.2, 9], [0.395, 0.3, 7.5]],
@@ -52,6 +52,5 @@
  "fx": {"rain": 0.6, "wind": 0.25},
  "shot": {"enemy": "projectile/7"},
  "light": {"from": 250, "high": 46, "sun": "#dff0e8", "shade": "#5470a0", "clouds": 0.75},
- "water": {"tone": "#9cb6cc"},
- "paint": [{"t": "river", "at": [0.17, 0.515], "r": [2.0, 0.8], "y": 0.09, "seed": 153}, {"t": "river", "at": [0.235, 0.47], "r": [2.6, 0.9], "y": 0.09, "seed": 211}, {"t": "river", "at": [0.3, 0.5], "r": [1.7, 0.6], "y": 0.09, "seed": 270}, {"t": "river", "at": [0.445, 0.475], "r": [2.8, 0.9], "y": 0.09, "seed": 400}, {"t": "river", "at": [0.49, 0.505], "r": [1.6, 0.6], "y": 0.09, "seed": 441}, {"t": "river", "at": [0.575, 0.48], "r": [2.4, 0.8], "y": 0.09, "seed": 517}, {"t": "river", "at": [0.66, 0.455], "r": [2.0, 0.7], "y": 0.09, "seed": 594}, {"t": "river", "at": [0.72, 0.48], "r": [2.8, 0.9], "y": 0.09, "seed": 648}, {"t": "river", "at": [0.13, 0.6], "r": [2.2, 0.9], "y": 0.09, "seed": 117}, {"t": "river", "at": [0.33, 0.335], "r": [2.2, 0.8], "y": 0.09, "seed": 297}, {"t": "river", "at": [0.47, 0.3], "r": [1.8, 0.7], "y": 0.09, "seed": 423}, {"t": "river", "at": [0.44, 0.9], "r": [2.0, 0.8], "y": 0.09, "seed": 396}, {"t": "river", "at": [0.6, 0.56], "r": [2.0, 0.8], "y": 0.09, "seed": 540}]
+ "water": {"tone": "#9cb6cc"}
 }

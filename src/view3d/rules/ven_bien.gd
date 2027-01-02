@@ -74,15 +74,15 @@ func marks(c: Node2D, run) -> void:
 func _shallows(c: Node2D, run) -> void:
 	for p: Array in WEED:
 		Kit.shoal(c, Vector2(p[0] * run.WW, p[1] * run.WH), p[2], p[3], Color(0.05, 0.27, 0.30, 0.17), p[0] * 31.0)
-	for k in 3:
+	for k in 5:   # many faint steps: no edge one could take for a coast
 		var edge := PackedVector2Array()
 		for i in 46:
 			var x := -200.0 + i * 59.0
-			edge.append(Vector2(x, 478.0 + 52.0 * k + 24.0 * sin(x * 0.0085 + k * 1.3) + 11.0 * sin(x * 0.021 + k * 2.0)))
+			edge.append(Vector2(x, 462.0 + 34.0 * k + 24.0 * sin(x * 0.0085 + k * 1.3) + 11.0 * sin(x * 0.021 + k * 2.0)))
 		var pts := edge.duplicate()
 		for i in range(edge.size() - 1, -1, -1):
 			pts.append(Vector2(edge[i].x, 690.0))
-		DrawKit.strip(c, pts, Color(0.50, 0.92, 0.80, 0.25))
+		DrawKit.strip(c, pts, Color(0.50, 0.92, 0.80, 0.14))
 	for n: Vector3 in NETS:
 		if absf(n.x * run.WW + 110.0 - run.cam.position.x) > 900.0:
 			continue

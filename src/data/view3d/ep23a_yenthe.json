@@ -12,7 +12,7 @@
   "folk": "people_new/0"
  },
  "end": "flee",
- "ground": {"grass": "#86a058", "grass2": "#4a7658", "earth": "#b04a26", "road": "#d0683a", "mud": "#8c4630", "day": "#fff3de", "mist": "#cfe2d8"},
+ "ground": {"grass": "#86a058", "grass2": "#4a7658", "earth": "#a8532f", "road": "#d0683a", "mud": "#8c4630", "day": "#fff3de", "mist": "#cfe2d8"},
  "features": {"forest": {"m": "tree_light/0", "scale": 1.15}},
  "props": [
   {"m": "headland/2", "at": [0.18, -0.185], "s": 1.0, "haze": 0.35},
