@@ -13,7 +13,7 @@ const SHOALS := [[0.40, 0.60, 130.0, 34.0], [0.54, 0.40, 150.0, 34.0], [0.70, 0.
 const WEED: Array[Vector2] = [Vector2(0.07, 0.43), Vector2(0.18, 0.66), Vector2(0.33, 0.44), Vector2(0.47, 0.53), Vector2(0.49, 0.29), Vector2(0.60, 0.55), Vector2(0.63, 0.31), Vector2(0.74, 0.47), Vector2(0.77, 0.73), Vector2(0.87, 0.44), Vector2(0.90, 0.70), Vector2(0.97, 0.33)]
 const DARK := Color(0.56, 0.60, 0.86)          # an hour before the sun, the first red, and the sun on the river
 const DAWN := Color(0.98, 0.79, 0.80)
-const SUN := Color(1.22, 1.03, 0.80)
+const SUN := Color(1.20, 1.07, 0.92)
 const LAMPS: Array[Vector2] = [Vector2(0.075, 0.18), Vector2(0.165, 0.185), Vector2(0.435, 0.185), Vector2(0.755, 0.185), Vector2(0.94, 0.185), Vector2(0.125, 0.87)]   # the houses at the water, before day
 const ROWING := 2.0   # toon.gdshader: action 2 + progress
 

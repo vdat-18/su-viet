@@ -30,7 +30,7 @@ func step(v, run, delta: float, calm: bool) -> void:
 	if _waited and r.state == "sprung":      # the hero may stand far off in the mist: show him what he waited for
 		v._push_in(r._w(r.TRAP) + Vector2(150.0, 0.0), 3.2, 1.0, 7.0, 0.62)
 	_waited = before
-	v.put("flag/0", r._w(r.TRAP), 0.0, 1.35, UI.RED, Color(0, 0, 0, 0.2))
+	v.put("flag/0", r._w(r.TRAP), 0.0, 1.35, Color("ff5a40"), Color(0, 0, 0, 0.2))
 	_up = move_toward(_up, 0.0 if before else 1.0, delta * 3.0)
 	var t: float = 0.0 if calm else r._time
 	for i in r.ambushers.size():
