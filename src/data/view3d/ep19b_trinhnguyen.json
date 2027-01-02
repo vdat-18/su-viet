@@ -12,10 +12,12 @@
   "target": {"m": "standard/3", "size": 0.7}
  },
  "end": "yield",
- "ground": {"grass": "#a8a45c", "grass2": "#8a944c", "earth": "#e3cf9a", "road": "#e3cf9a", "day": "#fff8e0", "mist": "#f0e4c0"},
+ "ground": {"grass": "#eadfba", "grass2": "#cfcb9c", "earth": "#f2e4c0", "road": "#f6e7c2", "day": "#fff9ea", "mist": "#cdeaec"},
  "features": {
   "hut": "hut/0",
-  "palisade": "wall/0"
+  "palisade": "wall/0",
+  "forest": {"m": "tree_light/1", "scale": 1.05},
+  "grass": "reeds/1"
  },
  "props": [
   {"m": "field/3", "at": [0.06, 0.5]},
@@ -31,14 +33,20 @@
   {"m": "hut/0", "at": [0.2, -0.06], "turn": 10},
   {"m": "hut/0", "at": [0.27, -0.075], "turn": -12},
   {"m": "hut/0", "at": [0.34, -0.06], "turn": 6},
-  {"m": "tree/2", "at": [0.24, -0.04]},
-  {"m": "tree/1", "at": [0.31, -0.045]},
-  {"m": "tree/2", "at": [0.4, -0.05]},
-  {"m": "tree/1", "at": [0.15, -0.05]},
-  {"m": "tree/3", "at": [0.1, -0.05], "s": 0.9},
   {"m": "villager/2", "at": [0.17, 0.44], "s": 2.3, "turn": 170},
   {"m": "villager/1", "at": [0.19, 0.43], "s": 2.3, "turn": 200},
-  {"m": "goods/1", "at": [0.2, 0.58], "s": 1.1}
+  {"m": "goods/1", "at": [0.2, 0.58], "s": 1.1},
+  {"m": "palm_light/0", "at": [0.235, -0.045], "s": 1.1, "turn": 20},
+  {"m": "palm_light/0", "at": [0.305, -0.04], "s": 1.2, "turn": 200},
+  {"m": "palm_light/0", "at": [0.155, -0.045], "s": 1.0, "turn": 90},
+  {"m": "palm_light/0", "at": [0.1, -0.05], "s": 0.9, "turn": 0},
+  {"m": "palm_light/0", "at": [0.5, -0.05], "s": 1.2, "turn": 140},
+  {"m": "palm_light/0", "at": [0.52, -0.06], "s": 1.0, "turn": 300},
+  {"m": "palm_light/0", "at": [0.69, -0.05], "s": 1.15, "turn": 40},
+  {"m": "palm_light/0", "at": [0.86, -0.05], "s": 1.1, "turn": 250},
+  {"m": "sampan/2", "at": [0.33, -0.2], "s": 1.2, "turn": 80},
+  {"m": "sampan/1", "at": [0.55, -0.19], "s": 1.2, "turn": 100},
+  {"m": "sampan/2", "at": [0.74, -0.21], "s": 1.2, "turn": 95}
  ],
  "mounds": [
   {"at": [0.44, -0.0476], "to": [0.44, 0.1278], "r": 2.9, "h": 2.05},
@@ -46,5 +54,11 @@
   {"at": [0.44, 0.5722], "to": [0.44, 0.7278], "r": 2.9, "h": 2.05},
   {"at": [0.44, 0.8722], "to": [0.44, 1.0476], "r": 2.9, "h": 2.05}
  ],
- "border": {"north": ["tree_light/1", "tree/2", "reeds/1"], "south": ["reeds/1"], "every": 64}
+ "border": {"north": ["palm_light/0", "tree_light/1", "palm_light/0", "reeds/1"], "south": ["reeds/1"], "every": 64},
+ "light": {"from": 262, "high": 47, "sun": "#fff8e6", "shade": "#7fa4d2", "clouds": 0.45},
+ "fx": {"wind": 0.5},
+ "water": {"tone": "#4fb3ae", "deep": "#2f8c9a"},
+ "paint": [
+  {"t": "river", "pts": [[-0.3, -0.3], [1.3, -0.3]], "w": 22}
+ ]
 }

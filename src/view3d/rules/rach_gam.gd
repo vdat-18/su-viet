@@ -11,8 +11,10 @@ const CREW := "soldier_dai/0"
 const GUNS: Array[Vector2] = [Vector2(0.38, 0.0), Vector2(0.62, 0.0), Vector2(0.5, 1.0), Vector2(0.72, 1.0)]   # batteries: x of the map, 0 north bank, 1 south
 const SHOALS := [[0.40, 0.60, 130.0, 34.0], [0.54, 0.40, 150.0, 34.0], [0.70, 0.64, 165.0, 38.0], [0.80, 0.36, 120.0, 28.0], [0.94, 0.56, 130.0, 36.0], [0.12, 0.62, 110.0, 30.0]]   # x, y of the map, half sizes
 const WEED: Array[Vector2] = [Vector2(0.07, 0.43), Vector2(0.18, 0.66), Vector2(0.33, 0.44), Vector2(0.47, 0.53), Vector2(0.49, 0.29), Vector2(0.60, 0.55), Vector2(0.63, 0.31), Vector2(0.74, 0.47), Vector2(0.77, 0.73), Vector2(0.87, 0.44), Vector2(0.90, 0.70), Vector2(0.97, 0.33)]
-const DARK := Color(0.88, 0.86, 1.0)          # an hour before the sun, and the sun on the river
-const SUN := Color(1.10, 0.93, 0.76)
+const DARK := Color(0.56, 0.60, 0.86)          # an hour before the sun, the first red, and the sun on the river
+const DAWN := Color(0.98, 0.79, 0.80)
+const SUN := Color(1.22, 1.03, 0.80)
+const LAMPS: Array[Vector2] = [Vector2(0.075, 0.18), Vector2(0.165, 0.185), Vector2(0.435, 0.185), Vector2(0.755, 0.185), Vector2(0.94, 0.185), Vector2(0.125, 0.87)]   # the houses at the water, before day
 const ROWING := 2.0   # toon.gdshader: action 2 + progress
 
 
@@ -38,7 +40,11 @@ func still(run) -> Array:
 func step(v, run, _delta: float, calm: bool) -> void:
 	var r = run.rule
 	# the night thins with every wave; the last one fights in the sun
-	v.land_.want_day = DARK.lerp(SUN, clampf((run.cycle + (0.5 if r.sprung else 0.0)) / maxf(run.cycles - 0.5, 1.0), 0.0, 1.0))
+	var hour := clampf((run.cycle + (0.5 if r.sprung else 0.0)) / maxf(run.cycles - 0.5, 1.0), 0.0, 1.0)
+	v.land_.want_day = DARK.lerp(DAWN, hour * 2.0) if hour < 0.5 else DAWN.lerp(SUN, hour * 2.0 - 1.0)
+	if hour < 0.45:
+		for i in LAMPS.size():   # a lamp in every house by the water, out when the day comes
+			v.lamp(LAMPS[i] * Vector2(run.WW, run.WH), 11.0, (0.68 - hour * 1.2) * (1.0 if calm else 0.96 + 0.04 * sin(r._t * 7.0 + i * 2.0)))
 	_cannon(v, run, r, calm)
 	var ready: bool = r.in_count >= r.MIN_IN and r.meter >= r.READY
 	Kit.flag(v, r._ring() - Vector2(0, r.RING_R * 0.8), 1.0 if r.sprung else (0.5 if ready else 0.0))
@@ -93,7 +99,7 @@ func marks(c: Node2D, run) -> void:
 			_weed(c, Vector2(WEED[i].x * run.WW, WEED[i].y * run.WH), i)
 	var top: float = run._bank_top()
 	for x: float in [r._x0(), r._x1()]:
-		DrawKit.dashed(c, Vector2(x, top), Vector2(x, run._bank_bot()), Color(Kit.BRIGHT, 0.75), 6.0, 18.0)
+		DrawKit.dashed(c, Vector2(x, top), Vector2(x, run._bank_bot()), Color(Kit.BRIGHT, 0.42), 4.5, 15.0)
 	var ready: bool = not r.sprung and r.in_count >= r.MIN_IN and r.meter >= r.READY
 	Kit.ring(c, r._ring(), r.RING_R, -1.0 if r.sprung else r.ring_prog, UI.JADE if ready else (Color(UI.GOLD, 0.4) if r.sprung else UI.GOLD), ready)
 	for s: Dictionary in r.splashes:
