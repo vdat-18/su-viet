@@ -16,9 +16,9 @@ Một mặt trời, hai màu: nắng **ấm**, bóng **lạnh**. Bóng không ba
 |---|---|---|---|
 | `from` độ nắng tới (0 bắc, 90 đông) | 257 | 257 | 245–290: nắng từ trái, bóng đổ sang phải, mặt người vẫn sáng |
 | `high` độ cao | 43 | 43 | 33 chiều muộn, 43 thường, 50 trưa biển; dưới 32 thì bóng che mất người |
-| `sun` | nắng vàng nhạt | trắng lạnh | `#fff3da` trưa, `#ffe9c6` chiều, `#e9eefc` trăng |
+| `sun` | nắng vàng nhạt | bạc | `#fff3da` trưa, `#ffe9c6` chiều, `#e9eefc` trăng |
 | `shade` | xanh lam tím | xanh lam tím | `#7f9ccc` biển, `#8290c6` chiều, `#7f8cba` đêm |
-| `clouds` 0..1 | 0.8 | 0.25 | 0.35 đêm, 0.6 biển, 0.85 đồng trống quá phẳng |
+| `clouds` 0..1 | 0.8 | 0.6 | 0.6 đêm và biển, 0.85 đồng trống quá phẳng |
 
 Thiếu khóa `light` thì trận dùng bộ có sẵn, và phần lớn trận nên để vậy. Chỉ ghi khi trận có giờ giấc riêng (ep16, ep22, ep23 là ba mẫu).
 
@@ -83,9 +83,17 @@ Người phải khác đất ít nhất một bậc. Nét mực giữ cho ngư�
 - Phe không chỉ nhờ màu: vòng chân khác **hình** (ta xanh, sáu nét đứt; địch đỏ, tám gai nhọn; tướng vàng, hai nét và mũi chỉ hướng nhìn), mũi nhọn vàng trên đầu tướng, dáng mũ và vũ khí.
 
 ## Nước
-- Nền chàm hoặc lục trầm, đám hoa văn **thủy ba** chìm, ít ngọn sóng dài, lấp lánh gom về một vệt nắng bên trái.
+- Nền chàm hoặc lục trầm: đậm ở gần chân, nhạt dần vào màu trời ở xa. Sóng khắc thành hàng vòm nhọn đầu, đi **từng tốp**, giữa các tốp là nước lặng; vảy **thủy ba** chỉ chìm ở chỗ nước nghỉ.
+- Một con đường nắng bên trái, nét ngang ngắn vàng ngà; ngoài con đường ấy không có đốm sáng nào. Mưa thì tắt dần (theo `fx.rain`), đêm thì thành trăng bạc.
 - Lặng: nhìn thuyền trước, nhìn sóng sau. Nước rối hơn thuyền là sai.
-- `water.tone` là màu giữa, `deep` tối hơn khoảng 30 %. Sông phù sa `#8a9a80`, sông xanh `#6f9a90`, biển `#2f86a0`.
+
+| Khóa `water` | Ý nghĩa |
+|---|---|
+| `tone`, `deep` | màu giữa; chỗ sâu, tối hơn khoảng 30 %. Sông phù sa `#8a9a80`, sông xanh `#6f9a90`, biển `#2f86a0` |
+| `shallow` | màu chỗ nông sát bờ; bỏ trống thì suy từ `tone`. Bãi cát biển `#86c4b4` |
+| `swell` 0..1 | sóng cao tới đâu: đầm `still` 0, sông 0.25 (có sẵn), biển khơi 1 (ep22): vòm cao, mũ bọt trắng, ren bọt phía sau |
+
+- Lửa và đèn (`v.lamp`) tự soi xuống nước: một quầng ấm và vệt nét cam chạy về phía ta (ep06 ban đêm là mẫu).
 - Bãi cạn vẽ bằng `Kit.shoal` với màu **rất nhạt** (alpha 0.10–0.18), không thành quả trứng xanh.
 
 ## Đòn đánh và dấu hiệu
@@ -93,6 +101,11 @@ Người phải khác đất ít nhất một bậc. Nét mực giữ cho ngư�
 - Trúng: một nhát đục dọc theo hướng đòn. Đòn kết: mặt trời mười hai tia của trống đồng. Ngã: một vòng bụi xé, không có vệt đen hay đỏ.
 - Báo đòn: đỏ son, viền mực, **răng chỉ vào trong**, nền khắc vạch chéo; phần khắc đậm lan tới mép thì đòn rơi. Thêm nét trắng trong viền là đã khóa hướng. Răng và vạch để người mù màu vẫn biết; đừng bỏ.
 - Tên của địch có vệt đứt khúc màu cam, của ta là vệt trắng liền.
+
+## Trời và đêm
+- Tự có ở mọi trận (`world/air.gd`), không tốn thêm lệnh vẽ nào ngoài một: dải sương ba tầng ở mép bắc, chùm nắng xiên giữa đồng (đêm là chùm trăng), quầng quanh đèn và lửa, tàn lửa bay. Chùm sáng tránh tướng 7–17 m. Tắt hết ở chế độ nhẹ.
+- Đêm: trăng bạc và bóng chàm đậm thay cho một màn xanh đều; `lamplight` nằm ở `world/field.gd`, chung cho đất, người và nước.
+- Mưa là nét mảnh nhạt, nhiều vòng rơi trên đất; không dùng nét đen.
 
 ## Giao diện trên hình 3D
 Dùng chung cho cả bản 2D. Mọi mảnh nằm trong một tấm ảnh chung của `hud_skin.gd`, nên thêm bảng không thêm lệnh vẽ.

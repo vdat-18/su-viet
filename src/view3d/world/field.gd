@@ -779,7 +779,7 @@ func lamp(p: Vector2, r: float, k := 1.0) -> void:
 	_lamps.append(Vector4(p.x * M, p.y * M, r, clampf(k, 0.0, 1.0)))
 
 
-func _shine() -> void:
+func _shine(water: ShaderMaterial) -> void:
 	if _lamps.is_empty() and not _lit:
 		return
 	_lit = not _lamps.is_empty()
@@ -790,7 +790,7 @@ func _shine() -> void:
 	var n := _lamps.size()
 	while _lamps.size() < LAMPS:
 		_lamps.append(Vector4(0, 0, 1, 0))
-	for m: ShaderMaterial in [ground_mat, MeshKit.material()]:
+	for m: ShaderMaterial in [ground_mat, MeshKit.material(), water]:
 		if m != null:
 			m.set_shader_parameter("lamps", n)
 			m.set_shader_parameter("lamp", _lamps)
@@ -799,7 +799,7 @@ func _shine() -> void:
 
 
 func step(v, delta: float, calm: bool) -> void:
-	_shine()
+	_shine(v.water.mat)
 	if not _draped:
 		_drape(v)
 	if not calm:

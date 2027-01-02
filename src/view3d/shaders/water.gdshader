@@ -29,6 +29,9 @@ uniform vec4 still_u = vec4(0.0);
 uniform vec4 still_v = vec4(0.0);
 uniform vec2 clouds = vec2(0.0);   // how far their shadows have drifted, how dark they are
 uniform sampler2D brush : filter_linear_mipmap, repeat_enable, hint_default_white;   // paint.gd
+uniform vec4 lamp[6];              // lights in the dark (world/field.gd lamp()): x, z, radius in metres, strength
+uniform int lamps = 0;
+uniform vec3 lamplight = vec3(1.62, 1.12, 0.60);
 varying vec3 v_at;
 varying vec2 v_ground;
 
@@ -178,21 +181,31 @@ void fragment() {
 			h = hash(vec2(floor(q.x), row) + 77.0);
 			f = vec2(fract(q.x) - 0.5, q.y - 0.5);
 			float on = (0.5 + 0.5 * sin(clock * (0.9 + 0.8 * h) + h * 40.0)) * smoothstep(0.30, 0.95, path - 0.30 * (1.0 - gleam) + 0.55 * (sets.r - 0.5) + 0.35 * (h - 0.5));
-			vec3 gold = lit * mix(vec3(1.0), sun_tone, 0.8) * vec3(1.05, 0.93, 0.74);
+			vec3 gold = lit * (1.0 + 0.7 * (1.0 - smoothstep(0.5, 0.9, day.g))) * mix(vec3(1.0), sun_tone, 0.8) * vec3(1.05, 0.93, 0.74);
 			gold = mix(lit * 0.86, gold, gleam);
 			c += gold * 0.20 * path * (0.4 + 0.6 * gleam);
 			c = mix(c, gold * 1.18, 0.95 * smoothstep(0.0, px / size_.x * 2.0, 0.47 * on - abs(f.x) - 1.4 * f.y * f.y * (1.0 + on)) * smoothstep(0.0, px / size_.y, 0.30 * on - abs(f.y)));
 		}
 		float shade = max(0.9 * smoothstep(0.24, 0.62, cast_at(v_at) + dry * 0.25), 0.60 * cloud_at(v_at.xz, dry * 0.06));
 		c *= mix(mix(vec3(1.0), sun_tone, 0.45), mix(shade_tone, vec3(0.72), 0.25), shade);
+		for (int i = 0; i < lamps; i++) {   // a fire lies on the water twice: a warm round, and strokes that run from it towards us
+			vec2 q = (v_at.xz - lamp[i].xy) / lamp[i].z;
+			float near_ = lamp[i].w * smoothstep(1.0, 0.1, length(q) + 0.12 * dry);
+			c = mix(c, c * lamplight * 1.25 + vec3(0.10, 0.045, 0.008), near_);
+			float row = floor(v_at.z / 0.62);
+			float h = hash(vec2(row, 9.0 + float(i)));
+			float wide_ = 0.16 * (0.35 + 0.65 * (0.5 + 0.5 * sin(clock * (1.6 + h) + h * 40.0))) * (1.0 - 0.45 * q.y);
+			float on = smoothstep(0.0, 0.03, wide_ - abs(q.x + 0.10 * (h - 0.5))) * step(abs(fract(v_at.z / 0.62) - 0.5), 0.30) * smoothstep(0.0, 0.12, q.y) * smoothstep(1.25, 0.5, q.y);
+			c = mix(c, vec3(1.0, 0.56, 0.17), 0.80 * on * lamp[i].w * step(0.3, lamp[i].w));
+		}
 		// the hem: lobes of foam, a thin dark line behind them, then a broken line that runs in
 		float hem = (0.16 + 0.17 * lobe + swash) * (1.0 - 0.6 * flood);
 		float f1 = 1.0 - step(hem, depth);
-		c = mix(c, ink, 0.45 * step(hem, depth) * (1.0 - step(hem + 0.07, depth)));
+		c = mix(c, ink, (0.45 - 0.2 * flood) * step(hem, depth) * (1.0 - step(hem + 0.07, depth)));
 		float in2 = 0.72 + 0.14 * lobe + 2.0 * swash;
 		float f2 = step(abs(depth - in2), 0.045) * step(0.3, fract(v_at.x * 0.13 + 0.1 * wob));
 		f2 = max(f2, 0.7 * lace * step(hem, depth) * (1.0 - smoothstep(0.35, 0.95 + swell, depth)) * (1.0 - flood));
-		float f = max(f1, f2);
+		float f = mix(max(f1, f2), 0.42 * f1, flood);   // over a field it creeps in without surf
 		ALBEDO = mix(c, lit, f);
 		ALPHA = max(a, f * 0.96);
 	}

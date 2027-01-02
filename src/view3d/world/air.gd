@@ -3,7 +3,7 @@ extends Node3D
 ##   flame(at, size)   a fire, asked for EVERY frame it burns        smoke(at, size)   one puff; call it now and then
 ##   burst(at, size)   a shell goes into the ground                 glint(at)          a find that twinkles, every frame
 ## `at` is in metres of the world (Coords.to3). Cosmetic: own random numbers, nothing under reduced motion except a still
-## flame, a third of everything with lighter effects. Two draw calls (flat quads, toon puffs) and none when it is calm.
+## flame, a third of everything with lighter effects. Two draw calls (flat quads, toon puffs), one when it is calm.
 
 const Coords := preload("res://src/view3d/coords.gd")
 const Batch := preload("res://src/view3d/batch.gd")
