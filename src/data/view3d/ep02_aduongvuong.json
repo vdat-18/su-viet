@@ -1,7 +1,7 @@
 {
  "note": "docs/research/3d-co-dai.md: Co Loa, earth walls one inside the other, moats with lotus, the great crossbow. Dry season, red-yellow earth. No tiles, no Golden Turtle.",
  "button": true,
- "cast": {"light": "soldier_north/0", "archer": "soldier_north/1", "heavy": "soldier_north/2", "boss": "general/0", "hero": "hero_young", "ally:spear": "soldier_lac/0", "ally:archer": "soldier_lac/1", "target": {"m": "standard/4", "size": 0.8}},
+ "cast": {"light": "soldier_north/0", "archer": "soldier_north/1", "heavy": "soldier_north/2", "boss": "general/0", "hero": "hero_young", "ally:spear": "soldier_lac/0", "ally:archer": "soldier_lac/1", "target": {"m": "standard/4", "size": 0.56}},
  "end": "yield",
  "ground": {"grass": "#c0a458", "grass2": "#a39a4c", "earth": "#bd7c45", "road": "#d9a468", "day": "#ffecc6", "mist": "#f0d6a6"},
  "water": {"tone": "#4f9a96", "deep": "#2f6a72"},

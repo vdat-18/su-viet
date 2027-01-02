@@ -12,7 +12,24 @@
   {"kind": "road", "at": [0.7, 0.37], "r": [5, 7]}
  ],
  "view": {"north": 4},
+ "paint": [
+  {"t": "road", "pts": [[0.55, 0.43], [0.553, 0.58], [0.55, 0.72], [0.535, 0.8]], "w": 1.4},
+  {"t": "road", "pts": [[0.665, 0.43], [0.662, 0.6], [0.68, 0.72], [0.78, 0.79], [0.95, 0.88]], "w": 1.4}
+ ],
  "props": [
+  {"m": "field/3", "at": [0.475, 0.55], "thin": false},
+  {"m": "field/3", "at": [0.521, 0.55], "thin": false},
+  {"m": "field/2", "at": [0.475, 0.608], "thin": false},
+  {"m": "field/3", "at": [0.521, 0.608], "thin": false},
+  {"m": "field/3", "at": [0.42, 0.29], "thin": false},
+  {"m": "field/2", "at": [0.466, 0.29], "thin": false},
+  {"m": "field/3", "at": [0.512, 0.29], "thin": false},
+  {"m": "field/3", "at": [0.7, 0.585], "thin": false},
+  {"m": "field/2", "at": [0.746, 0.585], "thin": false},
+  {"m": "field/3", "at": [0.7, 0.643], "thin": false},
+  {"m": "field/3", "at": [0.746, 0.643], "thin": false},
+  {"m": "field/3", "at": [0.8, 0.87], "thin": false},
+  {"m": "field/3", "at": [0.846, 0.87], "thin": false},
   {"m": "field/3", "at": [0.07, 0.62], "thin": false},
   {"m": "field/3", "at": [0.116, 0.62], "thin": false},
   {"m": "field/2", "at": [0.07, 0.678], "thin": false},
