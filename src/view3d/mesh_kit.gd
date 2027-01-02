@@ -21,7 +21,9 @@ enum { P_BODY, P_TORSO, P_HEAD, P_ARM_L, P_ARM_R, P_LEG_L, P_LEG_R, P_HELD, P_OA
 	P_CAPE }   # cloth on a figure (cape, ribbons, plume): goes with him, sways with the distance from its pivot
 
 ## What a shape is made of: toon.gdshader paints over it (dabs of leaves, layers and moss, combed straw; grass pale at the tips).
-enum { M_PLAIN, M_LEAF, M_STONE, M_STRAW, M_BLADE }
+## The ones below M_BLADE and M_STRAW lie in the plane of each face, in metres of the model: layers of thatch, rows of scale
+## tiles, courses of brick, clay or beaten earth, planks (upright on a wall), woven bamboo. Only for P_BODY: they need UV.
+enum { M_PLAIN, M_LEAF, M_STONE, M_STRAW, M_BLADE, M_TILE, M_BRICK, M_CLAY, M_WOOD, M_WEAVE }
 const M_HULL := 10   # the planking of a boat, along it, in metres of the model
 
 var tone := Color.WHITE
@@ -287,6 +289,12 @@ func solid(pts: PackedVector3Array, t: PackedInt32Array, sway := PackedFloat32Ar
 			_uv[at + 1].x = sway[b]
 			_uv[at + 2].x = sway[c]
 		at += 3
+	if _part == P_BODY and made >= M_STRAW and made < M_HULL and made != M_BLADE:   # where on the face a point lies: across, up
+		for i in range(at - count, at, 3):
+			var n := _n[i]
+			for j in range(i, i + 3):
+				var q := _v[j]
+				_uv[j] = Vector2(q.x if absf(n.y) > 0.93 or absf(n.z) >= absf(n.x) else q.z, q.z if absf(n.y) > 0.93 else q.y)
 	if soft > 0.0 or made != M_PLAIN:
 		for i in count:
 			var j := at - count + i

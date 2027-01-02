@@ -8,7 +8,7 @@ render_mode unshaded, cull_back, skip_vertex_transform, ambient_light_disabled, 
 //   COLOR.rgb colour, COLOR.a width of the ink line (hull vertices only)
 //   CUSTOM0   smooth normal xyz of a hull vertex (on the body x = what it is made of, mesh_kit.M_*), w = part (mesh_kit.P_*), +100 on the hull
 //   CUSTOM1   pivot of the part xyz, w = facing of the figure in eighths of a turn + 8 x stance + its place in the beat 0..1
-//   UV        x = size of the figure, or how far a cloth vertex may sway; y = height of the figure's feet
+//   UV        on walls and roofs (made of 3, 5..9) metres across and up the face; else x = size of the figure, or how far a cloth vertex may sway; y = height of the figure's feet
 //   UV2       x, z of the figure's feet
 // per instance (unit_batch.gd):
 //   INSTANCE_CUSTOM  x = beat of walking / rowing 0..1, y = action + its progress 0..1, z = flash 0..1 (+ 2 = a hull that opens up where it hides the hero), w = sway seed,
@@ -41,6 +41,7 @@ varying vec3 v_normal;
 varying vec3 v_color;
 varying vec3 v_at;
 varying vec2 v_made;    // what it is made of; metres above its foot
+varying vec2 v_lay;     // across and up a wall or a roof, metres
 varying vec2 v_flash;   // flash, 1 on the ink hull
 varying flat float v_shade;   // the shade it stands in
 varying flat float v_who;     // 1 = a person, 0 = a thing
@@ -348,8 +349,11 @@ void vertex() {
 		v_color = clamp(mix(vec3(dot(v_color, vec3(0.3, 0.59, 0.11))), v_color, 1.14) * 1.14 + 0.012, 0.0, 1.2);
 	} else if (CUSTOM0.x > 0.5 && CUSTOM0.x < 1.5 && !hull) {   // no two trees of a wood are mixed from the same pot
 		v_color *= mix(vec3(0.86, 0.93, 1.16), vec3(1.20, 1.02, 0.88), hash(floor(foot.xz * 4.0)));
+	} else if (!hull && INSTANCE_CUSTOM.y < -0.5 && (abs(CUSTOM0.x - 4.0) > 0.5 && CUSTOM0.x > 2.5 && CUSTOM0.x < 5.5)) {   // nor two roofs equally old
+		v_color *= mix(vec3(0.80, 0.84, 0.92), vec3(1.10, 1.05, 0.96), hash(floor(foot.xz * 4.0)));
 	}
 	v_at = CUSTOM0.x > 9.5 && !hull ? VERTEX : world;   // a boat carries its planks with it
+	v_lay = UV;
 	v_made = vec2(hull ? 0.0 : CUSTOM0.x, world.y - MODEL_MATRIX[3].y);
 	v_flash = vec2(INSTANCE_CUSTOM.z > 1.5 ? INSTANCE_CUSTOM.z - 2.0 : INSTANCE_CUSTOM.z, hull ? 1.0 : 0.0);
 	VERTEX = view;
@@ -415,8 +419,58 @@ void fragment() {
 				d += 0.42;                 // the light the water throws up
 			}
 			d += 0.3 * dry;
-		} else {                           // straw and wood: combed down
-			c *= 0.88 + 0.24 * step(0.5, hash(floor(vec2(q.x * 3.2, q.y * 0.5 + q.x))));
+		} else {                           // made by hand: laid out on the face itself
+			float fine = 1.0 - smoothstep(0.10, 0.34, max(fwidth(v_lay.x), fwidth(v_lay.y)));   // far away only the large shapes stay
+			if (made == 3) {               // thatch: combed down, one layer hanging over the next with a torn edge
+				float dry = texture(brush, vec2(v_lay.y * 0.05, v_lay.x * 0.085)).g - 0.5;
+				float t = fract(v_lay.y * 0.80 + 0.42 * dry + 0.05 * sin(v_lay.x * 1.9) + 0.03 * sin(v_lay.x * 7.3));
+				float under = smoothstep(0.80, 0.93, t);
+				c *= (1.0 + 0.60 * dry) * mix(vec3(1.0), vec3(0.70, 0.67, 0.72), under * fine) * (1.0 + 0.16 * (1.0 - smoothstep(0.0, 0.3, t)));
+				d += 0.30 * dry - 0.12 * under;
+			} else if (made == 5) {        // scale tiles, each row laid half a tile on
+				vec2 g = vec2(v_lay.x * 1.55, v_lay.y * 2.35);
+				float row = floor(g.y);
+				vec2 f = vec2(fract(g.x + 0.5 * mod(row, 2.0)) - 0.5, g.y - row);
+				float rim = 2.2 * f.x * f.x;   // its lower edge is round
+				float over = step(rim, f.y);
+				float h = hash(vec2(floor(g.x + 0.5 * mod(row, 2.0)) + 31.0 * over, row) + (1.0 - over) * vec2(floor(f.x + 0.5), 7.0));
+				float line = 1.0 - smoothstep(0.07, 0.17, abs(f.y - rim));
+				float wash = texture(brush, v_lay * 0.045).r;
+				c *= mix(1.0, 0.85 + 0.30 * h, fine) * mix(vec3(0.84, 0.90, 0.94), vec3(1.14, 1.04, 0.94), wash);
+				c *= mix(1.0, 0.55, line * fine);
+				d += (0.16 - 0.3 * line) * fine;
+			} else if (made == 6) {        // bricks: a few stand out, the joints come and go like in a worn woodblock
+				vec2 g = vec2(v_lay.x * 0.72, v_lay.y * 1.75);
+				float row = floor(g.y);
+				g.x += 0.5 * mod(row, 2.0);
+				vec2 f = abs(fract(g) - 0.5);
+				float h = hash(vec2(floor(g.x), row));
+				vec4 w = texture(brush, v_lay * vec2(0.05, 0.07));
+				float joint = max(smoothstep(0.40, 0.46, f.y), smoothstep(0.455, 0.48, f.x));
+				c *= mix(1.0, mix(0.90, 1.08, h) - 0.26 * step(0.88, h), fine) * mix(vec3(0.86, 0.88, 0.96), vec3(1.10, 1.03, 0.94), w.r);
+				c *= 1.0 - 0.34 * joint * fine * smoothstep(0.42, 0.56, w.a);
+				d += 0.3 * (w.g - 0.5);
+			} else if (made == 7) {        // clay: a wash with water stains, layers where it was beaten, bits of straw
+				vec4 w = texture(brush, v_lay * vec2(0.055, 0.16));
+				c *= mix(vec3(0.86, 0.87, 0.90), vec3(1.09, 1.05, 0.98), smoothstep(0.34, 0.66, w.r)) * (1.0 + 0.30 * (w.g - 0.5));
+				float layer = abs(fract(v_lay.y * 0.95 + 0.5 * w.r) - 0.5);
+				c *= 1.0 - 0.20 * (1.0 - smoothstep(0.03, 0.08, layer)) * smoothstep(0.46, 0.56, w.a);
+				vec2 cell = floor(v_lay * vec2(1.6, 3.1));
+				vec2 f = fract(v_lay * vec2(1.6, 3.1)) - 0.5;
+				c *= 1.0 + 0.22 * fine * step(0.80, hash(cell)) * step(abs(f.x), 0.28) * step(abs(f.y + f.x * (hash(cell + 3.0) - 0.5)), 0.13);
+			} else if (made == 8) {        // planks: no two from the same tree, the grain runs along
+				float g = v_lay.x * 1.35;
+				float h = hash(vec2(floor(g), 3.0));
+				float dry = texture(brush, vec2(v_lay.y * 0.035 + h, v_lay.x * 0.10)).g - 0.5;
+				c *= mix(1.0, 0.80 + 0.36 * h, fine) * (1.0 + 0.55 * dry);
+				c *= 1.0 - 0.50 * smoothstep(0.43, 0.47, abs(fract(g) - 0.5)) * fine;
+				d += 0.3 * dry;
+			} else {                       // woven bamboo: over two, under two
+				vec2 g = v_lay * 1.9;
+				float turn = mod(floor(g.x) + floor(g.y), 2.0);
+				float slat = fract((turn > 0.5 ? g.x : g.y) * 2.0);
+				c *= mix(1.0, mix(0.86, 1.10, turn) * (1.0 - 0.28 * step(0.78, slat)), fine);
+			}
 		}
 	}
 	// three blocks of colour; the shade is cool, like a second woodblock printed over the first, the light warm
