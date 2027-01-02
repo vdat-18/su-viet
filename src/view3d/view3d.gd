@@ -48,7 +48,8 @@ const SHADOW_WATER := Color(0.04, 0.10, 0.18, 0.62)
 const SHADOW_LAND := Color(0.09, 0.11, 0.18, 0.55)
 const CAST := Color(0.07, 0.11, 0.20, 0.50)   # ... of a person: laid on the ground away from the sun
 const HIS := Color("ffe488")       # shown as #ffc93c (flat.gdshader darkens what it is given): the ring under the hero, on an ink one: reads on sand, grass and water alike
-const FOE := Color("c4281a")       # ... and under those against him
+const FOE := Color("d8331f")       # ... and under those against him, as it is seen
+const FRIEND := Color("58c4a4")
 const HEADS := {"light": 4.4, "archer": 4.4, "heavy": 6.6, "boss": 9.0, "player": 4.8}   # metres to the health bar
 
 
@@ -390,7 +391,7 @@ func height_of(u: Unit) -> float:
 func _rehearse() -> void:
 	if not run.staged:
 		return
-	var all: Array = batches.values() + [fx.bits, fx.drops, fx.stars, fx.flats, fx.bars]
+	var all: Array = batches.values() + [fx.bits, fx.drops, fx.flats, fx.bars]
 	for b: Batch in all:
 		b.begin()
 		b.add(Transform3D(Basis(), focus))
@@ -620,8 +621,8 @@ func _process(delta: float) -> void:
 		return
 	_frame += 1
 	_now = Time.get_ticks_msec() * 0.001
-	_foe = Color(run.Pal.pick("bad", FOE), 0.75)
-	_ally = Color(run.Pal.pick("ally", UI.JADE), 0.75)
+	_foe = Fx3D._shown(run.Pal.pick("bad", FOE), 0.95)
+	_ally = Fx3D._shown(run.Pal.pick("ally", FRIEND), 0.9)
 	_bar_foe = run.Pal.pick("bad", Color(0.85, 0.2, 0.15))
 	_bar_ally = run.Pal.pick("ok", UI.JADE)
 	_shadow = SHADOW_LAND if run.land else SHADOW_WATER
@@ -662,7 +663,8 @@ func _process(delta: float) -> void:
 	extras.step(live)
 	life.step(self, run, live, _calm, low)
 	light.step(self, live, _calm)
-	fx.step(live, eye.basis)
+	fx.fight(run, live, _even)
+	fx.step(live, eye)
 	fx.flats.flush()
 	fx.bars.flush()
 	for b: Batch in batches.values():
@@ -886,14 +888,13 @@ func _on_foot(u: Unit, a: Actor, custom: Color, tone: Color, hero: bool, pace: f
 		flats.lay(px, py, pz, a.wide, a.long, yaw, _shadow, 0.0, 0.0)
 	var r := u.radius * Coords.M + 0.5
 	if hero:            # the rings of the rules, in the colours of the sides
-		flats.lay(px, py, pz, r + 0.75, r + 0.75, 0.0, Color(UI.INK, 0.5), 1.0, 0.75)
-		flats.lay(px, py, pz, r + 0.5, r + 0.5, 0.0, HIS, 1.0, 0.82)
+		flats.lay(px, py, pz, r + 1.3, r + 1.3, Coords.yaw(u.heading), HIS, 12.0, 0.15 / (r + 1.3))
 		if u == run.player:
 			_dust(u)
 	elif u.team == 0 and u != run.target:
-		flats.lay(px, py, pz, r, r, 0.0, _ally, 1.0, 0.84)
+		flats.lay(px, py, pz, r + 0.1, r + 0.1, 0.0, _ally, 13.0, 0.13 / r)
 	elif u.team == 1 and as_ != "cloud" and u.fog_alpha > 0.3:
-		flats.lay(px, py, pz, r, r, 0.0, _foe, 1.0, 0.87)
+		flats.lay(px, py, pz, r + 0.42, r + 0.42, 0.0, _foe, 11.0, 0.115 / r)
 	if not run.land:
 		_foam(u, a, pace, delta)
 
@@ -934,8 +935,7 @@ func _boat(u: Unit, a: Actor, custom: Color, tone: Color, hero: bool, pace: floa
 		var b := x * a.at
 		var face := Coords.yaw(u.heading)
 		_batch(who).add(Transform3D(Basis(Vector3.UP, face).scaled(Vector3.ONE * HERO_SIZE), b), tone, Color(custom.r, custom.g if int(custom.g) != ROW else 0.0, custom.b, custom.a))
-		_flat(u.position, u.radius * Coords.M + 1.45, u.radius * Coords.M + 1.45, 0.0, Color(UI.INK, 0.5), 1.0, 0.82)
-		_flat(u.position, u.radius * Coords.M + 1.2, u.radius * Coords.M + 1.2, 0.0, HIS, 1.0, 0.89)   # his own ring: found at a glance
+		_flat(u.position, u.radius * Coords.M + 2.0, u.radius * Coords.M + 2.0, Coords.yaw(u.heading), HIS, 12.0, 0.15 / (u.radius * Coords.M + 2.0))   # his own ring: found at a glance
 		var dash: bool = run.dash_t > 0.0
 		if u != run.player:
 			dash = false
@@ -949,7 +949,7 @@ func _boat(u: Unit, a: Actor, custom: Color, tone: Color, hero: bool, pace: floa
 		var big_ := (CHIEF_SIZE if u.is_boss else MATE_SIZE) * float(a.spec["size"])
 		_batch(a.who).add(x * Transform3D(Basis.from_scale(Vector3.ONE * big_), a.at), a.tint, custom)
 	if not hero and u.team == 0:
-		_flat(u.position, u.radius * Coords.M + 1.0, u.radius * Coords.M + 1.0, 0.0, Color(_ally, 0.6), 1.0, 0.92)
+		_flat(u.position, u.radius * Coords.M + 1.0, u.radius * Coords.M + 1.0, 0.0, _ally, 13.0, 0.13 / (u.radius * Coords.M + 1.0))
 	_foam(u, a, pace, delta)
 	var was := a.beat - delta * clampf(pace / 130.0, 0.35, 2.2)
 	if pace > 20.0 and was < 0.5 and a.beat >= 0.5 and (hero or run.enemies.size() < 26) and not low:   # the blades go in
@@ -1092,9 +1092,9 @@ func _draw_shots() -> void:
 		var tone := Color(1.0, 0.72, 0.4) if p.fire else (Color.WHITE if not ours or s < 1.2 else Color(1.0, 0.85, 0.35))
 		_batch(key).add(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * s), at), tone, Color(0, 0, 0, 0))
 		_flat(p.position, 0.3 * s, 1.5 * s, yaw, Color(0.07, 0.16, 0.2, 0.35), 0.0, 0.0)
-		var long := clampf(p.vel.length() * 0.0045, 1.2, 3.2) * s   # the stroke it leaves in the air
-		fx.flats.lay(at.x + sin(yaw) * (long + 0.6 * s), at.y, at.z + cos(yaw) * (long + 0.6 * s), (0.22 if ours else 0.28) * s, long, yaw,
-			Color("ffb35c") if p.fire else (Color(Fx3D.FOAM, 0.85) if ours else Color("f08a6a", 0.9)), 5.0, 0.0)
+		var long := clampf(p.vel.length() * 0.006, 1.8, 4.0) * s   # the stroke it leaves in the air
+		fx.flats.lay(at.x + sin(yaw) * (long + 1.2 * s), at.y, at.z + cos(yaw) * (long + 1.2 * s), (0.22 if ours else 0.28) * s, long, yaw,
+			Color("ffc56e") if p.fire else (Color(Fx3D.FOAM, 0.9) if ours else Color("f58a5e", 0.95)), 5.0, 0.0 if ours else 1.0)
 	var z = run.zero_in
 	if z != null and _stones_t > 0.0 and z.wind_t <= 0.0 and _stones_t < 0.1 and z._stones:   # they are down
 		for s: Vector2 in z.STONES:

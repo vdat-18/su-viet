@@ -1,5 +1,5 @@
 extends MultiMeshInstance3D
-## The 2D marks that belong on the ground (warning circles, charge lanes, aim lines, the dash ring, event goals), drawn by
+## The 2D marks that belong on the ground (circles and lanes of the rules and the commanders, guards, event goals), drawn by
 ## the very same painters as the 2D battle into a transparent viewport and laid flat on the water. One battle pixel is
 ## one pixel of it, so a circle covers exactly what the rules hit. It renders only while there is something to show.
 ## The sheet is a batch of one, so that it needs no program of its own (flat.gdshader, shape 4).
@@ -85,7 +85,7 @@ func step(middle: Vector2, y: float) -> void:
 
 func _wanted() -> bool:
 	var painted: bool = get_parent().extras.rule_painted()
-	if run.dash_cd_t > 0.0 or run.swing_t > 0.0 or (run.line_rule and not painted) or run._mark_midstream() or run.tut >= 0:
+	if (run.line_rule and not painted) or run._mark_midstream() or run.tut >= 0:
 		return true
 	if (run.zero_in != null and run.zero_in.wind_t > 0.0) or (run.coach != null and run.coach.overlay_active()):
 		return true
@@ -96,7 +96,7 @@ func _wanted() -> bool:
 	if run.boons != null and not (run.boons.burns.is_empty() and run.boons.rings.is_empty() and run.boons.darts.is_empty()):
 		return true
 	for e: Unit in run.enemies:
-		if is_instance_valid(e) and (e.charge_t > 0.7 or e.has_marks()):
+		if is_instance_valid(e) and _marked(e):
 			return true
 	for m in run._modules():
 		if m == null or m == run.coach or m == run.boons or (painted and m == run.rule):
@@ -106,6 +106,11 @@ func _wanted() -> bool:
 		if m.has_method("draw_world") or (m.has_method("draw_overlay") and (not m.has_method("overlay_active") or m.overlay_active())):
 			return true
 	return false
+
+
+## Its wind-up is a quad of fx3d.gd where the ground is even, so a fight seldom needs the sheet at all.
+func _marked(e: Unit) -> bool:
+	return e.stuck_t > 0.0 or e.foe == "shield" or e.is_open() or ((e.wind_t > 0.0 or e.charge_t > 0.7) and not get_parent()._even)
 
 
 func _paint() -> void:
@@ -131,15 +136,18 @@ func _paint() -> void:
 	for e: Unit in run.enemies:
 		if not is_instance_valid(e):
 			continue
-		if e.charge_t > 0.7:
+		if e.charge_t > 0.7 and not get_parent()._even:
 			DrawKit.warn_lane(pen, e.position, e.charge_dir, 392.0 + e.radius, e.radius * 1.6, 1.0 - (e.charge_t - 0.7) / 0.8,
 				run.Pal.pick("bad", UI.RED), e.charge_t <= 0.7 + run.CL.AIM_LOCK)
-		if e.has_marks():
+		if _marked(e):
+			var wind := e.wind_t
+			if get_parent()._even:
+				e.wind_t = 0.0   # drawn by fx3d.gd
 			pen.draw_set_transform(e.position)
 			e._draw_marks(e.fog_alpha, pen)
+			e.wind_t = wind
 			pen.draw_set_transform(Vector2.ZERO)
 	if is_instance_valid(run.player):
-		run._draw_hero_marks(pen)
 		if run.tut >= 0 and not run.hud_touchy:
 			run._draw_practice(pen)
 		_all("draw_near", painted)

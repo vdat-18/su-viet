@@ -4,6 +4,8 @@ extends CanvasLayer
 
 const Coords := preload("res://src/view3d/coords.gd")
 const DrawKit := preload("res://src/game/draw_kit.gd")
+const GOLD := Color("ffc93c")
+const ALARM := Color("d8331f")
 const CROWD := 120.0      # battle pixels round the hero: three others in there and he gets his gold point
 
 var run
@@ -110,15 +112,32 @@ func _mark_wood() -> void:
 		_ring(e, 0.5, tone)
 		if e.is_boss:
 			var at: Vector2 = view.head(e) + Vector2(0, -8)
-			DrawKit.tri_q(pen, at + Vector2(-20, -26), at + Vector2(20, -26), at + Vector2(0, 9), UI.INK)
-			DrawKit.tri_q(pen, at + Vector2(-13.5, -22), at + Vector2(13.5, -22), at + Vector2(0, 2), tone)
+			_head(at + Vector2(0, 2), Vector2.DOWN, 24.0, tone)
 
 
 func _ring(u: Unit, more: float, tone: Color) -> void:
 	var r: float = Coords.pixels_per_metre(view.eye, view.canvas, Coords.to3(u.position, view.level)) * (u.radius * Coords.M + more)
 	pen.draw_set_transform(view.to_screen(u.position), 0.0, Vector2(r, r * sin(Coords.TILT)))
+	pen.draw_arc(Vector2.ZERO, 1.0, 0.0, TAU, 40, Color(UI.INK, 0.6), 5.5 / r)
 	pen.draw_arc(Vector2.ZERO, 1.0, 0.0, TAU, 40, tone, 3.0 / r)
 	pen.draw_set_transform(Vector2.ZERO)
+
+
+## The head of an arrow whose point is at `tip`, `long` canvas pixels, ground to an edge: one half in the light, one in the
+## shade, ink round it. Every pointer of the 3D view is this one: gold = the hero or a commander, red = an enemy.
+func _head(tip: Vector2, way: Vector2, long: float, tone: Color) -> void:
+	var side := way.orthogonal() * long * 0.56
+	var back := tip - way * long
+	var notch := tip - way * long * 0.70
+	var e := 3.2 if long > 20.0 else 2.6
+	var out := way * e * 2.0
+	var wide := (side.normalized() * 1.25 - way * 0.8) * e
+	var wide_ := (-side.normalized() * 1.25 - way * 0.8) * e
+	DrawKit.tri_q(pen, tip + out, back + side + wide, notch - way * e, UI.INK)
+	DrawKit.tri_q(pen, tip + out, back - side + wide_, notch - way * e, UI.INK)
+	var lit := side if side.x < 0.0 or (side.x == 0.0 and side.y < 0.0) else -side   # the sun stands in the west
+	DrawKit.tri_q(pen, tip, back + lit, notch, tone.lerp(Color("fff6d8"), 0.38))
+	DrawKit.tri_q(pen, tip, back - lit, notch, tone.darkened(0.12))
 
 
 ## A gold point over the hero whenever it is crowded round him, and his ring drawn through whoever stands in front of him.
@@ -144,8 +163,7 @@ func _mark_hero() -> void:
 		return
 	var at: Vector2 = view.head(p) + Vector2(0, -12)
 	var k := _mark
-	DrawKit.tri_q(pen, at + Vector2(-20, -26) * k, at + Vector2(20, -26) * k, at + Vector2(0, 9) * k, UI.INK)
-	DrawKit.tri_q(pen, at + Vector2(-13.5, -22) * k, at + Vector2(13.5, -22) * k, at + Vector2(0, 2) * k, view.HIS)
+	_head(at + Vector2(0, 2) * k, Vector2.DOWN, 25.0 * k, GOLD)
 
 
 ## An arrow at the rim for every enemy you cannot see.
@@ -164,10 +182,7 @@ func _arrows(screen: Rect2) -> void:
 		var k := minf(absf(inner.size.x * 0.5 / maxf(absf(d.x), 0.01)), absf(inner.size.y * 0.5 / maxf(absf(d.y), 0.01)))
 		var way := d.normalized()
 		var at: Vector2 = run._clear_of_hud(c + d * k, way)
-		var sz := 24.0 if e.is_boss else 16.0
-		var wing := way.orthogonal() * sz * 0.7
-		DrawKit.tri_q(pen, at + way * (sz + 7.0), at - way * (sz * 0.6 + 4.0) + wing * 1.45, at - way * (sz * 0.6 + 4.0) - wing * 1.45, UI.INK)
-		DrawKit.tri_q(pen, at + way * sz, at - way * sz * 0.6 + wing, at - way * sz * 0.6 - wing, UI.GOLD if e.is_boss else run.Pal.pick("bad", UI.RED))
+		_head(at + way * 12.0, way, 36.0 if e.is_boss else 25.0, GOLD if e.is_boss else run.Pal.pick("bad", ALARM))
 
 
 ## hit_fx.gd: where a number (wide = 0) or a word of this width goes.

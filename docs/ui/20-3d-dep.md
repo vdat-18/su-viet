@@ -80,13 +80,19 @@ Người phải khác đất ít nhất một bậc. Nét mực giữ cho ngư�
 - Cằm hơi ngẩng (`nod` trong toon.gdshader): máy quay nhìn từ trên xuống, không ngẩng thì chỉ thấy mũ. Mắt to, ở cao 1,665 m; băng đầu, mũ không xuống dưới 1,78.
 - Tay chân, tay áo vẽ bằng `Figure.pipe` / `Troop.limb`, áo và vạt bằng `Figure.gown` / `Era.gown` (sáu nếp), đầu bằng `Figure.skull`, mắt mày râu bằng `Figure.mark` (không lưng, không nét), đầu to ra bằng `Figure.grow_head` gọi **cuối cùng**. Đừng dùng hộp cho thứ gì bằng thịt hay vải.
 - Áo choàng của tướng có viền (`cape_trim`, `Figure.cape_border`): nhìn từ sau lưng, viền ấy là thứ tách tướng khỏi cỏ.
-- Phe không chỉ nhờ màu: vòng chân (ta xanh, địch đỏ, tướng vàng có viền mực), mũi nhọn vàng trên đầu tướng, dáng mũ và vũ khí.
+- Phe không chỉ nhờ màu: vòng chân khác **hình** (ta xanh, sáu nét đứt; địch đỏ, tám gai nhọn; tướng vàng, hai nét và mũi chỉ hướng nhìn), mũi nhọn vàng trên đầu tướng, dáng mũ và vũ khí.
 
 ## Nước
 - Nền chàm hoặc lục trầm, đám hoa văn **thủy ba** chìm, ít ngọn sóng dài, lấp lánh gom về một vệt nắng bên trái.
 - Lặng: nhìn thuyền trước, nhìn sóng sau. Nước rối hơn thuyền là sai.
 - `water.tone` là màu giữa, `deep` tối hơn khoảng 30 %. Sông phù sa `#8a9a80`, sông xanh `#6f9a90`, biển `#2f86a0`.
 - Bãi cạn vẽ bằng `Kit.shoal` với màu **rất nhạt** (alpha 0.10–0.18), không thành quả trứng xanh.
+
+## Đòn đánh và dấu hiệu
+- Một đòn là một nét bút: vệt chém hình lưỡi liềm, mép ngoài trắng có viền mực, phía trong khô cọ; chạy từ gốc tới ngọn rồi tan từ gốc. Trắng ngà là đòn thường, vàng là đòn kết. Không dùng mờ dần, hạt sáng hay vầng sáng.
+- Trúng: một nhát đục dọc theo hướng đòn. Đòn kết: mặt trời mười hai tia của trống đồng. Ngã: một vòng bụi xé, không có vệt đen hay đỏ.
+- Báo đòn: đỏ son, viền mực, **răng chỉ vào trong**, nền khắc vạch chéo; phần khắc đậm lan tới mép thì đòn rơi. Thêm nét trắng trong viền là đã khóa hướng. Răng và vạch để người mù màu vẫn biết; đừng bỏ.
+- Tên của địch có vệt đứt khúc màu cam, của ta là vệt trắng liền.
 
 ## Giao diện trên hình 3D
 Dùng chung cho cả bản 2D. Mọi mảnh nằm trong một tấm ảnh chung của `hud_skin.gd`, nên thêm bảng không thêm lệnh vẽ.

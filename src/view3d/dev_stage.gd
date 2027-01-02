@@ -15,6 +15,8 @@ extends Node
 ##   spot:83:60 the hero held at 83 % of the width and 60 % of the height of the map; the battle goes on
 ##   pose:42:50 the hero at that spot, seven enemies in a fixed ring round him who stand still: the same picture every time,
 ##              to compare two looks of the same battle (one draws back to strike, two are wounded)
+##   blows:42:50:5      "pose", and after a second a blow, an arrow each way, one fallen and three kinds of warnings; standing still
+##              5 frames later (blows:42:50:5:full = the finishing blow all round): the same flash before and after a change
 ##   hold:20    the battle with the bot from a fixed seed, standing still after that many seconds: the same picture before and
 ##              after a change of the look (with SHOT3D_STEP=1 before tools/shot3d.sh, which makes every frame equally long)
 ##   plain      nothing but the battle, and no card about lighter effects over the picture
@@ -97,7 +99,7 @@ func _process(delta: float) -> void:
 			run.stakes_left = 3
 			run.tide = 0.75 if _what == "land" else 0.45
 			run.player.position = Vector2(absi(_n) * 12.8, 150.0 if _n > 0 else 560.0)
-		"pose":
+		"pose", "blows":
 			run.phase_t = 0.0
 			if run.tide_mode:
 				run.tide = 0.8
@@ -114,6 +116,15 @@ func _process(delta: float) -> void:
 				e.speed = 0.0
 				e.heading = (_here() - e.position).angle()
 				e.hp = e.max_hp * (0.55 if k % 3 == 1 else 1.0)
+			if _what == "blows":
+				_frames += 1
+				var wait := int(str(run.args["stage"]).get_slice(":", 3))
+				if _frames >= 60:
+					_warn()
+				if _frames == 60:
+					_blow(str(run.args["stage"]).ends_with(":full"))
+				elif _frames == 61 + wait:
+					run.process_mode = Node.PROCESS_MODE_DISABLED
 		"hold":
 			if run.time_total >= _n:
 				run.process_mode = Node.PROCESS_MODE_DISABLED
@@ -147,6 +158,45 @@ func _process(delta: float) -> void:
 const RING := [Vector2(150, -60), Vector2(190, 50), Vector2(260, -130), Vector2(300, -10), Vector2(250, 120), Vector2(-60, -170), Vector2(400, -90)]
 
 
+var _frames := 0
+
+
+## What hits look like, through the same calls as in a fight (run._player_attack, _mark_hit, _kill).
+func _blow(full: bool) -> void:
+	run.swing_t = 0.18
+	run.swing_dir = Vector2.RIGHT
+	run.swing_full = full
+	run.swing_r = 105.0 * (1.35 if full else 1.0)
+	run.dash_cd_t = 0.5
+	run.player.heading = 0.0
+	var hit: Array = run.enemies.slice(0, 2)
+	for e: Unit in hit:
+		e.flash = 1.0
+		run._mark_hit(e, 64.0 if full else 18.0, {"src": "melee", "finisher": full}, run.player.position - e.position, false)
+	run.hitfx.star(run.enemies[2].position)
+	run.hitfx.ring(run.player.position, 40.0, 78.0)
+	var p = run._hero_proj(Vector2(0.9, -0.45).normalized(), 620.0, 0.0, {})
+	p.position += p.vel * 0.15
+	for k: int in [1, 5]:
+		run._enemy_shot(run.enemies[k], run.player.position, 1, 0.0, 0.0)
+	run._kill(run.enemies[6])
+	run.view3d.fx._trace_from = run.player.position + Vector2(-170, 30)
+	run.view3d.fx._trace_to = run.player.position
+	run.view3d.fx._trace_t = 0.0
+
+
+func _warn() -> void:
+	for k in mini(run.enemies.size(), 6):
+		var e: Unit = run.enemies[k]
+		if k < 3:
+			continue
+		e.wind_max = 1.0
+		e.wind_t = 0.5 if k != 4 else 0.1
+		e.wind_kind = ["heavy", "charge", "archer"][k - 3]
+		e.aim_at = run.player.position
+		e.lunge_len = 220.0
+
+
 func _here() -> Vector2:
 	return Vector2(run.WW * _n, run.WH * int(str(run.args["stage"]).get_slice(":", 2))) * 0.01
 
@@ -175,7 +225,7 @@ func _begin() -> void:
 		run.phase = phase_was
 		if _what != "ebb" and phase_was != "prep":
 			run._set_phase("prep")
-	if _what == "pose":
+	if _what in ["pose", "blows"]:
 		run.player.position = _here()
 		for u: Unit in run.army.allies if run.army != null else []:
 			u.position = _here() + (u.position - run.player.position).limit_length(90.0)
