@@ -1,0 +1,114 @@
+# 20. Cái đẹp của bản 3D
+
+Chuẩn mỹ thuật cho mọi trận. Kỹ thuật ở `18-ban-3d.md`, ý đồ từng trận ở `19-3d-moi-tran.md`, đúng sai lịch sử ở `docs/research/*3d*.md` (sử luôn thắng cái đẹp).
+
+**Một câu:** một sa bàn Việt Nam vẽ màu bột trên giấy dó, nắng thấp cuối chiều; chỗ vắng thì lặng, chỗ đánh thì sáng và đậm.
+
+Ba câu hỏi trước khi nộp một ảnh:
+1. Thu nhỏ còn 200 px: có thấy ngay tướng, chỗ đánh, hướng nắng không?
+2. Nheo mắt: có mảng sáng lớn và mảng tối lớn, hay mọi chỗ sáng như nhau?
+3. Có nơi nào cho mắt nghỉ không?
+
+## Ánh sáng
+Một mặt trời, hai màu: nắng **ấm**, bóng **lạnh**. Bóng không bao giờ là xám hay đen.
+
+| Khóa `light` trong tệp cảnh | Ngày (có sẵn) | Đêm (có sẵn) | Khoảng nên dùng |
+|---|---|---|---|
+| `from` độ nắng tới (0 bắc, 90 đông) | 257 | 257 | 245–290: nắng từ trái, bóng đổ sang phải, mặt người vẫn sáng |
+| `high` độ cao | 43 | 43 | 33 chiều muộn, 43 thường, 50 trưa biển; dưới 32 thì bóng che mất người |
+| `sun` | nắng vàng nhạt | trắng lạnh | `#fff3da` trưa, `#ffe9c6` chiều, `#e9eefc` trăng |
+| `shade` | xanh lam tím | xanh lam tím | `#7f9ccc` biển, `#8290c6` chiều, `#7f8cba` đêm |
+| `clouds` 0..1 | 0.8 | 0.25 | 0.35 đêm, 0.6 biển, 0.85 đồng trống quá phẳng |
+
+Thiếu khóa `light` thì trận dùng bộ có sẵn, và phần lớn trận nên để vậy. Chỉ ghi khi trận có giờ giấc riêng (ep16, ep22, ep23 là ba mẫu).
+
+- `ground.day` nhân lên **cả hình** (đêm `#8f9ccc`); `light.sun` chỉ nhân chỗ có nắng. Muốn đổi giờ thì đổi `day`, muốn đổi cái nóng lạnh của nắng thì đổi `sun`.
+- Bóng mây trôi nhưng **tránh tướng** trong khoảng 14 m: chỗ đánh luôn sáng. Đừng bỏ điều này.
+- Xa thì nhạt vào màu `ground.mist`; bốn góc hình tối và lạnh hơn một chút. Chọn `mist` ấm, nhạt cho ngày (`#eef0d4`), xanh tối cho đêm (`#262f4a`).
+- Đêm đẹp nhờ **một** nguồn ấm (`v.lamp`) giữa nền lạnh. Sáu đèn là tối đa, ba là đủ.
+
+## Độ sáng tối
+Từ sáng tới tối, đo trên ảnh chụp đã đổi sang xám:
+
+| Bậc | Cái gì |
+|---|---|
+| sáng nhất | mũi tên, mũi giáo, khăn áo trắng, chớp đòn, vòng vàng của tướng |
+| sáng | đường đất, nắng trên cỏ |
+| giữa | cỏ, nước, mái rạ |
+| tối | bóng đổ, rừng, đá ở mặt khuất |
+| tối nhất | nét mực của người, tóc, viền giao diện |
+
+Người phải khác đất ít nhất một bậc. Nét mực giữ cho người; đồ vật dùng nét mảnh (`k.line` 0.3–0.6); cỏ, lá, hoa không có nét.
+
+## Màu
+- Màu ghi trong JSON **không** phải màu trên hình: `Paint.mixed` pha thêm màu đất, rồi nắng và bóng nhân lên. Sửa xong phải chụp lại, không đoán.
+- Đất, cỏ, nước: trầm. Màu đậm chỉ dành cho **người, cờ, hoa gạo, lửa**. Đỏ son là của tướng, cờ và báo nguy; đừng trồng thêm đồ đỏ cạnh chỗ đánh.
+- Mỗi trận một cặp chủ đạo nóng và lạnh, một điểm nhấn.
+
+| Không khí | `grass` / `grass2` | `earth` / `road` | `day` / `mist` | Mẫu |
+|---|---|---|---|---|
+| xuân, đồng bằng | `#93b652` / `#77a047` | `#dcb673` / `#e2bf80` | `#fff6dc` / `#eef0d4` | ep04 |
+| làng, cờ lau | `#8fae4e` / `#749a46` | `#c9a062` / `#c9a062` | `#fff6e0` / `#e2e8d6` | ep12 |
+| mùa khô, chiều | `#a8a456` / `#7c9450` | `#c49a5c` / `#cda468` | `#fff0c8` / `#eee0b8` | ep16 |
+| đêm có lửa | `#84955c` / `#6f8350` | `#a98a62` / `#b8986c` | `#8f9fd6` / `#262f4a` | ep23 |
+
+`grass2` nên lạnh và tối hơn `grass` rõ một chút. Hai màu gần nhau thì đất phẳng lì; khác sắc quá thì thành áo rằn ri.
+
+## Mặt đất
+- Ba lớp loang mỏng, mép rách như cọ hết màu, thêm cụm cỏ khắc ba nhát của tranh Đông Hồ. Tất cả lấy từ `paint.gd`; đừng thêm một kiểu nhiễu khác.
+- Cỏ hoa thật (`meadow`) mọc thành **đám**, dày ở mép đường, mép rừng, chân đá; thưa ở chỗ đánh. Tắt: `"meadow": "none"` (sân gạch, bãi cát, phố).
+- Đường là chỗ sáng nhất của đất: dùng nó dẫn mắt tới nơi phải đến.
+- Ruộng: gốc mạ năm lá xòe trên nước lặng; `field/0..3` là bỏ hoang, khô nứt, mạ xanh, lúa chín.
+
+## Cây, đá, nhà
+- Dáng trước, chi tiết sau. Cây là vài tán **tròn** to nhỏ khác nhau, không phải một cục.
+- Chất liệu: `M_LEAF` với `soft = 1` cho lá và hoa; `M_STONE` với `soft = 0.6` cho đá; `M_STRAW` cho rạ; `M_BLADE` cho cỏ, mạ. Dùng xong trả về `M_PLAIN` và `soft = 0`.
+- Cây cối Việt: tre (ngọn rủ), chuối, cau, cọ, đa, gạo, dừa nước, lau, sen. Không thông nhọn kiểu Âu (thông Yên Tử và vùng cao thì được).
+- Ba tầng sâu: lá ở góc gần (tự có trên máy tính, tự lùi khi có người, không có trên điện thoại và trong sương), chỗ đánh, rừng hoặc núi nhạt dần phía bắc. Trận nào phía bắc trống thì thêm `border.north` hoặc một, hai vật xa có `haze` 0.35–0.6.
+- Vật cao để ngoài vùng đi được.
+
+## Người
+- Dáng lùn, to hơn thật, chân trần; khăn, nón, giáp phải nhận ra được từ xa.
+- Mỗi tốp **một màu vải chính và một màu nhấn** (cổ áo, đai, khăn) sáng hơn hẳn. Đừng để nâu trên nâu: quân sứ quân (ep12) có áo nâu đỏ, mũ da sẫm, cổ áo vàng đất.
+- Da: `#e3b081` làm gốc. Mặt trong bóng vẫn phải thấy là mặt.
+- Phe không chỉ nhờ màu: vòng chân (ta xanh, địch đỏ, tướng vàng có viền mực), mũi nhọn vàng trên đầu tướng, dáng mũ và vũ khí.
+
+## Nước
+- Nền chàm hoặc lục trầm, đám hoa văn **thủy ba** chìm, ít ngọn sóng dài, lấp lánh gom về một vệt nắng bên trái.
+- Lặng: nhìn thuyền trước, nhìn sóng sau. Nước rối hơn thuyền là sai.
+- `water.tone` là màu giữa, `deep` tối hơn khoảng 30 %. Sông phù sa `#8a9a80`, sông xanh `#6f9a90`, biển `#2f86a0`.
+- Bãi cạn vẽ bằng `Kit.shoal` với màu **rất nhạt** (alpha 0.10–0.18), không thành quả trứng xanh.
+
+## Giao diện trên hình 3D
+Chưa ai làm phần này; người làm tiếp theo theo các ý sau.
+- Bảng đen ở góc đang nặng nhất hình. Hướng tới: sơn mài nâu đỏ trong hơn (khoảng 70 %), viền vàng mảnh 1 px, thấp và gọn hơn; không che quá một phần sáu chiều ngang ở 1280.
+- Bản đồ nhỏ (`chart.gd`): giấy dó, đường, sông, rừng nhạt; chấm người đậm. Không thêm lệnh vẽ.
+- Vòng nơi phải đến: nét mảnh vàng ngà, tia trống đồng ở trong (`Kit.ring`). Vòng báo đòn: đỏ, dày, có mảng; **không** làm nhạt đi.
+- Chữ trên cảnh: một dòng, nhỏ, chỉ hiện khi ở gần. Một lúc không quá ba chữ nổi ngoài số sát thương.
+- Vòng, vệt của luật: tránh nét đứt cam dài theo đường (ep21 trông như vạch sơn đường nhựa).
+
+## Nên và đừng
+| Nên | Đừng |
+|---|---|
+| một mảng sáng lớn quanh chỗ đánh | sáng đều cả màn hình |
+| bóng lam, mép cọ | bóng đen, xám, mép răng cưa |
+| lặp ba cỡ khác nhau, xoay khác nhau | chép một cây thành hàng |
+| bớt đồ ở giữa, thêm ở mép | rải đều mọi nơi |
+| sửa bằng khóa của tệp cảnh | sửa shader chung vì một trận |
+| chụp cùng một lúc trước và sau | khen theo trí nhớ |
+
+## Cách làm một trận
+```bash
+# ảnh trước và sau, cùng một lúc của trận (hạt giống cố định, dừng ở giây 14)
+SHOT3D_STEP=1 bash tools/shot3d.sh url out/ep05_sau "--scene=run,--ep=ep05_batrieu,--nobrief,--view=3d,--bot,--stage=hold:14" "l w31000 s:a"
+# cỡ điện thoại
+SHOT3D_STEP=1 bash tools/shot3d.sh url out/ep05_dt "--scene=run,--ep=ep05_batrieu,--nobrief,--view=3d,--bot,--stage=hold:14" "l w31000 s:a" 844x390
+# đo đông quân: không dùng SHOT3D_STEP
+bash tools/shot3d.sh url out/do "--scene=run,--ep=ep05_batrieu,--nobrief,--view=3d,--stage=crowd:45" "l w5000 f:5000 f:5000"
+```
+1. Chụp `hold:6`, `hold:14`, `hold:30`. Xem cả cỡ lớn lẫn cỡ nhỏ.
+2. Sửa theo thứ tự: `ground` (bốn màu đất), `day` và `mist`, `water`, rồi mới tới `light`, `border`, `props`, màu vải.
+3. Phần lớn trận chỉ cần đổi năm tới mười dòng JSON. Cần mô hình mới thì làm **một** thứ làm nên nơi ấy.
+4. Chạy `EPS=ep05 ... view3d_scenes_tests.gd`, rồi đo đông quân: 60 hình/giây, lệnh vẽ không tăng quá 5.
+
+Giá của bộ hình này, ep12 với 45 địch, Chrome ngầm 1280x720, máy rảnh: 60 hình/giây; mã 10,6–10,9 ms (trước khi đổi 10,4–10,9 ms); 92–102 lệnh vẽ (trước 88–111). Cỏ của cả trận là ba lệnh vẽ, bóng vật đứng yên không tốn lệnh nào trong trận.

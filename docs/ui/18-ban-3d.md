@@ -52,6 +52,7 @@ Một trận = **một tệp JSON** (ai là ai, màu đất, vật trang trí) v
 | `fall` | `"leave"`: lính lui khỏi trận chứ không ngã (thế kỷ 20) |
 | `shot` | `{"enemy": "projectile/4"}`: đạn của địch (2 tên lửa, 3 đá, 4 đạn súng) |
 | `ground`, `water` | thiếu màu nào thì lấy màu bản đồ 2D. `day` = màu nắng, `sea` = `none`/`east`/`west` |
+| `light` | nắng, bóng, mây: `{"from": 262, "high": 36, "sun": "#ffe6bf", "shade": "#8f9ccb", "clouds": 0.6}`, thiếu khóa nào thì có sẵn cho ngày và đêm; xem `20-3d-dep.md` |
 | `features` | đổi đá, tường, chòi, rừng của bản đồ: `{"rock": {"m": "rock/2", "scale": 1.2}, "hut": "none"}`; tường, lũy thêm được `"tint"`. Chân luôn đúng chỗ luật chặn |
 | `border`, `mounds`, `fx` | cây quanh bản đồ `{"north": [...], "every": 52}`; gò `{"at", "r", "h"}` (m); `{"rain", "wind", "embers"}` 0..1 |
 | `view` | `{"north": 8}`: máy quay nhìn lên phía bắc thêm chừng ấy mét (tàu ngoài khơi, núi xa); tướng vẫn ở trong hình |
@@ -187,6 +188,9 @@ Canh bằng `tests/view3d_field_tests.gd`: thứ gì chặn đường mà không
 | `ground_canvas.gd` | vẽ các dấu cảnh báo 2D có sẵn (`draw_ground`) lên một tấm phủ sát mặt nước (`flat`, kiểu 4: nền nhạt, viền rõ); trên 20 địch thì vẽ lại cách một khung |
 | `labels.gd` | lớp 2D dưới HUD: số sát thương, vòng của tướng khi bị thuyền che, tên, mũi tên chỉ địch ngoài màn hình |
 | `fx3d.gd` | nước bắn, gỗ vỡ, ván trôi, giọt từ mái chèo, vòng sóng, thanh máu; nhận dấu đánh từ `hit_fx.gd` |
+| `world/light.gd` | nắng, bóng của vật đứng yên, bóng mây |
+| `paint.gd` | tờ cọ chung của ba shader; pha dịu màu đất |
+| `chart.gd` | nền bản đồ nhỏ trong 3D: đường, sông, rừng, đá; vẽ một lần, nằm dưới các chấm của `run.gd` |
 | `world/life.gd` | cò bay qua, bướm (đêm: đom đóm), khói mái nhà, lá ở hai góc dưới (tự lùi khi có người đứng đó); chỉ để ngắm, tắt khi "hiệu ứng nhẹ" hoặc giảm chuyển động |
 | `model_room.gd`, `dev_stage.gd` | để xem và để đo |
 | `shaders/` | `toon` (mọi mô hình), `flat` (bóng, vòng, vệt nước, bọt cọc, cảnh báo, vệt tên, thanh máu: số đầu của `custom`), `water`, `land` |
@@ -213,7 +217,12 @@ static func build(k: MeshKit, variant := 0) -> void:
 
 ### Ánh sáng, chất liệu, bóng
 
-- Nắng thấp từ phía tây, ghi thẳng trong `toon` và `land` (cùng một vectơ). Bóng dài của mọi vật đổ theo `Field.LEAN` (mét bóng cho mỗi mét cao): đổi hướng nắng thì đổi cả ba chỗ. Vật đứng yên: `field.shadows()` gom thành **một** lệnh vẽ; người: hình số 7 của `flat`.
+- **Đọc `20-3d-dep.md` trước khi đổi màu, ánh sáng, cây, nước, giao diện**: đó là chuẩn mỹ thuật của mọi trận.
+- `world/light.gd`: mặt trời là một hướng và hai màu (`sun_tone` ấm, `shade_tone` lạnh) mà `toon`, `land`, `water` cùng đọc; không có đèn của engine. Bóng của vật đứng yên là **một ảnh** chụp từ phía mặt trời, vẽ sau màn che (`still_map`), trong trận không tốn lệnh vẽ. Vật dẹt hoặc quá to thì ghi tên vào `NO_SHADE`. Ảnh đang vẽ thì vật liệu vẽ nó không được đọc nó (WebGL bỏ cả lượt mà không báo), nên `toon` nhận `still_map` sau cùng.
+- Bóng người là hình số 7 của `flat`, đổ theo `light.lean`. Bóng thuyền là vệt mềm lệch theo `light.lean`.
+- `paint.gd`: một tờ cọ 256x256 tạo bằng mã (R mảng loang, G cọ khô, B thớ giấy, A chấm), ba shader cùng đọc. Vật liệu mới dùng `land`, `water`, `toon` phải gán `brush`. `Paint.mixed` pha màu đất của tệp cảnh cho dịu lại: màu trên hình nhạt hơn màu ghi trong JSON.
+- `custom.y = -0.25` = vật đứng yên (`view3d._root`), người thì từ 0 trở lên: nhờ vậy người bước vào bóng cây sẽ tối theo, còn vật thì không tự che mình.
+- `flat` làm tối màu nó nhận (`#ffe488` hiện ra `#ffc93c`): chọn màu sáng hơn rồi đo trên ảnh chụp.
 - `k.made` là chất liệu: `M_LEAF` lá, `M_STONE` đá (vân, rêu), `M_STRAW` rạ, `M_BLADE` cỏ. `k.soft` 0..1 cho ánh sáng lượn tròn thay vì gãy từng mặt. **Trả cả hai về như cũ sau khi dùng.**
 - Cỏ, hoa, dương xỉ, sỏi: `field.meadow()`, mô hình `meadow`, số ngẫu nhiên riêng theo tên trận. Bỏ ở một trận: `"meadow": "none"` trong tệp cảnh.
 - Ngoài mép bản đồ 9 m đất dâng lên (`land._rise`); trong bản đồ cao đúng 0, nên luật 2D và chỗ bấm không đổi.
@@ -277,7 +286,7 @@ Chữ nổi trong trận (`words` của bộ nối, tên sự kiện, thanh máu
 
 Nhiều người làm song song: mỗi người một tiền tố ảnh riêng; cổng tự chọn; dùng chung bản xuất bằng `SHOT3D_BASE=<thư mục>`. Bước `l` chỉ báo trò chơi đã vẽ, chưa phải đã vào trận: chờ thêm `w9000` trở lên. Xuất đầy đủ có thể đụng vào `assets/*.import`; trả lại bằng `git checkout -- assets`.
 
-Cảnh dựng sẵn, thêm `,--stage=<tên>` vào chuỗi của `shot3d.sh url` (2D cũng chạy): `low` nước cạn có cọc, `tide:55` giữ nước ở mức đó, `fall` nước rút trong 20 giây (không có địch), `ebb` thuyền mắc cọc, `marks` mọi loại cảnh báo, `crowd:45` đông quân để đo, `pose:38:50` tướng đứng yên ở 38 % ngang, 50 % dọc với bảy địch quanh (để chụp trước và sau cùng một lúc). `land:30`, `gold:30` bờ sông không HUD (số âm = bờ nam), `vista:10` cảnh mở màn đứng yên; thêm `:low` sau cùng để xem hiệu ứng nhẹ. `--boss` vào thẳng đợt Lưu Hoằng Tháo.
+Cảnh dựng sẵn, thêm `,--stage=<tên>` vào chuỗi của `shot3d.sh url` (2D cũng chạy): `low` nước cạn có cọc, `tide:55` giữ nước ở mức đó, `fall` nước rút trong 20 giây (không có địch), `ebb` thuyền mắc cọc, `marks` mọi loại cảnh báo, `crowd:45` đông quân để đo, `hold:14` trận có bot, hạt giống cố định, đứng hình sau 14 giây (kèm `SHOT3D_STEP=1` trước lệnh: ảnh trước và sau thường đúng cùng một lúc), `pose:38:50` tướng đứng yên ở 38 % ngang, 50 % dọc với bảy địch quanh (để chụp trước và sau cùng một lúc). `land:30`, `gold:30` bờ sông không HUD (số âm = bờ nam), `vista:10` cảnh mở màn đứng yên; thêm `:low` sau cùng để xem hiệu ứng nhẹ. `--boss` vào thẳng đợt Lưu Hoằng Tháo.
 
 Trong phòng mô hình (`--scene=model_room`): trái/phải đổi mô hình, lên/xuống đổi động tác, cách dừng xoay.
 
