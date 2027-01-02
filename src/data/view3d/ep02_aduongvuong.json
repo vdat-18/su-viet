@@ -3,12 +3,19 @@
  "button": true,
  "cast": {"light": "soldier_north/0", "archer": "soldier_north/1", "heavy": "soldier_north/2", "boss": "general/0", "hero": "hero_young", "ally:spear": "soldier_lac/0", "ally:archer": "soldier_lac/1", "target": {"m": "standard/4", "size": 0.56}},
  "end": "yield",
- "ground": {"grass": "#c0a458", "grass2": "#a39a4c", "earth": "#bd7c45", "road": "#d9a468", "day": "#ffecc6", "mist": "#f0d6a6"},
- "water": {"tone": "#4f9a96", "deep": "#2f6a72"},
+ "light": {"from": 264, "high": 49, "sun": "#fff0cc", "shade": "#8c84b6", "clouds": 0.35},
+ "ground": {"grass": "#cf9a54", "grass2": "#9c8a3e", "earth": "#b2552f", "road": "#d98a54", "day": "#fff0d8", "mist": "#f6d6a4"},
+ "water": {"tone": "#3f9c94", "deep": "#24666c"},
  "features": {"rampart": "wall/1", "palisade": "wall/0", "stakes": "stake/0"},
  "border": {"north": ["tree/2", "tree_light/1", "tree/5", "tree_light/1"], "south": ["reeds/1", "reeds/1", "tree/4"], "every": 62},
  "patches": [
   {"kind": "trodden", "at": [0.5, 0.5], "r": [23, 19]}
+ ],
+ "paint": [
+  {"t": "road", "pts": [[0.5, 0.6], [0.502, 0.72], [0.497, 0.86], [0.5, 1.0]], "w": 3.4, "y": 0.006},
+  {"t": "road", "pts": [[0.44, 0.5], [0.33, 0.5], [0.2, 0.475], [0.0, 0.45]], "w": 2.8, "y": 0.006},
+  {"t": "road", "pts": [[0.5, 0.38], [0.498, 0.2], [0.5, 0.0]], "w": 3.4, "y": 0.006},
+  {"t": "road", "pts": [[0.55, 0.44], [0.66, 0.43], [0.8, 0.52], [1.0, 0.56]], "w": 2.8, "y": 0.006}
  ],
  "props": [
   {"m": "hut/1", "at": [0.2, -0.1], "turn": 50, "s": 1.25},

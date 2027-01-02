@@ -23,10 +23,9 @@ func still(run) -> Array:
 	var out := []
 	for pl: Dictionary in run.rule.plots:
 		var p: Vector2 = pl["p"]
-		out.append(["old_set", 2, Transform3D(Basis(Vector3.UP, 0.3 * out.size()).scaled(Vector3.ONE * (float(run.rule.PLOT_R) * Coords.M / 12.5)), Coords.to3(p, 0.05)), Color.WHITE, 0.0, false, 0.0])
 		var spots := PackedVector2Array()
 		for i in TUFTS:
-			spots.append(p + Vector2.from_angle(i * 2.39996 + out.size()) * sqrt((i + 0.6) / TUFTS) * float(run.rule.PLOT_R) * 0.86)
+			spots.append(p + Vector2.from_angle(i * 2.39996 + _at.size() + 1.0) * sqrt((i + 0.6) / TUFTS) * float(run.rule.PLOT_R) * 0.86)
 		var order := PackedVector2Array()
 		for i in TUFTS:   # lost here and there, not from the middle out
 			order.append(spots[(i * 13 + 5) % TUFTS])
@@ -45,6 +44,8 @@ static func trodden(run, p: Vector2) -> bool:
 
 func step(v, run, delta: float, calm: bool) -> void:
 	for n: int in run.rule.plots.size():
+		# not among the still things: those throw a shadow (world/light.gd), and all who stand on the field would stand in it
+		v.put("old_set/2", run.rule.plots[n]["p"], 0.3 * n, float(run.rule.PLOT_R) * Coords.M / 12.5, Color.WHITE, Color(0, -0.25, 0, 0), 0.05)
 		var left := ceili(float(run.rule.plots[n]["grain"]) / run.rule.FULL * TUFTS)
 		for i in TUFTS:
 			var id := n * 100 + i
@@ -53,7 +54,7 @@ func step(v, run, delta: float, calm: bool) -> void:
 			var turn := i * 1.7 + n
 			var up := 0.9 + 0.2 * float((i * 7) % 5) / 4.0
 			if k < 1.0:
-				v.put(RIPE, _at[n][i], turn, up * (1.0 - 0.7 * k), Color.WHITE, Color(0, 0, 0, float(i % 10) * 0.1))
+				v.put(RIPE, _at[n][i], turn, 1.18 * up * (1.0 - 0.7 * k), Color.WHITE, Color(0, 0, 0, float(i % 10) * 0.1))
 			if k > 0.3:
 				v.put(FLAT, _at[n][i], turn, 1.0)
 	if v.low or calm:

@@ -1,24 +1,23 @@
 {
  "note": "docs/research/3d-co-dai.md",
  "button": true,
- "cast": {
-  "light": "bandit/0",
-  "archer": "bandit/1",
-  "heavy": "bandit/2",
-  "boss": "bandit/3",
-  "hero": "hero_young",
-  "ally:spear": "soldier_cham/2",
-  "ally:archer": "soldier_cham/3",
-  "target": "hut/2"
- },
+ "cast": {"light": "bandit/0", "archer": "bandit/1", "heavy": "bandit/2", "boss": "bandit/3", "hero": "hero_young", "ally:spear": "soldier_cham/2", "ally:archer": "soldier_cham/3", "target": "hut/2"},
  "end": "yield",
- "ground": {"grass": "#7f9a45", "grass2": "#6a8a3c", "earth": "#8a7350", "road": "#8a7350", "day": "#ffe6c4", "mist": "#e0c0a0"},
- "water": {"tone": "#6a7c70", "deep": "#3a6a7c"},
- "features": {
-  "hut": "hut/2",
-  "palisade": "wall/0",
-  "forest": {"m": "palm_light/1", "scale": 1.25}
- },
+ "light": {"from": 262, "high": 33, "sun": "#ffd896", "shade": "#7672ba", "clouds": 0.6},
+ "ground": {"grass": "#a3a04c", "grass2": "#5f7f54", "earth": "#98704e", "road": "#c09a6c", "day": "#ffe2c0", "mist": "#f3b68e"},
+ "water": {"tone": "#a08a94", "deep": "#4b5680", "shallow": "#dba888"},
+ "features": {"hut": "hut/2", "palisade": "wall/0", "forest": {"m": "palm_light/1", "scale": 1.25}},
+ "border": {"north": ["reeds/0", "reeds/1"], "south": ["reeds/0"], "every": 90},
+ "mounds": [
+  {"at": [0.17, 0.3], "r": 21, "h": 1.0},
+  {"at": [0.17, 0.7], "r": 21, "h": 1.0},
+  {"at": [0.36, 0.5], "r": 21, "h": 1.0},
+  {"at": [0.1525, 0.5], "r": 11, "h": 1.0}
+ ],
+ "paint": [
+  {"t": "river", "pts": [[-0.2, 0.14], [1.2, 0.14]], "w": 4.6, "y": 0.03},
+  {"t": "river", "pts": [[0.67, 0.14], [0.67, 1.25]], "w": 4, "y": 0.02}
+ ],
  "props": [
   {"m": "trade_ship/1", "at": [0.52, 0.14], "s": 1.6, "turn": 90},
   {"m": "sampan/0", "at": [0.3, 0.145], "s": 1.3, "turn": 84},
@@ -42,16 +41,5 @@
   {"m": "tree/5", "at": [-0.04, 0.62], "s": 1.1},
   {"m": "tree/5", "at": [1.04, 0.25], "s": 1},
   {"m": "tree/5", "at": [1.03, 0.85], "s": 1}
- ],
- "mounds": [
-  {"at": [0.17, 0.3], "r": 21, "h": 1.0},
-  {"at": [0.17, 0.7], "r": 21, "h": 1.0},
-  {"at": [0.36, 0.5], "r": 21, "h": 1.0},
-  {"at": [0.1525, 0.5], "r": 11, "h": 1.0}
- ],
- "paint": [
-  {"t": "river", "pts": [[-0.2, 0.14], [1.2, 0.14]], "w": 4.6, "y": 0.03},
-  {"t": "river", "pts": [[0.67, 0.14], [0.67, 1.25]], "w": 4, "y": 0.02}
- ],
- "border": {"north": ["reeds/0", "reeds/1"], "south": ["reeds/0"], "every": 90}
+ ]
 }

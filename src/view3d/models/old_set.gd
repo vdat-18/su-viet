@@ -52,19 +52,22 @@ static func build(k: MeshKit, variant := 0) -> void:
 static func _rice(k: MeshKit) -> void:
 	k.part(MeshKit.P_SAIL)
 	k.line = 0.0
+	var first := k._v.size()
 	for i in 4:
 		var a := i * 2.094 + 0.4
 		var at := Vector3(cos(a), 0, sin(a)) * (0.0 if i == 0 else 1.15)
 		for j in 3:
 			var b := j * 2.094 + i
 			var out := Vector3(cos(b), 0, sin(b))
-			Nature.bent(k, at + out * 0.10, at + out * 0.75 + Vector3(0, 1.6 + 0.2 * (j % 2), 0), 0.42, 0.2, Color("b0b050") if j % 2 == 0 else Color("d2ba54"))
+			Nature.bent(k, at + out * 0.10, at + out * 0.75 + Vector3(0, 1.6 + 0.2 * (j % 2), 0), 0.42, 0.2, Color("c6b44e") if j % 2 == 0 else Color("e6c65a"))
 			if j < 2:   # the ear hangs over, heavy
 				var from := k._v.size()
 				k.tone = Color("f6cc55") if i % 2 == 0 else Color("e9b942")
 				Nature.spindle(k, at + out * 0.5 + Vector3(0, 2.0, 0), at + out * 1.2 + Vector3(0, 1.3, 0), 0.36, 0.22)
 				for n in range(from, k._v.size()):
 					k._n[n] = (k._n[n] * 0.7 + Vector3.UP * 0.6).normalized()
+	for n in range(first, k._v.size()):   # a ripe field takes the light from above, whichever way a leaf turns
+		k._n[n] = (k._n[n] * 0.35 + Vector3(-0.35, 1.0, 0.25)).normalized()
 	k.line = 1.0
 	k.part(MeshKit.P_BODY)
 
@@ -79,7 +82,7 @@ static func _trampled(k: MeshKit) -> void:
 		Nature.blade(k, at + Vector3(0, 0.08, 0), at + way * 1.5 + Vector3(0, 0.16, 0), 0.42, 0.14)
 
 
-## Water that holds the sky, rows of stubble as strokes, a bank one steps over.
+## The water is let off before the harvest: a floor of gold straw with the rows as strokes, a last gleam between them, a bank one steps over.
 static func _paddy(k: MeshKit, h: Hazard) -> void:
 	k.line = 0.0
 	var n := 28
@@ -93,19 +96,19 @@ static func _paddy(k: MeshKit, h: Hazard) -> void:
 	for i in n:
 		floor_.append(ring[i] + Vector3(0, 0.035, 0))
 		t.append_array([0, 1 + i, 1 + (i + 1) % n])
-	k.tone = Color("93aa8c")
+	k.tone = Color("d8b455")
 	k.solid(floor_, t)
 	var up := PackedVector3Array([Vector3.UP])
 	for i in 9:   # mud between, and light on the water
 		var z := -9.6 + 2.4 * i
 		var x := sqrt(maxf(0.0, 11.2 * 11.2 - z * z))
-		h.stroke(PackedVector3Array([Vector3(-x, 0.045, z), Vector3(x, 0.045, z)]), up, 0.9, 0.9, Color("8d7448"), 0.0)
-		h.stroke(PackedVector3Array([Vector3(-x * 0.7 + 2.0 * (i % 3), 0.05, z + 1.1), Vector3(-x * 0.1 + 2.4 * (i % 3), 0.05, z + 1.1)]), up, 0.26, 0.1, Color("e6efdc"), 0.005)
+		h.stroke(PackedVector3Array([Vector3(-x, 0.045, z), Vector3(x, 0.045, z)]), up, 0.9, 0.9, Color("b98c40"), 0.0)
+		h.stroke(PackedVector3Array([Vector3(-x * 0.7 + 2.0 * (i % 3), 0.05, z + 1.1), Vector3(-x * 0.1 + 2.4 * (i % 3), 0.05, z + 1.1)]), up, 0.26, 0.1, Color("f6e6a8"), 0.005)
 	k.line = 0.8
 	for i in n:
 		if i % 9 == 4:   # where one walks in
 			continue
-		k.tone = Color("a9824f") if i % 2 == 0 else Color("b48c56")
+		k.tone = Color("b98d55") if i % 2 == 0 else Color("c69a5e")
 		k.beam(ring[i] + Vector3(0, 0.14, 0), ring[i + 1] * 1.004 + Vector3(0, 0.14, 0), 0.85, 0.42)
 
 

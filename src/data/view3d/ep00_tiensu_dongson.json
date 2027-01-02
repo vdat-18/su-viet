@@ -4,12 +4,13 @@
  "cast": {"light": "beast/0", "archer": "beast/0", "heavy": "beast/1", "boss": "tiger/0", "hero": "hero_young", "ally:spear": "soldier_lac/2", "ally:archer": "soldier_lac/3", "target": {"m": "old_set/13", "turn": 52, "size": 1.0}},
  "as": {"light": "beast", "archer": "beast", "heavy": "beast", "boss": "beast"},
  "end": "flee",
- "ground": {"grass": "#a5ad4a", "grass2": "#7f9a40", "earth": "#cfa962", "road": "#d8b26e", "day": "#ffedc0", "mist": "#f8e6bc"},
+ "light": {"from": 252, "high": 36, "sun": "#ffe09c", "shade": "#7f95b6", "clouds": 0.45},
+ "ground": {"grass": "#c0b44c", "grass2": "#879c42", "earth": "#cf9f52", "road": "#eecb84", "day": "#fff0c8", "mist": "#fbe3b2"},
  "water": {"tone": "#7fa69a", "deep": "#4f8280"},
- "features": {"hut": {"m": "hut/1", "turn": 58}, "palisade": "wall/0", "tree": "tree/0"},
+ "features": {"hut": {"m": "hut/1", "turn": 58}, "palisade": {"m": "wall/6", "scale": 1.15}, "tree": "tree/0"},
  "border": {"north": ["tree/2", "tree_light/1", "tree/5", "tree_light/0", "tree/2"], "south": ["old_set/0", "reeds/1", "old_set/0"], "every": 58},
  "patches": [
-  {"kind": "trodden", "at": [0.5, 0.5], "r": [20, 15]}
+  {"kind": "trodden", "at": [0.135, 0.37], "r": [9, 6]}
  ],
  "props": [
   {"m": "hill/1", "at": [0.16, -0.3], "s": 1.9, "turn": 20, "haze": 0.4},
@@ -22,6 +23,26 @@
   {"m": "hut/1", "at": [0.74, -0.12], "turn": 55, "s": 1.2, "extra": true},
   {"m": "tree/5", "at": [0.52, -0.07], "s": 1.3},
   {"m": "tree/5", "at": [0.04, -0.07], "s": 1.2},
-  {"m": "tree/5", "at": [0.84, -0.07], "s": 1.3}
+  {"m": "tree/5", "at": [0.84, -0.07], "s": 1.3},
+  {"m": "field/3", "at": [0.665, 0.07], "thin": false},
+  {"m": "field/3", "at": [0.665, 0.128], "thin": false},
+  {"m": "field/3", "at": [0.711, 0.07], "thin": false},
+  {"m": "field/3", "at": [0.711, 0.128], "thin": false},
+  {"m": "field/3", "at": [0.757, 0.07], "thin": false},
+  {"m": "field/3", "at": [0.757, 0.128], "thin": false},
+  {"m": "field/3", "at": [0.6, 0.865], "thin": false},
+  {"m": "field/3", "at": [0.6, 0.923], "thin": false},
+  {"m": "field/3", "at": [0.646, 0.865], "thin": false},
+  {"m": "field/3", "at": [0.646, 0.923], "thin": false},
+  {"m": "field/3", "at": [0.692, 0.865], "thin": false},
+  {"m": "field/3", "at": [0.692, 0.923], "thin": false},
+  {"m": "rock/3", "at": [0.455, -0.035], "s": 1.3},
+  {"m": "rock/3", "at": [0.49, -0.05], "turn": 70},
+  {"m": "rock/3", "at": [0.2, -0.045], "s": 1.2, "turn": 40},
+  {"m": "rock/3", "at": [-0.025, 0.3], "s": 1.3},
+  {"m": "rock/3", "at": [-0.03, 0.4], "turn": 120},
+  {"m": "tree/2", "at": [-0.05, 0.18], "s": 1.2},
+  {"m": "tree/5", "at": [-0.045, 0.56], "s": 1.2},
+  {"m": "tree/4", "at": [-0.03, 0.7], "s": 1.1}
  ]
 }

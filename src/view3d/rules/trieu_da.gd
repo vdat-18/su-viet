@@ -6,8 +6,8 @@ const Kit := preload("res://src/view3d/rules_kit.gd")
 const SIGN := Color("ffd24d")   # gold that stays gold over its ink line, flat on the ground
 const Coords := preload("res://src/view3d/coords.gd")
 const Land := preload("res://src/view3d/world/land.gd")
-const CALM := Color("#e6efe4")
-const TENSE := Color("#ffc6a4")
+const CALM := Color("#eef5f4")
+const TENSE := Color("#ffb48c")
 
 var _puff := 0.0
 var _heat := 0.3

@@ -3,8 +3,9 @@
  "button": true,
  "cast": {"light": "soldier_north/3", "archer": "soldier_north/4", "heavy": "soldier_north/5", "boss": "general/2", "hero": "hero_young", "ally:spear": "soldier_lac/0", "ally:archer": "soldier_lac/1", "hero_ally": "hero_friend/0"},
  "end": "flee",
- "ground": {"grass": "#93b652", "grass2": "#77a047", "earth": "#dcb673", "road": "#e2bf80", "day": "#fff6dc", "mist": "#eef0d4"},
- "water": {"tone": "#4f95a4", "deep": "#2f6a7c"},
+ "light": {"from": 260, "high": 44, "sun": "#fff4dc", "shade": "#7d9ac8", "clouds": 0.6},
+ "ground": {"grass": "#8fbf58", "grass2": "#579a5c", "earth": "#d9b070", "road": "#ead0a0", "day": "#fdf9e8", "mist": "#e0eedd"},
+ "water": {"tone": "#4fa0ae", "deep": "#2c6b82"},
  "features": {"forest": "tree_light/1", "palisade": "wall/0"},
  "border": {"north": ["tree_light/1", "tree_light/0", "tree/4", "tree_light/1"], "south": ["reeds/1", "reeds/1", "tree/4"], "every": 58},
  "patches": [

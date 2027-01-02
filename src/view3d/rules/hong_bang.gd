@@ -9,22 +9,17 @@ const Coords := preload("res://src/view3d/coords.gd")
 const DrawKit := preload("res://src/game/draw_kit.gd")
 const DEEP := Color("1f5573")
 const PIECE := 57.0       # battle pixels a piece of the edge covers
-const GLOOM := Color(0.66, 0.75, 0.86)   # the light under the clouds when the water is high
+const GLOOM := Color(0.60, 0.70, 0.82)   # the light under the clouds when the water is high
 const FOLK: Array[Vector3] = [Vector3(34, 30, 1), Vector3(-18, 42, 0), Vector3(52, -12, 2)]   # where, which villager
+
+const HEARTH := Vector2(10, 46)
 
 var _foam := 0.0
 var _day := Color.WHITE
 
 
 func cast(_run) -> Array:
-	return ["river_set/0", "river_set/2", "villager/0", "villager/1", "villager/3"]
-
-
-func still(run) -> Array:
-	var r = run.rule
-	var at := Coords.to3(r._village, 0.0)
-	var turn: float = 0.0 if r._side > 0.0 else PI
-	return [["river_set", 1, Transform3D(Basis(Vector3.UP, turn).scaled(Vector3.ONE * 1.1), at), Color.WHITE, 0.0, false, 0.0]]
+	return ["river_set/0", "river_set/1", "river_set/2", "villager/0", "villager/1", "villager/3"]
 
 
 func step(v, run, delta: float, calm: bool) -> void:
@@ -33,6 +28,12 @@ func step(v, run, delta: float, calm: bool) -> void:
 	if _day == Color.WHITE:
 		_day = v.land_.want_day
 	v.land_.want_day = _day.lerp(GLOOM, smoothstep(0.15, 0.9, r.level))
+	# the islet is not a still thing: those throw a shadow (world/light.gd), and the people on it would stand in it
+	v._batch("river_set/1").add(Transform3D(Basis(Vector3.UP, 0.0 if r._side > 0.0 else PI).scaled(Vector3.ONE * 1.1), Coords.to3(r._village, 0.0)), Color.WHITE, Color(0, -0.25, 0, 0))
+	var breath := 0.9 + 0.1 * sin(t * 5.0) * sin(t * 3.3)
+	var fire: Vector2 = r._village + Vector2(HEARTH.x * r._side, HEARTH.y)   # the only warm light in the storm, and where to run back to
+	v.flame(fire, 0.75, 0.9)
+	v.lamp(fire, 10.0, 0.9 * breath)
 	for f: Vector3 in FOLK:      # they look for the water
 		v.put("villager/%d" % int(f.z if f.z < 2.0 else 3.0), r._village + Vector2(f.x * r._side, f.y), Coords.yaw(0.0 if r._side > 0.0 else PI) + 0.5 * sin(f.x), 2.1, Color.WHITE, Color(fposmod(t * 0.3 + f.x * 0.1, 1.0), 0, 0, 0.3), 0.8)
 	for s: Dictionary in r.sites:

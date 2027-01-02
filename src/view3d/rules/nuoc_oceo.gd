@@ -41,6 +41,9 @@ func step(v, run, _delta: float, calm: bool) -> void:
 		v.put("flag/0", run.target.position + Vector2(38, -22), 0.0, 1.7, UI.GOLD, Color(0, 0, 0, 0.6))
 	for i in r.yards.size():   # a dugout at every yard: on the mud, or riding at its rope
 		var p: Vector2 = r.yards[i]
+		var hearth := p + Vector2(-44, -8)   # the evening fire before the house: dry ground is where the light is
+		v.flame(hearth, 0.55, 0.1)
+		v.lamp(hearth, 9.0, 0.66 + 0.05 * sin(t * 4.0 + i * 2.0))
 		v.put("sampan/0", p + Vector2(-150, 60), 0.5 + (0.12 * sin(t * 0.8 + i) if y > 0.2 else 0.0), 1.2, Color.WHITE, Color(0, 0, 0, 0.3), (y - 0.1 if y > 0.15 else 0.0) + (0.05 * sin(t * 1.6 + i) if y > 0.2 else 0.0))
 
 

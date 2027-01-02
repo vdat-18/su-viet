@@ -1,199 +1,31 @@
 {
  "note": "docs/research/3d-co-dai.md",
  "button": true,
- "cast": {
-  "light": "water_folk/0",
-  "archer": "water_folk/1",
-  "heavy": "water_folk/2",
-  "boss": "flood/0",
-  "hero": {
-   "m": "hero_young",
-   "boat": "sampan/0"
-  },
-  "ally:spear": {
-   "m": "soldier_lac/0",
-   "boat": "sampan/0"
-  },
-  "ally:archer": {
-   "m": "soldier_lac/1",
-   "boat": "sampan/0"
-  },
-  "target": "hut/1"
- },
- "as": {
-  "light": "beast",
-  "archer": "beast",
-  "heavy": "beast",
-  "boss": "cloud"
- },
+ "cast": {"light": "water_folk/0", "archer": "water_folk/1", "heavy": "water_folk/2", "boss": "flood/0", "hero": {"m": "hero_young", "boat": "sampan/0"}, "ally:spear": {"m": "soldier_lac/0", "boat": "sampan/0"}, "ally:archer": {"m": "soldier_lac/1", "boat": "sampan/0"}, "target": "hut/1"},
+ "as": {"light": "beast", "archer": "beast", "heavy": "beast", "boss": "cloud"},
  "end": "calm",
- "ground": {
-  "grass": "#7f9a45",
-  "grass2": "#5b7c40",
-  "earth": "#c9a866",
-  "day": "#dfe6e8",
-  "mist": "#aebfc2"
- },
- "water": {
-  "tone": "#7fb0b5",
-  "deep": "#2f6f8f",
-  "sea": "none"
- },
+ "shot": {"enemy": "projectile/3"},
+ "light": {"from": 250, "high": 40, "sun": "#e9f1e4", "shade": "#6d82b0", "clouds": 1.0},
+ "ground": {"grass": "#7f9c58", "grass2": "#4f7a5c", "earth": "#b08a5c", "day": "#cfdbe0", "mist": "#9fb4bc"},
+ "water": {"tone": "#5f9a9c", "deep": "#1f5670", "shallow": "#9cbfae", "swell": 0.55, "sea": "none"},
+ "fx": {"rain": 0.55, "wind": 0.75},
+ "border": {"north": ["tree/2", "tree/0", "tree/2", "reeds/0"], "south": ["reeds/0", "tree/2"], "every": 58},
  "props": [
-  {
-   "m": "hill/1",
-   "at": [
-    -0.1,
-    -0.55
-   ],
-   "s": 2.6,
-   "turn": 20,
-   "haze": 0.45
-  },
-  {
-   "m": "hill/1",
-   "at": [
-    0.02,
-    -0.62
-   ],
-   "s": 2.0,
-   "turn": 70,
-   "haze": 0.5
-  },
-  {
-   "m": "hut/1",
-   "at": [
-    0.2,
-    -0.06
-   ],
-   "turn": 50
-  },
-  {
-   "m": "hut/1",
-   "at": [
-    0.27,
-    -0.075
-   ],
-   "turn": -52
-  },
-  {
-   "m": "hut/1",
-   "at": [
-    0.34,
-    -0.06
-   ],
-   "turn": 46,
-   "extra": true
-  },
-  {
-   "m": "hut/1",
-   "at": [
-    0.58,
-    -0.06
-   ],
-   "turn": -48
-  },
-  {
-   "m": "hut/1",
-   "at": [
-    0.65,
-    -0.08
-   ],
-   "turn": 54,
-   "extra": true
-  },
-  {
-   "m": "tree/2",
-   "at": [
-    0.235,
-    -0.09
-   ],
-   "s": 1.2
-  },
-  {
-   "m": "tree/2",
-   "at": [
-    0.615,
-    -0.1
-   ],
-   "s": 1.2
-  },
-  {
-   "m": "tree/2",
-   "at": [
-    0.31,
-    -0.1
-   ],
-   "s": 1.1
-  },
-  {
-   "m": "sampan/2",
-   "at": [
-    0.3,
-    0.125
-   ],
-   "turn": 82,
-   "s": 0.85
-  },
-  {
-   "m": "tree/2",
-   "at": [
-    0.3,
-    1.07
-   ],
-   "s": 1.2
-  },
-  {
-   "m": "tree/2",
-   "at": [
-    0.55,
-    1.08
-   ],
-   "s": 1.1
-  },
-  {
-   "m": "hut/1",
-   "at": [
-    0.44,
-    1.09
-   ],
-   "turn": 172
-  },
-  {
-   "m": "tree/2",
-   "at": [
-    0.72,
-    1.07
-   ],
-   "extra": true
-  },
-  {
-   "m": "tree/2",
-   "at": [
-    0.12,
-    1.07
-   ],
-   "extra": true
-  }
- ],
- "fx": {
-  "rain": 0.6,
-  "wind": 0.6
- },
- "shot": {
-  "enemy": "projectile/3"
- },
- "border": {
-  "north": [
-   "tree/2",
-   "tree/0",
-   "tree/2",
-   "reeds/0"
-  ],
-  "south": [
-   "reeds/0",
-   "tree/2"
-  ],
-  "every": 58
- }
+  {"m": "hill/1", "at": [-0.1, -0.55], "s": 2.6, "turn": 20, "haze": 0.45},
+  {"m": "hill/1", "at": [0.02, -0.62], "s": 2.0, "turn": 70, "haze": 0.5},
+  {"m": "hut/1", "at": [0.2, -0.06], "turn": 50},
+  {"m": "hut/1", "at": [0.27, -0.075], "turn": -52},
+  {"m": "hut/1", "at": [0.34, -0.06], "turn": 46, "extra": true},
+  {"m": "hut/1", "at": [0.58, -0.06], "turn": -48},
+  {"m": "hut/1", "at": [0.65, -0.08], "turn": 54, "extra": true},
+  {"m": "tree/2", "at": [0.235, -0.09], "s": 1.2},
+  {"m": "tree/2", "at": [0.615, -0.1], "s": 1.2},
+  {"m": "tree/2", "at": [0.31, -0.1], "s": 1.1},
+  {"m": "sampan/2", "at": [0.3, 0.125], "turn": 82, "s": 0.85},
+  {"m": "tree/2", "at": [0.3, 1.07], "s": 1.2},
+  {"m": "tree/2", "at": [0.55, 1.08], "s": 1.1},
+  {"m": "hut/1", "at": [0.44, 1.09], "turn": 172},
+  {"m": "tree/2", "at": [0.72, 1.07], "extra": true},
+  {"m": "tree/2", "at": [0.12, 1.07], "extra": true}
+ ]
 }
