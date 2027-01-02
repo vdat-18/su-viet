@@ -4,7 +4,7 @@ extends RefCounted
 ## how he looked (docs/research/938-3d.md, B5). One variant for each weapon of the game; his sword is always at his hip.
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Figure := preload("res://src/view3d/figure_kit.gd")
-const SIZE := Vector3(1.0, 2.3, 1.3)
+const SIZE := Vector3(1.2, 2.4, 1.7)
 const TRIS := 1400
 const VARIANTS := 3   # 0 bow (cung), 1 spear (giao), 2 oar (chèo)
 const RED := Color("d83c24")

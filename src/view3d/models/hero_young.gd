@@ -6,7 +6,7 @@ extends RefCounted
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Figure := preload("res://src/view3d/figure_kit.gd")
 const Own := preload("res://src/view3d/own_kit.gd")
-const SIZE := Vector3(1.0, 2.3, 1.4)
+const SIZE := Vector3(1.2, 2.5, 1.7)
 const TRIS := 1300
 const VARIANTS := 3   # 0 bow (cung), 1 spear (giáo), 2 oar (chèo): the same order as hero.gd
 const RED := Color("d83c24")
