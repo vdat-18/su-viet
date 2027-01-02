@@ -5434,7 +5434,7 @@ static func boss_kind(data: Dictionary) -> String:
 func _show_boss_kind() -> void:
 	var chip: Label = hud_boss_name.get_node_or_null("Kind")
 	if chip == null:
-		chip = UI.label("", 22 if hud_touchy else 18, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false)
+		chip = UI.label("", 18, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false)
 		chip.name = "Kind"
 		var face := HudSkin.box(UI.PAPER_LIGHT, UI.INK, 8, 2, 4)
 		if face is HudSkin.AtlasBox:  # long names on phones need the room: a slim label, its face drawn 3 units wider
