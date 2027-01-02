@@ -1,15 +1,7 @@
 {
  "note": "docs/research/938-3d.md",
  "button": true,
- "cast": {
-  "light": "small_ship/0",
-  "archer": "small_ship/1",
-  "heavy": "big_ship/0",
-  "boss": {"m": "boss/0", "boat": "big_ship/1"},
-  "hero": {"m": "hero", "boat": "light_boat/0"},
-  "ally:spear": "light_boat/1",
-  "ally:archer": "light_boat/1",
-  "hero_ally": "light_boat/1"
- },
- "end": "wreck"
+ "cast": {"light": "small_ship/0", "archer": "small_ship/1", "heavy": "big_ship/0", "boss": {"m": "boss/0", "boat": "big_ship/1"}, "hero": {"m": "hero", "boat": "light_boat/0"}, "ally:spear": "light_boat/1", "ally:archer": "light_boat/1", "hero_ally": "light_boat/1"},
+ "end": "wreck",
+ "light": {"from": 262, "high": 37, "sun": "#ffe8bc", "shade": "#7390c8", "clouds": 0.5}
 }

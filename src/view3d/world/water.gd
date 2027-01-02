@@ -10,9 +10,9 @@ const Access := preload("res://src/core/access.gd")
 const RANGE := 4.0        # metres between tide 0 and tide 1 (the slope of the banks in world/land.gd fits this)
 const DRY := 0.045        # metres a second that the wet mark sinks: after a whole low tide it is still to be seen
 # Bạch Đằng 938: the river carries silt (docs/research/938-3d.md, B12); [clear at high water, brown when it has run out]
-const DEEP := [Color("205874"), Color("467470")]
-const MID := [Color("37777f"), Color("658a76")]
-const SHALLOW := [Color("789e85"), Color("a89a6a")]
+const DEEP := [Color("17506f"), Color("2a6270")]
+const MID := [Color("2b7884"), Color("4f8c8a")]
+const SHALLOW := [Color("7fb09a"), Color("b4ae80")]
 const TURN := 3640.0      # flow starts again here, after an hour or more: a whole number of every cell of the shader
 
 var level := 0.0
