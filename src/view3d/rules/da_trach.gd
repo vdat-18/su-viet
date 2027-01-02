@@ -14,6 +14,7 @@ const WEED: Array[Vector2] = [Vector2(0.245, 0.30), Vector2(0.27, 0.70), Vector2
 
 var _day := Color.WHITE
 var _smoke := 0.0
+var _dark := 0.0        # 0 day .. 1 night as the light of the picture has it now: the flat weed follows it
 
 
 func cast(_run) -> Array:
@@ -58,6 +59,7 @@ func step(v, run, delta: float, calm: bool) -> void:
 	if _day == Color.WHITE:
 		_day = v.land_.want_day
 	v.land_.want_day = NIGHT if r._night else _day
+	_dark = clampf((_day.g - v.land_._day.g) / maxf(_day.g - NIGHT.g, 0.1), 0.0, 1.0)
 	if r._night and is_instance_valid(run.player):     # the moon on his boat
 		v.lamp(run.player.position, 17.0, 0.55)
 	_smoke -= delta
@@ -94,7 +96,7 @@ func marks(c: Node2D, run) -> void:
 	for i in WEED.size():
 		var q := Vector2(WEED[i].x * run.WW, WEED[i].y * run.WH)
 		if absf(q.x - run.cam.position.x) < 850.0:
-			_weed(c, q, i, r._night)
+			_weed(c, q, i, _dark)
 	var hunted: bool = r.alert > 0.0
 	Kit.ring(c, r.island, r.ISLAND_R, -1.0, Color(UI.JADE, 1.0 if hunted else 0.45), hunted)
 	for cp: Dictionary in r.camps:
@@ -115,9 +117,9 @@ static func _shoal(c: Node2D, p: Vector2, r: float, tone: Color) -> void:
 
 
 ## One raft: many small round leaves close together, their shade under them, the rim loose.
-static func _weed(c: Node2D, p: Vector2, n: int, night: bool) -> void:
+static func _weed(c: Node2D, p: Vector2, n: int, dark: float) -> void:
 	_drift(c, p, n, Vector2(0, 3), 2.0, Color(0.08, 0.19, 0.17, 0.5), Color(0.08, 0.19, 0.17, 0.5))
-	_drift(c, p, n, Vector2.ZERO, 0.0, Color("3f6460") if night else Color("93ab4e"), Color("5d8276") if night else Color("b9c56a"))
+	_drift(c, p, n, Vector2.ZERO, 0.0, Color("93ab4e").lerp(Color("3f6460"), dark), Color("b9c56a").lerp(Color("5d8276"), dark))
 
 
 static func _drift(c: Node2D, p: Vector2, n: int, off: Vector2, more: float, one: Color, two: Color) -> void:
@@ -130,7 +132,7 @@ static func _drift(c: Node2D, p: Vector2, n: int, off: Vector2, more: float, one
 
 
 func key(run) -> int:
-	return Kit.beat(10) if run.rule._night or run.rule.alert > 0.0 else 1 + run.rule.burned + 8 * int(run.cam.position.x / 300.0)   # other rafts come into the picture
+	return Kit.beat(10) if run.rule._night or run.rule.alert > 0.0 else 1 + run.rule.burned + 8 * int(run.cam.position.x / 300.0) + 128 * int(_dark * 8.0)   # other rafts come into the picture
 
 
 func words(run) -> Array:

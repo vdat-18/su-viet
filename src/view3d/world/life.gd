@@ -24,7 +24,8 @@ static func cast() -> Array[String]:
 
 func setup(rows: Array) -> void:
 	for q: Array in rows:
-		if str(q[0]) in ["hut", "house"] and float(q[4]) < 0.3 and _roofs.size() < 12:
+		var hidden: bool = str(q[0]) == "hut" and int(q[1]) == 5   # forest shelters: who hides there makes no smoke (ep06)
+		if str(q[0]) in ["hut", "house"] and not hidden and float(q[4]) < 0.3 and _roofs.size() < 12:
 			_roofs.append(q[2] * Vector3(0.9, 5.6, 0.0))
 
 
