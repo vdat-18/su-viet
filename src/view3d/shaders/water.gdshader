@@ -44,7 +44,7 @@ float hash(vec2 p) {
 float cast_at(vec3 p) {            // 0 in the sun .. 1 in the shade
 	vec2 a = vec2(dot(still_u, vec4(p, 1.0)), dot(still_v, vec4(p, 1.0)));
 	vec2 r = vec2(length(still_u.xyz), length(still_v.xyz)) * 0.26;
-	return (texture(still_map, a + r * vec2(0.9, 0.4)).a + texture(still_map, a + r * vec2(-0.8, 0.6)).a + texture(still_map, a - r * vec2(0.1, 1.0)).a) / 3.0;
+	return (texture(still_map, a + r * vec2(0.8, 0.5)).a + texture(still_map, a - r * vec2(0.8, 0.5)).a) * 0.5;   // one look fewer than on land: a sea fills the picture
 }
 
 float cloud_at(vec2 p, float torn) {
@@ -156,35 +156,46 @@ void fragment() {
 		c = mix(c, lit, mix(0.55, 0.92, swell) * lip);
 		// an echo of the line under it, and on the sea the lace that a broken crest leaves behind
 		c = mix(c, mix(shallow, lit, 0.5), 0.42 * (1.0 - smoothstep(0.03, 0.03 + px, abs(back * gap - 0.62))) * step(0.03, fat) * smoothstep(0.55, 0.9, dome));
-		float lace = 1.0 - smoothstep(0.018, 0.034 + 0.2 * px, abs(texture(brush, p / vec2(44.0, 24.0) + 0.3).a - 0.5));
+		float lace = 0.0;
+		if (depth < 2.0 || swell * set_ * back > 0.2) {
+			lace = 1.0 - smoothstep(0.018, 0.034 + 0.2 * px, abs(textureLod(brush, p / vec2(44.0, 24.0) + 0.3, 0.0).a - 0.5));
+		}
 		c = mix(c, mix(mid, lit, 0.62), swell * 0.75 * lace * smoothstep(0.45, 1.0, back) * smoothstep(0.55, 0.9, set_) * smoothstep(0.45, 0.8, dome));
 		// drifts of scales, tone on tone, where the water rests; the brush leaves gaps in them
 		float band = smoothstep(0.57, 0.64, texture(brush, p / vec2(72.8, 45.0) + 0.55).r + dry * 0.05) * s2 * (1.0 - set_) * (1.0 - 0.75 * swell);
-		vec2 sc = scales(p + vec2(0.25 * sin(v_at.z * 0.5 + clock * 0.5), 0.16 * sin(v_at.x * 0.35 + clock * 0.9)), 3.0, px);
-		c = mix(c, c * 0.86, band * 0.7 * sc.y);
-		c = mix(c, mix(shallow, lit, 0.45), 0.34 * band * sc.x * smoothstep(0.36, 0.56, near.a) * rich);
+		if (band > 0.02) {
+			vec2 sc = scales(p + vec2(0.25 * sin(v_at.z * 0.5 + clock * 0.5), 0.16 * sin(v_at.x * 0.35 + clock * 0.9)), 3.0, px);
+			c = mix(c, c * 0.86, band * 0.7 * sc.y);
+			c = mix(c, mix(shallow, lit, 0.45), 0.34 * band * sc.x * smoothstep(0.36, 0.56, near.a) * rich);
+		}
 		if (rich > 0.5) {
 			// the race of the tide: long thin lines, faster than the swells
-			vec2 q = v_at.xz - vec2(flow * 1.75, 0.0);
-			vec2 cell = floor(q / vec2(18.2, 1.3));
-			vec2 f = q - (cell + 0.5) * vec2(18.2, 1.3);
-			float h = hash(cell + 51.0);
-			float w = 0.10 * race * step(0.72, h) * (1.0 - smoothstep(1.0, 8.0, abs(f.x))) - abs(f.y + (h - 0.86) * 2.0 + 0.18 * sin(v_at.x * 0.35 + h * 20.0));
-			c = mix(c, lit, 0.5 * smoothstep(0.0, px, w) * s1);
+			vec2 q, f, cell;
+			float h;
+			if (race > 0.02) {
+				q = v_at.xz - vec2(flow * 1.75, 0.0);
+				cell = floor(q / vec2(18.2, 1.3));
+				f = q - (cell + 0.5) * vec2(18.2, 1.3);
+				h = hash(cell + 51.0);
+				float w = 0.10 * race * step(0.72, h) * (1.0 - smoothstep(1.0, 8.0, abs(f.x))) - abs(f.y + (h - 0.86) * 2.0 + 0.18 * sin(v_at.x * 0.35 + h * 20.0));
+				c = mix(c, lit, 0.5 * smoothstep(0.0, px, w) * s1);
+			}
 			// the road of the sun: short strokes of a full brush that come and go, close together in the middle, and nothing
 			// anywhere else
 			vec2 s = (SCREEN_UV - vec2(0.20 + 0.10 * SCREEN_UV.y, 0.30)) * vec2(2.3, 0.95);
 			float path = exp(-dot(s, s) * 5.0);
-			vec2 size_ = vec2(2.3, 0.62);
-			float row = floor(v_at.z / size_.y);
-			q = vec2(v_at.x / size_.x + 0.5 * mod(row, 2.0) + 0.37 * hash(vec2(row, 3.0)), v_at.z / size_.y - row);
-			h = hash(vec2(floor(q.x), row) + 77.0);
-			f = vec2(fract(q.x) - 0.5, q.y - 0.5);
-			float on = (0.5 + 0.5 * sin(clock * (0.9 + 0.8 * h) + h * 40.0)) * smoothstep(0.30, 0.95, path - 0.30 * (1.0 - gleam) + 0.55 * (sets.r - 0.5) + 0.35 * (h - 0.5));
-			vec3 gold = lit * (1.0 + 0.7 * (1.0 - smoothstep(0.5, 0.9, day.g))) * mix(vec3(1.0), sun_tone, 0.8) * vec3(1.05, 0.93, 0.74);
-			gold = mix(lit * 0.86, gold, gleam);
-			c += gold * 0.20 * path * (0.4 + 0.6 * gleam);
-			c = mix(c, gold * 1.18, 0.95 * smoothstep(0.0, px / size_.x * 2.0, 0.47 * on - abs(f.x) - 1.4 * f.y * f.y * (1.0 + on)) * smoothstep(0.0, px / size_.y, 0.30 * on - abs(f.y)));
+			if (path > 0.02) {
+				vec2 size_ = vec2(2.3, 0.62);
+				float row = floor(v_at.z / size_.y);
+				q = vec2(v_at.x / size_.x + 0.5 * mod(row, 2.0) + 0.37 * hash(vec2(row, 3.0)), v_at.z / size_.y - row);
+				h = hash(vec2(floor(q.x), row) + 77.0);
+				f = vec2(fract(q.x) - 0.5, q.y - 0.5);
+				float on = (0.5 + 0.5 * sin(clock * (0.9 + 0.8 * h) + h * 40.0)) * smoothstep(0.30, 0.95, path - 0.30 * (1.0 - gleam) + 0.55 * (sets.r - 0.5) + 0.35 * (h - 0.5));
+				vec3 gold = lit * (1.0 + 0.7 * (1.0 - smoothstep(0.5, 0.9, day.g))) * mix(vec3(1.0), sun_tone, 0.8) * vec3(1.05, 0.93, 0.74);
+				gold = mix(lit * 0.86, gold, gleam);
+				c += gold * 0.15 * path * (0.4 + 0.6 * gleam);
+				c = mix(c, gold * 1.18, 0.95 * smoothstep(0.0, px / size_.x * 2.0, 0.47 * on - abs(f.x) - 1.4 * f.y * f.y * (1.0 + on)) * smoothstep(0.0, px / size_.y, 0.30 * on - abs(f.y)));
+			}
 		}
 		float shade = max(0.9 * smoothstep(0.24, 0.62, cast_at(v_at) + dry * 0.25), 0.60 * cloud_at(v_at.xz, dry * 0.06));
 		c *= mix(mix(vec3(1.0), sun_tone, 0.45), mix(shade_tone, vec3(0.72), 0.25), shade);
