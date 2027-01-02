@@ -15,11 +15,19 @@ static func build(k: MeshKit, variant := 0) -> void:
 	var arms := [Vector3(-1.5, 4.0, 0.3), Vector3(1.55, 4.1, 0.2), Vector3(0.1, 4.9, -0.5), Vector3(-0.5, 3.6, 1.4), Vector3(0.9, 3.4, 1.2)]
 	for a: Vector3 in arms:
 		k.tube(PackedVector3Array([Vector3(0, 2.2, 0.05) * s, a * s]), 0.16 * s, 0.07 * s, 3)
-	var pinks := [Color("e88a9c"), Color("f2a9b4"), Color("f7c3c8"), Color("ee97a6"), Color("f4b3bc")]
+	var pinks := [Color("e07e96"), Color("ec98aa"), Color("f6bfc8"), Color("e78aa0"), Color("f2aab8")]
 	for i in arms.size():
-		k.tone = pinks[i]
-		var r := (1.25 if i < 3 else 0.95) * s
-		Nature.boulder(k, (arms[i] as Vector3) * s - Vector3(0, r * 0.7, 0), PackedVector2Array([Vector2(r * 0.8, 0), Vector2(r, r * 0.7), Vector2(r * 0.45, r * 1.4)]), 6, 0.7 * i)
+		var r := (1.55 if i < 3 else 1.2) * s
+		var at := (arms[i] as Vector3) * Vector3(0.82, 1.0, 0.82) * s - Vector3(0, r * 0.6, 0)
+		_cloud(k, at, r, r * 1.15, pinks[i], 0.7 * i, 7)
+		_cloud(k, at + Vector3(-r * 0.45, r * 0.55, r * 0.35), r * 0.58, r * 0.78, pinks[(i + 2) % 5].lerp(Color.WHITE, 0.2), 1.9 * i, 5)
 	k.tone = Color("9cb25a")      # a few first leaves
 	for a: Vector3 in [Vector3(-2.3, 3.5, 0.9), Vector3(2.3, 3.7, 0.9), Vector3(0.3, 2.9, 1.9)]:
 		Nature.blade(k, a * s, (a + Vector3(0.3, 0.9, 0.2)) * s, 0.3 * s, 0.0)
+
+
+## Petals, not leaves: the shade under them stays rosy.
+static func _cloud(k: MeshKit, at: Vector3, r: float, h: float, tone: Color, salt: float, sides: int) -> void:
+	var from := k._v.size()
+	Nature.puff(k, at, r, h, tone, salt, sides)
+	Nature.wash(k, from, at.y, at.y + h * 0.9, Color(1.45, 1.05, 0.98), Color(0.95, 0.96, 1.08))

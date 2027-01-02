@@ -189,20 +189,58 @@ static func _store(k: MeshKit, _h: Hazard, b: Build) -> void:
 
 
 static func _lotus(k: MeshKit) -> void:
-	k.line = 0.5
-	for i in 7:
+	k.part(MeshKit.P_SAIL)
+	for i in 9:   # leaves: some float, some stand over the water like cups, pale where the stalk meets them
 		var a := i * 2.4
-		var at := Vector3(cos(a) * 1.2, 0, sin(a) * 0.95) * (0.5 + 0.28 * i)
-		k.tone = [Color("4f8a4e"), Color("6a9a50"), Color("3f7a48")][i % 3]
-		k.cylinder(0.95 - 0.06 * (i % 3), 0.1, at + Vector3(0, 0.12, 0), 7)
-	for i in 3:
-		var at: Vector3 = [Vector3(0.6, 0, 0.7), Vector3(-1.7, 0, -0.4), Vector3(1.5, 0, -1.2)][i]
-		k.tone = Color("5d8a44")
-		k.beam(at, at + Vector3(0.05, 0.8, 0), 0.1, 0.1, Vector3.BACK)
-		k.tone = Color("e88aa0") if i != 1 else Color("f6c3cb")
-		k.lathe(PackedVector2Array([Vector2(0.12, 0.7), Vector2(0.5, 1.05), Vector2(0.3, 1.5)]), 6, at)
-		k.tone = Color("f2d16a")
-		k.cone(0.2, 0.3, at + Vector3(0, 1.4, 0), 5)
+		var high := 0.10 if i % 3 == 0 else 0.45 + 0.13 * (i % 4)
+		var at := Vector3(cos(a) * 1.15, high, sin(a) * 0.95) * Vector3(0.5 + 0.24 * i, 1.0, 0.5 + 0.24 * i)
+		_pad(k, at, 1.0 - 0.07 * (i % 4), [Color("4f8f58"), Color("74a65a"), Color("3f7f52")][i % 3], 0.0 if i % 3 == 0 else 0.22, a)
+	for i in 4:
+		var at: Vector3 = [Vector3(0.6, 0, 0.7), Vector3(-1.7, 0, -0.4), Vector3(1.5, 0, -1.2), Vector3(-0.5, 0, 1.5)][i]
+		k.line = 0.0
+		k.tone = Color("6b9a4c")
+		k.beam(at, at + Vector3(0.05, 1.1, 0), 0.08, 0.08, Vector3.BACK)
+		if i == 3:   # a bud
+			k.tone = Color("ee8fa6")
+			Nature.spindle(k, at + Vector3(0.05, 1.0, 0), at + Vector3(0.05, 1.75, 0), 0.42, 0.0, 0.35)
+			continue
+		_flower(k, at + Vector3(0.05, 1.08, 0), 0.62, Color("f08fab") if i != 1 else Color("fbd9de"))
+	k.line = 1.0
+	k.part(MeshKit.P_BODY)
+
+
+## A round leaf with a wavy rim; `cup` metres its rim stands over its middle.
+static func _pad(k: MeshKit, at: Vector3, r: float, tone: Color, cup: float, salt: float) -> void:
+	var pts := PackedVector3Array([at])
+	var tones := PackedColorArray([tone.lerp(Color("dce8a8"), 0.55)])
+	var t := PackedInt32Array()
+	for i in 9:
+		var a := TAU * i / 9.0 + salt
+		pts.append(at + Vector3(cos(a) * r, cup + 0.06 * sin(i * 2.2 + salt), sin(a) * r))
+		tones.append(tone * (1.06 if i % 2 == 0 else 0.84))
+		t.append_array([0, 1 + i, 1 + (i + 1) % 9])
+	Nature.sheet(k, pts, t, tones, 0.8)
+
+
+## Eight petals in two rows round a yellow heart, rosy at their tips.
+static func _flower(k: MeshKit, at: Vector3, r: float, tone: Color) -> void:
+	var pts := PackedVector3Array()
+	var tones := PackedColorArray()
+	var t := PackedInt32Array()
+	for i in 11:
+		var far := i < 6
+		var a := TAU * i / 6.0 if far else TAU * (i - 6) / 5.0 + 0.4
+		var out := Vector3(cos(a), 0, sin(a))
+		var side := out.cross(Vector3.UP) * r * 0.34
+		var n := pts.size()
+		var mid := at + out * r * (0.62 if far else 0.36) + Vector3(0, r * (0.34 if far else 0.62), 0)
+		pts.append_array([at, mid - side, mid + side, at + out * r * (1.05 if far else 0.42) + Vector3(0, r * (0.62 if far else 1.25), 0)])
+		tones.append_array([tone.lerp(Color.WHITE, 0.7), tone.lerp(Color.WHITE, 0.35), tone.lerp(Color.WHITE, 0.35), tone])
+		t.append_array([n, n + 1, n + 2, n + 1, n + 3, n + 2])
+	Nature.sheet(k, pts, t, tones, 0.8)
+	k.tone = Color("f6d25c")
+	k.cone(r * 0.26, r * 0.42, at + Vector3(0, r * 0.2, 0), 5)
+
 
 
 static func _kiln(k: MeshKit, h: Hazard, b: Build) -> void:
@@ -257,24 +295,28 @@ static func _well(k: MeshKit, b: Build) -> void:
 
 static func _ferns(k: MeshKit) -> void:
 	k.part(MeshKit.P_SAIL)
-	k.line = 0.5
-	for i in 9:
+	for i in 7:
 		var a := i * 2.4
-		var out := Vector3(cos(a), 0, sin(a))
-		k.tone = [Color("5f8f3e"), Color("3f6f3a"), Color("86a84c")][i % 3]
-		Nature.blade(k, out * 0.15, out * 1.55 + Vector3(0, 0.75 + 0.35 * (i % 3), 0), 0.62, 0.55)
+		var young := i % 4 == 0
+		Nature.feather(k, Vector3(0, 0.05, 0), Vector3(cos(a), 0, sin(a)), 0.8 if young else 1.45, 1.5 if young else 1.0, -0.5 if young else 0.15, 0.42, [Color("7aa84a"), Color("4c8242"), Color("629244")][i % 3], 3, 0.12)
 	k.part(MeshKit.P_BODY)
 
 
 ## Two-needle pine of the limestone passes, flat crowns one over the other, a bent trunk.
 static func _pine(k: MeshKit) -> void:
-	k.tone = Color("7a4a30")
+	k.line = 0.6
+	k.tone = Color("9a5f3e")
+	var from := k._v.size()
 	k.tube(PackedVector3Array([Vector3(0, -0.3, 0), Vector3(0.45, 3.0, 0.1), Vector3(0.1, 6.0, 0), Vector3(0.5, 8.6, 0)]), 0.42, 0.16, 5)
-	for q: Array in [[Vector3(-1.2, 4.3, 0.3), 1.75], [Vector3(1.6, 5.5, -0.2), 1.9], [Vector3(-0.7, 6.9, 0.1), 1.7], [Vector3(0.6, 8.4, 0), 1.55]]:
-		k.tone = Color("2f5c48")
-		k.lathe(PackedVector2Array([Vector2(q[1] * 0.8, 0), Vector2(q[1], 0.35), Vector2(q[1] * 0.45, 1.15)]), 7, q[0])
-		k.tone = Color("4b7a56")
-		k.lathe(PackedVector2Array([Vector2(q[1] * 0.62, 0.86), Vector2(q[1] * 0.3, 1.4)]), 6, (q[0] as Vector3) + Vector3(-0.15, 0, 0.1))
+	for q: Array in [[Vector3(0.35, 3.2, 0.1), Vector3(-1.3, 4.6, 0.4)], [Vector3(0.2, 4.6, 0.05), Vector3(1.7, 5.8, -0.1)], [Vector3(0.1, 6.0, 0), Vector3(-0.9, 7.1, 0.2)]]:
+		k.tube(PackedVector3Array(q), 0.17, 0.09, 3)
+	Nature.wash(k, from, 0.0, 8.0, Color(1.05, 1.0, 1.0), Color(0.72, 0.68, 0.74))
+	for q: Array in [[Vector3(-1.45, 4.3, 0.35), 1.75], [Vector3(1.75, 5.5, -0.1), 1.8], [Vector3(-0.85, 6.9, 0.1), 1.6], [Vector3(0.6, 8.3, 0), 1.5]]:
+		var at: Vector3 = q[0]
+		var r: float = q[1]
+		Nature.puff(k, at, r, 1.0, Color("35684f"), r * 9.0, 7)
+		Nature.puff(k, at + Vector3(-r * 0.25, 0.45, 0.1), r * 0.62, 0.85, Color("5f9160"), r * 5.0, 5)
+	k.line = 1.0
 
 
 ## Front on -Z, towards the walls of the town.
@@ -344,39 +386,37 @@ static func _rice_store(k: MeshKit, b: Build) -> void:
 
 ## Tall grey trunk with buttresses, branches in level tiers, no leaves, red flowers.
 static func _silk_cotton(k: MeshKit) -> void:
-	k.tone = Color("9a8f7c")
+	k.line = 0.6
+	k.tone = Color("aa9f8c")
+	var from := k._v.size()
 	k.tube(PackedVector3Array([Vector3(0, -0.3, 0), Vector3(0.1, 3.5, 0), Vector3(-0.05, 7.0, 0), Vector3(0.1, 10.4, 0)]), 0.62, 0.16, 6)
-	for i in 3:
-		var a := i * TAU / 3.0 + 0.5
-		k.beam(Vector3(cos(a) * 1.15, -0.2, sin(a) * 1.15), Vector3(0, 1.9, 0), 0.34, 0.3)
+	for i in 4:
+		var a := i * TAU / 4.0 + 0.5
+		k.beam(Vector3(cos(a) * 1.15, -0.2, sin(a) * 1.15), Vector3(0, 1.9, 0), 0.30, 0.3)
 	var n := 0
+	var heads: Array = []
 	for tier in 3:
 		var y := 4.6 + 2.2 * tier
 		var far := 3.7 - 0.85 * tier
 		for i in 4:
 			var a := i * TAU / 4.0 + tier * 0.75 + 0.3
 			var out := Vector3(cos(a), 0, sin(a))
-			k.tone = Color("8a7f6e")
-			k.beam(Vector3(0, y - 0.5, 0), out * far + Vector3(0, y + 0.75, 0), 0.24, 0.2)
+			var tip := out * far + Vector3(0, y + 1.0, 0)
+			k.tube(PackedVector3Array([Vector3(0, y - 0.5, 0), out * far * 0.6 + Vector3(0, y + 0.15, 0), tip]), 0.17, 0.06, 3)   # level, then up at the end like a hand
 			for j in 3:
 				n += 1
-				var at := out * far * (0.5 + 0.27 * j) + Vector3(0.45 * sin(n * 2.1), y + 0.45 + 0.3 * j, 0.45 * cos(n * 2.1))
-				k.tone = Color("d8402c") if n % 3 else Color("f0683e")
-				_bloom(k, at, 0.78 - 0.08 * tier + 0.12 * sin(n * 1.7))
-	k.tone = Color("e2452c")
-	_bloom(k, Vector3(0.1, 10.5, 0), 0.72)
-	for i in 5:   # some have fallen
-		var a := i * 2.4
-		k.cone(0.34, 0.16, Vector3(cos(a), 0, sin(a)) * (1.7 + 0.3 * i), 5)
-
-
-## A bunch of red cups seen from afar: one round cloud, dabbed like leaves (MeshKit.M_LEAF).
-static func _bloom(k: MeshKit, at: Vector3, r: float) -> void:
-	var was := [k.made, k.soft, k.line]
-	k.made = MeshKit.M_LEAF
-	k.soft = 1.0
+				heads.append([out * far * (0.48 + 0.26 * j) + Vector3(0.35 * sin(n * 2.1), y + 0.05 + 0.42 * j, 0.35 * cos(n * 2.1)), 0.74 - 0.08 * tier + 0.14 * sin(n * 1.7), n])
+	Nature.wash(k, from, 0.0, 10.0, Color(0.88, 0.84, 0.84), Color(1.02, 1.0, 0.98))
+	heads.append([Vector3(0.1, 10.1, 0), 0.72, 1])
+	for q: Array in heads:
+		from = k._v.size()
+		var at: Vector3 = q[0]
+		var r: float = q[1]
+		Nature.puff(k, at, r, r * 1.15, [Color("d8402c"), Color("e4512f"), Color("f0743e")][int(q[2]) % 3], r * 11.0, 5)
+		Nature.wash(k, from, at.y, at.y + r, Color(1.30, 0.86, 0.90), Color(0.98, 1.02, 1.0))   # the shade in red is crimson, not blue
 	k.line = 0.0
-	k.ball(r, at, 6, 3, 0.72)
-	k.made = was[0]
-	k.soft = was[1]
-	k.line = was[2]
+	for i in 8:   # some have fallen
+		var a := i * 2.4
+		k.tone = Color("d8402c") if i % 2 else Color("ee6a3c")
+		k.cone(0.30, 0.16, Vector3(cos(a), 0, sin(a)) * (1.5 + 0.28 * i), 5)
+	k.line = 1.0

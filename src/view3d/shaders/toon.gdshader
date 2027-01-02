@@ -385,25 +385,26 @@ void fragment() {
 	int made = int(v_made.x + 0.5);
 	if (made > 0) {                        // painted over, in the plane of the picture: the camera never turns
 		vec2 q = vec2(v_at.x, v_at.y * 0.73 - v_at.z * 0.68);
-		if (made == 1) {                   // leaves: dabs of a round brush, light ones where the sun comes in, gaps at the rim
-			vec2 g = q * vec2(1.9, 2.3) + vec2(0.35 * sin(q.y * 2.1), 0.0);
+		if (made == 1) {                   // leaves: short strokes of a round brush, each its own way, few in the shade; gaps at the rim
+			vec2 g = q * vec2(1.25, 1.6) + vec2(0.6 * sin(q.y * 1.3), 0.5 * sin(q.x * 1.1));
 			vec2 cell = floor(g);
-			float h = hash(cell);
-			vec2 f = g - cell - 0.5 - vec2(h - 0.5, fract(h * 17.0) - 0.5) * 0.5;
-			f = mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8)) * f * vec2(1.0, 1.7);
-			float dab = 1.0 - smoothstep(0.30, 0.36, length(f));
-			d += dab * (h - 0.42) * 0.75;
-			c *= mix(vec3(1.0), mix(vec3(0.74, 0.86, 0.90), vec3(1.30, 1.18, 0.74), h), 0.75 * dab);
-			if (dot(n, normalize((INV_VIEW_MATRIX * vec4(-VERTEX, 0.0)).xyz)) < 0.30 - 0.3 * dab) discard;
-		} else if (made == 2) {            // stone: a wash, lines a block cutter gives to layers, moss where rain stays
-			vec4 wash = texture(brush, vec2(v_at.x + 0.7 * v_at.z, v_at.y + 0.35 * v_at.z) * vec2(0.11, 0.17));
+			float h = hash(cell), h2 = fract(h * 17.0);
+			vec2 f = g - cell - 0.5 - (vec2(h, h2) - 0.5) * 0.36;
+			float turn = 0.5 + 1.5 * h2;
+			f = mat2(vec2(cos(turn), sin(turn)), vec2(-sin(turn), cos(turn))) * f * vec2(1.0, 1.75);
+			float dab = 1.0 - smoothstep(0.26, 0.32, length(f) + 0.08 * h2);
+			d += dab * (h - 0.40) * 0.8;
+			c *= mix(vec3(1.0), mix(vec3(0.76, 0.87, 0.92), vec3(1.24, 1.17, 0.82), h), dab * smoothstep(-0.35, 0.35, d));
+			if (dot(n, normalize((INV_VIEW_MATRIX * vec4(-VERTEX, 0.0)).xyz)) < 0.24 - 0.40 * dab) discard;
+		} else if (made == 2) {            // stone: each plane one wash, a few cuts of the knife in the shaded ones, moss wherever rain can lie
+			vec4 wash = texture(brush, vec2(v_at.x + 0.7 * v_at.z, v_at.y + 0.35 * v_at.z) * vec2(0.07, 0.10));
 			float dry = wash.g - 0.5;
-			c *= (1.0 + 0.30 * dry) * mix(vec3(0.96, 0.98, 1.05), vec3(1.05, 1.0, 0.92), wash.r);
-			d += 0.45 * dry;
-			float cut = abs(fract(v_at.y * 0.85 + 1.6 * wash.r + 0.18 * v_at.x) - 0.5);
-			c = mix(c, mix(c, ink, 0.50), step(n.y, 0.86) * step(cut, 0.045) * smoothstep(0.47, 0.52, wash.a) * step(d, 0.62));
-			float wool = smoothstep(0.02, 0.10, n.y * 0.55 + (wash.a - 0.5) * 1.3 + (wash.r - 0.5) * 0.8 + dry * 0.5 - 0.52);
-			c = mix(c, vec3(0.20, 0.26, 0.10) * (1.0 + dry), 0.62 * wool);
+			c *= (1.0 + 0.16 * dry) * mix(vec3(0.93, 0.97, 1.06), vec3(1.07, 1.01, 0.90), smoothstep(0.35, 0.65, wash.r));
+			d += 0.16 * dry + 0.14;   // pale stone: a plane that only half sees the sun is not dark
+			float cut = abs(fract(v_at.y * 0.62 + 1.1 * wash.r + 0.16 * v_at.x) - 0.5);
+			c = mix(c, c * vec3(0.66, 0.66, 0.74), step(n.y, 0.80) * step(cut, 0.05) * smoothstep(0.50, 0.55, wash.a) * step(d, 0.5));
+			float wool = smoothstep(0.0, 0.07, n.y * 0.85 + (wash.a - 0.5) * 1.0 + (wash.r - 0.5) * 0.7 + dry * 0.3 - 0.60);
+			c = mix(c, mix(vec3(0.33, 0.44, 0.20), vec3(0.56, 0.64, 0.25), smoothstep(0.42, 0.62, wash.a + 0.4 * dry)), 0.88 * wool);
 		} else if (made == 4) {            // grass: dark at the root, the sun in its tips
 			c *= mix(0.72, 1.42, smoothstep(0.0, 0.95, v_made.y));
 			d = max(d, 0.10) + 0.25;

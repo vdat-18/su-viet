@@ -341,3 +341,207 @@ static func leaf(k: MeshKit, from: Vector3, mid: Vector3, tip: Vector3, w: float
 		var h: float = w * q[1]
 		ribs.append(PackedVector3Array([q[0] - side * h - Vector3(0, thick * 1.6, 0), q[0] + side * h - Vector3(0, thick * 1.6, 0), q[0] + Vector3(0, thick * 0.4, 0)]))
 	k.loft(ribs)
+
+
+# ---------------------------------------------------------------- what a painter does with leaves
+
+## Leaves as one sees them: thin, both sides, each corner its own colour. `up` = how much every side turns to the sky (light
+## goes through a leaf: none of them is black from below). No ink line. Triangles: twice as many as in `t`.
+static func sheet(k: MeshKit, pts: PackedVector3Array, t: PackedInt32Array, tones: PackedColorArray, up := 0.6, sway := PackedFloat32Array()) -> void:
+	var both := t.duplicate()
+	for i in range(0, t.size(), 3):
+		both.append_array([t[i], t[i + 2], t[i + 1]])
+	var was := [k.line, k.soft]
+	k.line = 0.0
+	k.soft = 0.0
+	var at := k._v.size()
+	k.solid(pts, both, sway)
+	k.line = was[0]
+	k.soft = was[1]
+	for i in both.size():
+		var n := k._n[at + i]
+		var under := n.y < 0.0
+		k._n[at + i] = (n * (-0.35 if under else 1.0) + Vector3.UP * up).normalized()
+		var c := tones[both[i]]
+		k._c[at + i] = c * Color(0.74, 0.84, 0.88) if under else c
+
+
+## A wash over everything built since `from`: times `low` at height y0, times `high` at y1. The ink line keeps its colour.
+static func wash(k: MeshKit, from: int, y0: float, y1: float, low: Color, high: Color) -> void:
+	for i in range(from, k._v.size()):
+		if k._c0[i * 4 + 3] < 50.0:
+			var c := k._c[i]
+			var w := low.lerp(high, clampf((k._v[i].y - y0) / (y1 - y0), 0.0, 1.0))
+			k._c[i] = Color(c.r * w.r, c.g * w.g, c.b * w.b, c.a)
+
+
+## The white plume of "lau" at the end of a stem that leans towards `out`: light goes through it, it has no dark side.
+static func lau(k: MeshKit, tip: Vector3, out: Vector3, w: float, sway: float) -> void:
+	var from := k._v.size()
+	k.tone = Color("fbf0d2")
+	k.soft = 1.0
+	spindle(k, tip + Vector3(0, -0.45, 0) - out * 0.28, tip + Vector3(0, 0.95, 0) + out * 0.28, w, sway, 0.35)
+	k.soft = 0.0
+	wash(k, from, tip.y - 0.4, tip.y + 0.7, Color(0.84, 0.74, 0.62), Color(1.05, 1.02, 0.98))
+	for i in range(from, k._v.size()):
+		k._n[i] = (k._n[i] * 0.5 + Vector3.UP).normalized()
+
+
+const UNDER := Color(0.70, 0.80, 0.88)   # the foot of a cloud of leaves: cool
+const OVER := Color(1.12, 1.15, 0.96)    # its head: the sun in it
+
+## A cloud of leaves with its underside at `at`: uneven, flat below, dark and cool there, warm on its head. 4 x `sides` triangles.
+static func puff(k: MeshKit, at: Vector3, r: float, h: float, tone: Color, salt := 0.0, sides := 7, made := MeshKit.M_LEAF) -> void:
+	var was := [k.made, k.soft, k.line]
+	k.made = made
+	k.soft = 1.0
+	k.line = 0.0
+	k.tone = tone
+	var from := k._v.size()
+	var pts := PackedVector3Array([at + Vector3(0, h * 0.04, 0)])
+	for j in 2:
+		for i in sides:
+			var a := TAU * (i + 0.5 * j) / sides + salt
+			var w := r * (1.0 if j == 0 else 0.76) * ((1.04 if (i + j) % 2 == 0 else 0.84) + 0.08 * sin(i * 2.9 + salt * 5.0 + j))
+			pts.append(at + Vector3(cos(a) * w, h * ((0.30 if j == 0 else 0.76) + 0.05 * sin(i * 1.7 + salt)), sin(a) * w))
+	pts.append(at + Vector3(0, h, 0))
+	var t := PackedInt32Array()
+	var top := pts.size() - 1
+	for i in sides:
+		var i2 := (i + 1) % sides
+		t.append_array([0, 1 + i, 1 + i2, 1 + i, 1 + sides + i, 1 + i2, 1 + i2, 1 + sides + i, 1 + sides + i2, top, 1 + sides + i2, 1 + sides + i])
+	MeshKit._outward(pts, t)
+	k.solid(pts, t)
+	wash(k, from, at.y + h * 0.08, at.y + h * 0.92, UNDER, OVER)
+	k.made = was[0]
+	k.soft = was[1]
+	k.line = was[2]
+
+
+## A bough of bamboo: thin, along four points, narrow leaves hanging from it in tufts, paler towards the tip.
+## 8 x `tufts` triangles.
+static func plume(k: MeshKit, path: PackedVector3Array, w: float, tone: Color, sway := 0.1, tufts := 2) -> void:
+	var out := path[3] - path[0]
+	out.y = 0.0
+	out = out.normalized()
+	var side := out.cross(Vector3.UP)
+	var pts := PackedVector3Array()
+	var t := PackedInt32Array()
+	var tones := PackedColorArray()
+	var far := PackedFloat32Array()
+	for j in range(3 - tufts, 3):
+		var a := path[j]
+		var b := path[j + 1]
+		for s: float in [-1.0, 1.0]:
+			for l in 2:   # one leaf goes out, one hangs
+				var n := pts.size()
+				var at := a.lerp(b, 0.15 + 0.4 * l)
+				var tip := at.lerp(b, 0.6) + side * s * w * (0.62 if l == 0 else 0.30) + out * w * 0.16 - Vector3(0, w * (0.30 if l == 0 else 0.72), 0)
+				var wide := (b - a).normalized() * w * 0.17
+				pts.append_array([at - wide, at + wide, tip])
+				t.append_array([n, n + 1, n + 2] if s > 0.0 else [n, n + 2, n + 1])
+				var c := tone * (0.86 + 0.13 * j + (0.0 if l else 0.10))
+				tones.append_array([c * 0.86, c, c.lerp(Color("dbe07c"), 0.35)])
+				far.append_array([sway * j * 0.4, sway * j * 0.4, sway * (j * 0.4 + 0.5)])
+	sheet(k, pts, t, tones, 0.6, far)
+
+
+## A feathered palm leaf, `long` metres: up by `rise`, over, down by `drop`; leaflets hang from both sides of its rib like a comb.
+## 4 x `segs` triangles.
+static func feather(k: MeshKit, from: Vector3, out: Vector3, long: float, rise: float, drop: float, w: float, tone: Color, segs := 5, sway := 0.0) -> void:
+	var side := out.cross(Vector3.UP).normalized()
+	var rib := func(u: float) -> Vector3: return from + out * long * u * (1.0 - 0.12 * u) + Vector3(0, rise * sin(minf(u * 1.35, 1.0) * PI * 0.5) * (1.0 - u * u) - drop * u * u * u, 0)
+	var pts := PackedVector3Array()
+	var t := PackedInt32Array()
+	var tones := PackedColorArray()
+	var far := PackedFloat32Array()
+	for i in segs:
+		var a: Vector3 = rib.call(0.10 + 0.90 * i / segs)
+		var b: Vector3 = rib.call(0.10 + 0.90 * (i + 1.0) / segs)
+		var u := (i + 0.7) / segs
+		var wide := w * (0.45 + 1.1 * sin(u * PI) * 0.9) * (1.0 if i < segs - 1 else 0.5)
+		for s: float in [-1.0, 1.0]:
+			var n := pts.size()
+			pts.append_array([a, b, b + (b - a) * 0.55 + side * s * wide - Vector3(0, wide * 0.62, 0)])
+			t.append_array([n, n + 1, n + 2] if s > 0.0 else [n, n + 2, n + 1])
+			tones.append_array([tone * 1.28, tone * 1.34, tone.lerp(Color("a7b24e"), 0.25) * (0.80 + 0.12 * (i % 2))])
+			far.append_array([sway * u, sway * u, sway * u * 1.4])
+	sheet(k, pts, t, tones, 0.55, far)
+
+
+## A fan of `n` stiff fingers on a stalk; `out` its direction. 4 x n triangles.
+static func fan(k: MeshKit, c: Vector3, out: Vector3, long: float, tone: Color, n := 6, wide := 1.15) -> void:
+	var side := out.cross(Vector3.UP).normalized()
+	var up := side.cross(out).normalized()
+	var hub := c + out * long * 0.30
+	var pts := PackedVector3Array([hub])
+	var tones := PackedColorArray([tone * 1.35])
+	var t := PackedInt32Array()
+	for i in n * 2 + 1:
+		var a := lerpf(-wide, wide, i / (n * 2.0)) * 1.25
+		var tip := i % 2 == 1
+		var d := (out * cos(a) + side * sin(a)) * long * (0.78 if tip else 0.46)
+		pts.append(hub + d + up * (0.05 if tip else -0.05) * long - Vector3(0, 0.16 * long * absf(sin(a)) if tip else 0.0, 0))
+		tones.append(tone * (1.12 if tip else 0.78))
+		if i > 0:
+			t.append_array([0, i, i + 1])
+	sheet(k, pts, t, tones, 0.5)
+
+
+## A banana leaf: a pale rib, broad to the end, torn by the wind. 8 x `segs` triangles.
+static func paddle(k: MeshKit, from: Vector3, out: Vector3, long: float, rise: float, drop: float, w: float, tone: Color, segs := 3, salt := 0.0) -> void:
+	var side := out.cross(Vector3.UP).normalized()
+	var rib := func(u: float) -> Vector3: return from + out * long * u + Vector3(0, rise * sin(u * PI * 0.62) - drop * u * u, 0)
+	var pts := PackedVector3Array()
+	var t := PackedInt32Array()
+	var tones := PackedColorArray()
+	for i in segs:
+		var u0 := 0.16 + 0.84 * i / segs
+		var u1 := 0.16 + 0.84 * (i + 1) / segs
+		var a: Vector3 = rib.call(u0)
+		var b: Vector3 = rib.call(u1)
+		for s: float in [-1.0, 1.0]:
+			var n := pts.size()
+			var tear := 0.10 + 0.10 * sin(i * 2.3 + s + salt)
+			var w0 := w * (0.45 if i == 0 else 1.0)
+			var w1 := w * (0.16 if i == segs - 1 else 1.0)
+			pts.append_array([a, b, a.lerp(b, tear) + side * s * w0 - Vector3(0, w0 * 0.42, 0), a.lerp(b, 1.0 - tear) + side * s * w1 - Vector3(0, w1 * (0.42 + tear), 0)])
+			t.append_array([n, n + 1, n + 3, n, n + 3, n + 2] if s > 0.0 else [n, n + 3, n + 1, n, n + 2, n + 3])
+			tones.append_array([tone.lerp(Color("dfe09a"), 0.55), tone.lerp(Color("dfe09a"), 0.55), tone * (0.86 + 0.08 * s), tone * (0.94 + 0.08 * s)])
+	sheet(k, pts, t, tones, 0.5)
+
+
+## A blade that bends over at its tip, one of a tall clump: 6 triangles. Call inside part(P_SAIL).
+static func bent(k: MeshKit, foot: Vector3, tip: Vector3, w: float, sway: float, tone: Color) -> void:
+	var d := tip - foot
+	var out := Vector3(d.x, 0, d.z)
+	out = out.normalized() if out.length() > 0.01 else Vector3.BACK
+	var side := out.cross(Vector3.UP) * w * 0.5
+	var mid := foot + d * Vector3(0.30, 0.72, 0.30)
+	var low := tone * Color(0.62, 0.72, 0.76)
+	sheet(k, PackedVector3Array([foot - side * 0.7, foot + side * 0.7, mid - side, mid + side, tip]), PackedInt32Array([0, 2, 1, 1, 2, 3, 2, 4, 3]),
+		PackedColorArray([low, low, tone, tone, tone.lerp(Color("f0e2a0"), 0.45) * 1.08]), 0.7, PackedFloat32Array([0, 0, sway * 0.45, sway * 0.45, sway]))
+
+
+## A stone cut by rain and by the knife: broad planes that meet in edges, a ledge, a head cut off at a slant; grey below, pale
+## above. No corner lies farther than `r` from its middle (`lean` metres to the side at the top come on top of that).
+static func crag(k: MeshKit, at: Vector3, r: float, h: float, tone: Color, salt: float, lean := Vector3.ZERO, sides := 7, ledge := 0.45, soft := 0.12) -> void:
+	var was := [k.made, k.soft]
+	k.made = MeshKit.M_STONE
+	k.soft = soft
+	k.tone = tone
+	var from := k._v.size()
+	var ribs := []
+	# radius, height, how far the ring tilts
+	for q: Array in [[1.0, -0.12, 0.0], [0.96, ledge * 0.55, 0.05], [0.86, ledge, 0.10], [0.70, ledge + 0.05, 0.12], [0.60, 0.84, 0.13], [0.34, 1.0, 0.10]]:
+		var ring := PackedVector3Array()
+		for i in sides:
+			var a := TAU * (i + 0.26 * sin(i * 4.1 + salt * 3.0)) / sides + salt
+			var w: float = r * q[0] * (0.88 + 0.12 * sin(i * 2.6 + salt * 2.0))
+			var y: float = h * (float(q[1]) + float(q[2]) * sin(a - salt * 1.7))
+			ring.append(at + Vector3(cos(a) * w, y, sin(a) * w) + lean * maxf(0.0, q[1]))
+		ribs.append(ring)
+	k.loft(ribs)
+	wash(k, from, at.y, at.y + h, Color(0.84, 0.86, 0.93), Color(1.16, 1.12, 1.02))
+	k.made = was[0]
+	k.soft = was[1]
