@@ -11,8 +11,22 @@ const VARIANTS := 1
 
 static func build(k: MeshKit, _variant := 0) -> void:
 	var b := Kit.new(k)
-	b.floor_patch(Color("b08a58"), Vector3(0, 0.0, 0.2), 12.0, 8.6, 0.03)
-	b.floor_patch(Color("8d6a44"), Vector3(0, 0.02, 0.2), 4.4, 3.6, 0.04)
+	# trodden earth, darker round the fire, its edge uneven
+	k.made = MeshKit.M_CLAY
+	k.line = 0.0
+	for q: Array in [[Color("bd9a66"), 6.1, 4.35, 0.03, 0.4], [Color("96744a"), 2.5, 2.1, 0.06, 1.7]]:
+		var pts := PackedVector3Array([Vector3(0, q[3], 0.2)])
+		var t := PackedInt32Array()
+		for i in 18:
+			var a := TAU * i / 18.0
+			var box := pow(pow(absf(cos(a)), 4.0) + pow(absf(sin(a)), 4.0), -0.25)   # between a circle and the square of the fence
+			var w := box * (0.94 + 0.07 * sin(i * 2.6 + q[4]))
+			pts.append(Vector3(cos(a) * q[1] * w, q[3], 0.2 + sin(a) * q[2] * w))
+			t.append_array([0, 1 + i, 1 + (i + 1) % 18])
+		k.tone = q[0]
+		k.solid(pts, t)
+	k.line = 1.0
+	k.made = MeshKit.M_PLAIN
 	var hw := 6.2
 	var hd := 4.4
 	# the fence: short posts, one rail, left open to the south

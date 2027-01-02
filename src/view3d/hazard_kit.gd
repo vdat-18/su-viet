@@ -384,6 +384,21 @@ func sack(at: Vector3, r: Vector3, tone: Color, turn := 0.0) -> void:
 	k.xf = was
 
 
+## A sack that stands, tied at the neck with a cord: `s` = 1 is 1.25 m tall. 76 triangles.
+func bag(at: Vector3, s: float, tone: Color, lean := 0.0) -> void:
+	var soft := k.soft
+	k.soft = 0.6
+	var b := Basis(Vector3.BACK, lean).scaled(Vector3.ONE * s)
+	k.tone = tone
+	k.lathe(PackedVector2Array([Vector2(0.44, 0), Vector2(0.60, 0.24), Vector2(0.55, 0.62), Vector2(0.15, 0.95), Vector2(0.27, 1.22)]), 7, at, b)
+	k.soft = soft
+	var line := k.line
+	k.line = 0.0
+	k.tone = Color("7a4a26")
+	k.lathe(PackedVector2Array([Vector2(0.21, 0.90), Vector2(0.21, 0.99)]), 5, at, b)
+	k.line = line
+
+
 ## An ox that pulls: body, head with horns, four legs that walk with action 1. `at` = the ground under it, 2.9 m long.
 func ox(at: Vector3, tone: Color) -> void:
 	var was := k.xf

@@ -36,7 +36,7 @@ static func _small(k: MeshKit, b: Kit) -> void:
 
 
 static func _big(k: MeshKit, b: Kit, state: int) -> void:
-	var wood := [Color("8a5a30"), Color("7a4a26"), Color("9c6c3c")]
+	var wood := [Color("a07444"), Color("8a5f36"), Color("b0844e")]
 	# beams on rows of piles
 	for s: float in [-1.0, 1.0]:
 		k.tone = Kit.WOOD_DARK
@@ -51,6 +51,7 @@ static func _big(k: MeshKit, b: Kit, state: int) -> void:
 			else:
 				b.post(Vector3(x, -2.0, 2.65 * s), 2.9, 0.5, 0.12)
 	# the deck
+	k.made = MeshKit.M_WOOD
 	for i in 16:
 		var x := -11.25 + 1.5 * i
 		k.tone = wood[(i * 2 + i / 3) % 3]
@@ -69,6 +70,7 @@ static func _big(k: MeshKit, b: Kit, state: int) -> void:
 			k.beam(Vector3(x - 0.72, 0.04 - maxf(0.0, -drop), 0.2), Vector3(x + 0.72, 0.04 - maxf(0.0, drop), -0.2), 4.6, 0.22)
 			continue
 		k.box(Vector3(1.4, 0.22, 5.2), Vector3(x, 0.04, 0.06 * (i % 3 - 1)))
+	k.made = MeshKit.M_PLAIN
 	# rails
 	for s: float in [-1.0, 1.0]:
 		for i in 6:

@@ -17,8 +17,9 @@ static func build(k: MeshKit, variant := 0) -> void:
 	var h := Hazard.new(k)
 	match variant:
 		0:
-			for p: Array in [[Vector3(-0.68, 0.42, 0.3), 0.25, SACK], [Vector3(0.7, 0.42, 0.35), -0.2, Color("c9a262")], [Vector3(0.0, 0.42, -0.65), 1.45, Color("d6b473")], [Vector3(0.02, 1.13, 0.1), 0.8, SACK]]:
-				h.sack(p[0], Vector3(0.5, 0.38, 0.82), p[2], p[1])
+			h.sack(Vector3(-0.1, 0.36, 0.75), Vector3(0.44, 0.34, 0.85), Color("c9a262"), 1.4)
+			h.bag(Vector3(-0.85, 0, -0.35), 1.15, SACK, 0.08)
+			h.bag(Vector3(0.35, 0, -0.55), 1.3, Color("d6b473"), -0.06)
 			k.tone = Color("c7963f")   # one stands open, full of grain
 			k.lathe(PackedVector2Array([Vector2(0.42, 0), Vector2(0.5, 0.5), Vector2(0.38, 0.85)]), 6, Vector3(1.45, 0, -0.75))
 		1:

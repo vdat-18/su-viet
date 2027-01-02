@@ -32,8 +32,10 @@ static func build(k: MeshKit, variant := 0) -> void:
 			high = 1.7 if i == 2 else 2.4
 		if variant == 2:
 			high = 1.5
+		k.made = MeshKit.M_WOOD
 		k.tone = PLANK[i % 4]
 		k.box(Vector3(1.0, high, 0.24), Vector3(0.85 + 1.04 * i, 0.25 + high * 0.5, 0), 0.0)
+	k.made = MeshKit.M_PLAIN
 	if variant == 2:
 		return
 	k.tone = DARK
@@ -48,8 +50,10 @@ static func build(k: MeshKit, variant := 0) -> void:
 
 static func _bank(k: MeshKit) -> void:
 	for q: Array in [[2.75, -0.2, 0.62, Color("7d6038")], [2.05, 0.62, 1.42, Color("92713f")], [1.35, 1.42, 2.2, Color("a98a5a")]]:
+		k.made = MeshKit.M_CLAY
 		k.tone = q[3]
 		k.box(Vector3(4.04, q[2] - q[1], q[0] * 2.0), Vector3(0, (q[1] + q[2]) * 0.5, 0))
+	k.made = MeshKit.M_PLAIN
 	k.line = 0.0
 	k.tone = Color("d2b276")          # where feet go
 	k.box(Vector3(4.04, 0.05, 1.1), Vector3(0, 2.21, 0.05))
