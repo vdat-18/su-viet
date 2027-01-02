@@ -114,6 +114,8 @@ func t_routes() -> void:
 	_eq(L.route("e"), ["run", {"episode": "e"}], "just play starts the battle")
 	_eq(L.route("e", {"back": "classroom"}), story, "an assigned lesson keeps its story")
 	_eq(L.story_route("e"), story, "hear the story")
+	_eq(L.keep_view({"episode": "e"}, {"view": "3d"}), {"episode": "e", "view": "3d"}, "after a battle in 3D the next one is in 3D")
+	_eq(L.keep_view({"episode": "e"}, {"episode": "d"}), {"episode": "e"}, "after one in 2D it is in 2D")
 	_eq(L.finish_route(win), ["results", win], "just play goes to the results")
 	L.play_next()
 	_eq((_save.d["seen"] as Array).has("prologue"), false, "the prologue is kept for later")

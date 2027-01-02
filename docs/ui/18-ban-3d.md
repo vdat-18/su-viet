@@ -144,6 +144,8 @@ Canh bằng `tests/view3d_field_tests.gd`: thứ gì chặn đường mà không
 
 **Chơi thử từ thẻ còn khóa** (`run.trial`): thắng không tính là học xong, không mở bài sau, không cộng lượt chơi hay mục tiêu. Trang kết quả nói rõ đây là trận thử, nút chính dẫn vào hành trình, "chơi lại" vẫn là 3D.
 
+**Ở lại 3D**: "chơi lại" và "bài tiếp theo" sau một trận 3D cũng mở 3D, kể cả khi bỏ qua phần kể chuyện (`Learn.keep_view`); muốn về 2D thì vào trận từ Dòng thời gian. Thắng trận đã mở khóa trong 3D tính sao, công, mở bài sau y như 2D.
+
 ## Máy quay kể chuyện
 - Mở màn: thấp trên sông nhìn ra mặt trời rồi bay về phía tướng trong 2,5 giây (`sweep()`). Bấm phím hoặc chạm thì bay nhanh hơn; tắt khi "giảm chuyển động".
 - Thuyền mắc cọc, chủ tướng địch vào hình: máy quay tới gần một nhịp (`_push_in`), cách nhau ít nhất 7 giây.

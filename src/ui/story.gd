@@ -822,7 +822,7 @@ func _skip_story() -> void:
 	Save.save()
 	Sfx.stop_voice()
 	var id := _ep_id if str(args.get("then", "")) == "run" else next_id
-	Learn.battle(id)
+	Learn.battle(id, Learn.keep_view({}, args))
 
 
 func _finish() -> void:
@@ -830,11 +830,11 @@ func _finish() -> void:
 	var then: String = str(args.get("then", "timeline"))
 	match then:
 		"run":
-			Fx.goto("run", {"episode": _ep_id})
+			Fx.goto("run", Learn.keep_view({"episode": _ep_id}, args))
 		"results":
 			Fx.goto("results", args.get("results", {}))
 		"play_next":  # after the prologue: straight into the first unfinished episode
-			Learn.start(str(Data.next_episode()["id"]))
+			Learn.start(str(Data.next_episode()["id"]), Learn.keep_view({}, args))
 		"watch":  # story-only mode: intro, then outro, no battle
 			Fx.goto("story", {"episode": _ep_id, "beats": "outro", "then": "watched"})
 		"watched":

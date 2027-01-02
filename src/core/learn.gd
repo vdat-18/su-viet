@@ -89,12 +89,20 @@ static func story_route(ep_id: String) -> Array:
 static func start(ep_id: String, args: Dictionary = {}) -> void:
 	if not on(args):
 		unlock_beats(ep_id, "intro")
-	_go(with_tide(ep_id, route(ep_id, args), args))
+	var to := route(ep_id, args)
+	_go(with_tide(ep_id, [to[0], keep_view(to[1], args)], args))
+
+
+## The next battle opens in the picture of the last one: whoever won in 3D goes on in 3D (`args`: the results' own).
+static func keep_view(to: Dictionary, args: Dictionary) -> Dictionary:
+	if str(args.get("view", "")) == "3d":
+		to["view"] = "3d"
+	return to
 
 
 ## Straight to the battle, the story skipped.
 static func battle(ep_id: String, args: Dictionary = {}) -> void:
-	_go(with_tide(ep_id, ["run", {"episode": ep_id}], args))
+	_go(with_tide(ep_id, ["run", keep_view({"episode": ep_id}, args)], args))
 
 
 ## The First Tide opens Bach Dang 938 once, never in a class.
@@ -109,7 +117,7 @@ static func with_tide(ep_id: String, to: Array, args: Dictionary = {}) -> Array:
 static func play_next(args: Dictionary = {}) -> void:
 	if on(args) and Save.mark_seen("prologue"):
 		Save.save()
-		Fx.goto("story", {"beats": "prologue", "then": "play_next"})
+		Fx.goto("story", keep_view({"beats": "prologue", "then": "play_next"}, args))
 		return
 	start(str(Data.next_episode()["id"]), args)
 
