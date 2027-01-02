@@ -11,6 +11,10 @@ const WIDE := 1.27         # field.gd is 10 x 7 m, a plot of the rule 12.8 x 8.8
 const EGRETS := [Vector2(-78, -34), Vector2(84, 30), Vector2(70, 52), Vector2(-88, 26)]   # round a plot that is green
 const SHY := 120.0
 
+const CROWD := 190.0       # battle pixels: the great swarm this near hangs over the plot
+
+var _clear: Array[float] = [0.0, 0.0, 0.0]   # plot -> how far its people have moved out from under the swarm
+var _low: Array[float] = [0.0, 0.0, 0.0]     # plot -> how far its name has gone down to the near bank
 var _air := {}             # bird -> how far into its flight, 0 = it stands
 
 
@@ -24,6 +28,10 @@ func step(v, run, delta: float, calm: bool) -> void:
 		var q: Dictionary = r.plots[i]
 		var p: Vector2 = q["p"]
 		var left := float(q["left"])
+		var over: bool = is_instance_valid(run.boss) and (run.boss.position as Vector2).distance_to(p) < CROWD
+		_clear[i] = move_toward(_clear[i], 1.0 if over else 0.0, delta * 1.5)
+		_low[i] = move_toward(_low[i], 1.0 if over and run.boss.position.y < p.y + 20.0 else 0.0, delta * 1.5)   # the swarm in front of it: the name stays above
+		var out := smoothstep(0.0, 1.0, _clear[i])
 		var ripe: bool = left > 0.0 and left < r.TENDED_TIME * 0.3    # before it must be tended again it turns gold
 		var fresh: float = clampf((r.TENDED_TIME - left) * 2.0, 0.0, 1.0) if left > 0.0 else 1.0
 		v.put("field/%d" % (1 if left <= 0.0 else (3 if ripe else 2)), p, 0.0, WIDE, Color.WHITE, Color(0, 0, 0.35 * (1.0 - fresh), 0.3 * i), 0.02)
@@ -31,8 +39,9 @@ func step(v, run, delta: float, calm: bool) -> void:
 			_egrets(v, run, i, p, delta, calm)
 		for j in 2:   # man and wife: they wait at the bank, or bend over the rows and go along them
 			var t := fposmod(r._t * 0.045 + j * 0.5 + i * 0.2, 1.0)
-			var work := left > 0.0 or float(q["prog"]) > 0.0
+			var work := out < 0.5 and (left > 0.0 or float(q["prog"]) > 0.0)
 			var at := p + (Vector2(lerpf(-46.0, 46.0, absf(t * 2.0 - 1.0)), -18.0 + 34.0 * j) if work else Vector2(-22.0 + 44.0 * j, 52.0))
+			at = at.lerp(p + Vector2(-88.0 if j == 0 else -112.0, 8.0 + 30.0 * j), out)   # they wait beside it until the swarm has gone
 			var turn := (PI * 0.5 if t < 0.5 else -PI * 0.5) if work else PI + 0.3 * (1 - 2 * j)
 			v.put("people_new/%d" % j, at, turn, PERSON, Color.WHITE, Color(0.2 if calm else fposmod(r._t * (0.8 if work else 0.14) + j * 0.4, 1.0), 1.0 if work and not calm else 0.0, 0.0, 0.2 + 0.4 * j))
 
@@ -79,9 +88,11 @@ func key(run) -> int:
 
 func words(run) -> Array:
 	var out := []
-	for q: Dictionary in run.rule.plots:
+	for i in run.rule.plots.size():
+		var q: Dictionary = run.rule.plots[i]
 		var left := float(q["left"])
-		out.append(Kit.word(q["p"] - Vector2(0, 30), run.rule._s("kr_name") + (" ✓" if left > 0.0 else ""), "", left / run.rule.TENDED_TIME if left > 0.0 else (float(q["prog"]) / run.rule.TEND_TIME if float(q["prog"]) > 0.0 else -1.0), 5.2, UI.GOLD_LIGHT if left > 0.0 else UI.PAPER))
+		var low := smoothstep(0.0, 1.0, _low[i])   # its name goes down to the near bank, clear of the swarm
+		out.append(Kit.word(q["p"] + Vector2(0, lerpf(-30.0, 66.0, low)), run.rule._s("kr_name") + (" ✓" if left > 0.0 else ""), "", left / run.rule.TENDED_TIME if left > 0.0 else (float(q["prog"]) / run.rule.TEND_TIME if float(q["prog"]) > 0.0 else -1.0), lerpf(5.2, 0.4, low), UI.GOLD_LIGHT if left > 0.0 else UI.PAPER))
 	return out
 
 
