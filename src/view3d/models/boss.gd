@@ -5,7 +5,7 @@ extends RefCounted
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Figure := preload("res://src/view3d/figure_kit.gd")
 const SIZE := Vector3(1.2, 2.8, 1.4)
-const TRIS := 800
+const TRIS := 1100
 const VARIANTS := 1
 const GOLD := Color("f0b62f")
 const RED := Color("c22f1c")

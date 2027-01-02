@@ -157,11 +157,13 @@ void vertex() {
 		float side = o.x > 0.0 ? 1.0 : -1.0;   // he may hold something in either hand
 		int b0 = min(st, 3) * 9, a0 = b0 + (o.x > 0.0 ? 0 : 1);
 		vec4 A = pose[a0], B = pose[b0 + 2];   // the arm on this side, the body
+		float lunge = 0.0;
 		if (act == 3 || act == 4) {        // drawn back slowly (or at once, if it was not aimed), then the blow, then home
 			float a = act == 3 ? smoothstep(0.0, 0.45, k) : smoothstep(0.0, 0.25, k) * (1.0 - smoothstep(0.6, 1.0, k));
 			float b = act == 4 ? smoothstep(0.25, 0.40, k) : 0.0;
 			A = mix(A, mix(pose[a0 + 3], pose[a0 + 6], b), a);
 			B = mix(B, mix(pose[b0 + 5], pose[b0 + 8], b), a);
+			lunge = (st == 0 || st == 2) && act == 4 ? a * mix(-0.10, 0.34, b) : 0.0;   // a step back, and into the blow
 		}
 		if (st == 4) {                     // on the thwart: pushes the oar away as the blade goes aft
 			A = vec4(0.8 + 0.30 * s, 0.0, 0.75 - 0.55 * s, 0.0);
@@ -172,19 +174,22 @@ void vertex() {
 			B = vec4(0.10, 0.10 * hit, 0.20, 0.0);
 		}
 		bool seat = st == 4 && act != 6;
-		float nod = -0.5 * B.x, look = -0.85 * B.y, lift = 0.0;
+		float nod = 0.20 + 0.35 * B.x, look = -0.85 * B.y, lift = 0.0, roll = 0.0;   // his chin is up: the camera sees a face, not a hat
 		float thigh = B.z - side * B.w, knee = 2.0 * B.z + 0.15 * abs(B.w) * (1.0 + side);
 		float low = 0.42 * B.z * B.z + 0.3 * B.w * B.w;   // how far the hips come down with it
 		if (act == 1) {                    // walking: knees up, arms against the legs, a spring in the step
 			thigh = -side * s * 0.7 + 0.12;
 			knee = 0.15 + 1.1 * max(0.0, -side * c);
-			lift = 0.09 * abs(c) - 0.03;
-			B.xy += vec2(0.08, 0.16 * s);
-			A.x += 0.35 * s * side;
+			lift = 0.13 * abs(c) - 0.04;
+			roll = 0.07 * s;               // from one foot to the other
+			B.xy += vec2(0.12, 0.20 * s);
+			A.x += 0.5 * s * side;
 		} else if (act == 0 || act == 2) { // waiting: a breath, a look round; on a boat he rides the swell
 			if (!seat) {
-				lift = 0.018 * s;
-				B.x += (act == 2 ? 0.07 : 0.035) * s;
+				lift = 0.024 * s;
+				roll = 0.03 * sin(beat * 0.5 + own * 11.0 + seed * 5.0) * (1.0 - calm);   // his weight on one leg, then on the other
+				B.x += (act == 2 ? 0.07 : 0.045) * s;
+				A.x += 0.06 * s;
 				look += 0.45 * sin(beat * 0.5 + own * 17.0 + seed * 9.0) * (1.0 - calm);
 			}
 		} else if (act == 5) {             // hurt: knocked back at once, slowly upright
@@ -206,7 +211,7 @@ void vertex() {
 			A = mix(A, vec4(0.45, 0.0, 0.5, 0.3), kneel);
 			B.x = mix(B.x, 0.3, kneel);
 			B.y *= 1.0 - kneel;
-			nod = 0.4 * kneel;
+			nod = mix(nod, -0.15, kneel);
 			look *= 1.0 - kneel;
 			thigh = mix(thigh, side > 0.0 ? 0.05 : 1.45, kneel);
 			knee = mix(knee, side > 0.0 ? 1.6 : 1.5, kneel);
@@ -253,6 +258,8 @@ void vertex() {
 		float turn = legs ? 0.0 : (part == 12 && o.y > 1.5 ? B.y * 0.2 : B.y), tilt = legs ? 0.0 : -B.x;   // what hangs from his head stays with it
 		q = rot_x(rot_y(q - hip, turn), tilt) + hip;
 		q.y += (legs ? 0.0 : lift) - low;
+		q.z -= lunge;
+		q = rot_z(q, roll);
 		if (act == 6) {
 			float a = k < 0.65 ? 3.55 * k * k : 1.5 - 0.14 * sin((k - 0.65) * 8.97), up = 0.0;   // on land: over on his back, and a last bounce
 			if (dot(feet.xz, feet.xz) > 0.0025) {   // one of a crew: thrown overboard head over heels, to the side the ship rolls to
@@ -400,7 +407,7 @@ void fragment() {
 		}
 	}
 	// three blocks of colour; the shade is cool, like a second woodblock printed over the first, the light warm
-	vec3 dark = shade_tone * mix(0.72, 0.98, v_who);          // a face in the shade is still a face
+	vec3 dark = mix(shade_tone * 0.72, mix(shade_tone, dot(shade_tone, vec3(0.34)) * vec3(1.24, 0.98, 1.02), 0.62), v_who);   // a face in the shade is still a face, and warm: skin and red cloth never turn grey
 	vec3 half_ = mix(shade_tone, sun_tone, 0.50) * mix(0.90, 1.0, v_who);
 	vec3 lit = mix(dark, half_, smoothstep(-0.10, 0.03, d));
 	lit = mix(lit, sun_tone * mix(0.97, 1.04, v_who), smoothstep(0.32, 0.44, d));

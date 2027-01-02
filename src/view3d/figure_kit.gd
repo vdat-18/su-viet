@@ -22,14 +22,104 @@ const GOLD := Color("e0a92e")
 const INK := Color("241512")
 
 
+# ---------------------------------------------------------------- shapes people are made of
+
+## A limb or a sleeve through `pts`, as thick at each as `radii` says; round to the light, whatever its sides.
+## 6 sides, two points: 20 triangles; 4 sides: 12, as many as a beam.
+static func pipe(k: MeshKit, pts: PackedVector3Array, radii: Array, sides := 6, soft := 0.9) -> void:
+	var was := k.soft
+	k.soft = maxf(soft, was)
+	var ribs := []
+	for i in pts.size():
+		var d := (pts[mini(i + 1, pts.size() - 1)] - pts[maxi(i - 1, 0)]).normalized()
+		var u := d.cross(Vector3.FORWARD if absf(d.z) < 0.8 else Vector3.UP).normalized()
+		var w := d.cross(u)
+		var rib := PackedVector3Array()
+		for j in sides:
+			var a := TAU * (j + 0.5) / sides
+			rib.append(pts[i] + (u * cos(a) + w * sin(a)) * float(radii[i]))
+		ribs.append(rib)
+	k.loft(ribs)
+	k.soft = was
+
+
+## A foot or a boot pointing ahead: high at the heel, low and wide at the toes. 12 triangles.
+static func foot(k: MeshKit, at: Vector3, high := 0.16, w := 0.2, long := 0.4) -> void:
+	var was := k.soft
+	k.soft = maxf(0.55, was)
+	var ribs := []
+	for q: Array in [[long * 0.34, w * 0.42, high], [-long * 0.66, w * 0.54, high * 0.55]]:
+		var c := at + Vector3(0, 0, q[0])
+		ribs.append(PackedVector3Array([c + Vector3(-q[1], 0, 0), c + Vector3(q[1], 0, 0), c + Vector3(q[1] * 0.8, q[2], 0), c + Vector3(-q[1] * 0.8, q[2], 0)]))
+	k.loft(ribs)
+	k.soft = was
+
+
+## A coat: `rings` = [radius, height, depth of the folds 0..0.15] from the hem up, twelve sides, so that the hem falls in six folds.
+static func gown(k: MeshKit, rings: Array, size := WIDE, sides := 12) -> void:
+	var was := k.soft
+	k.soft = maxf(0.4, was)
+	var ribs := []
+	for q: Array in rings:
+		var rib := PackedVector3Array()
+		for i in sides:
+			var a := TAU * (i + 0.5) / sides
+			var r: float = q[0] * (1.0 + (q[2] if i % 2 == 0 else -q[2]))
+			rib.append(Vector3(cos(a) * r, q[1], sin(a) * r) * size)
+		ribs.append(rib)
+	k.loft(ribs)
+	k.soft = was
+
+
+## A flat mark painted on something that looks ahead: `w` x `h` metres, `turn` = to his right (+) or left, `corners` 4 or more.
+## It has no back, so no ink line either: corners - 2 triangles.
+static func mark(k: MeshKit, at: Vector3, w: float, h: float, turn := 0.0, lean := 0.0, corners := 6) -> void:
+	var was := k.line
+	k.line = 0.0
+	var b := Basis(Vector3.UP, -turn) * Basis(Vector3.BACK, lean)
+	var pts := PackedVector3Array()
+	var t := PackedInt32Array()
+	for i in corners:
+		var a := TAU * (i + 0.5) / corners
+		pts.append(at + b * Vector3(cos(a) * w * 0.5, sin(a) * h * 0.5, 0.0))
+		if i > 1:
+			t.append_array([0, i - 1, i])
+	k.solid(pts, t)
+	k.line = was
+
+
+## A head, its chin at 1.43 and its crown at 1.86 (hair or a hat goes over that).
+static func skull(k: MeshKit, skin: Color, sides := 8) -> void:
+	var was := k.soft
+	k.soft = 0.9
+	k.tone = skin
+	k.lathe(PackedVector2Array([Vector2(0.15, 1.42), Vector2(0.265, 1.50), Vector2(0.31, 1.65), Vector2(0.30, 1.88)]), sides)
+	k.soft = was
+
+
+## The head of the figure just drawn, with all that is on it, `big` times as large about the neck: call it last. People in the
+## old stories and prints are two parts head, and a face is what the eye looks for.
+static func grow_head(k: MeshKit, big := 1.1) -> void:
+	var neck := k.xf * Vector3(0, 1.45, 0)
+	for i in k._v.size():
+		var part := int(k._c0[i * 4 + 3] + 0.5) % 100
+		if part == MeshKit.P_HEAD or (part == MeshKit.P_CAPE and k._c1[i * 4 + 1] > neck.y + 0.15):
+			k._v[i] = neck + (k._v[i] - neck) * big
+			if part == MeshKit.P_CAPE:
+				for j in 3:
+					k._c1[i * 4 + j] = neck[j] + (k._c1[i * 4 + j] - neck[j]) * big
+
+
+# ---------------------------------------------------------------- a whole person
+
 ## look, all optional: {skin, coat, belt, legs, shins, shoes: Color (boots) or null (bare feet), sleeve, cuff: Color,
 ##   hem: 0.62 (height of the coat's hem; lower = longer and wider),
 ##   trim: Color of a band round the hem,
 ##   armor: Color (rows of small plates on the chest), cord: Color between the rows, rows: 3, pads: Color (shoulder guards),
 ##   hat, hat_kind: "scarf" | "cone" | "helmet" | "crown" | "flat" (tuft = its badge) | "bare" (hair in a knot) | "none" (your own), tuft: Color,
-##   face: bool (eyes), beard: bool, cape: Color, cape_end: height of its hem,
+##   face: bool (eyes), mild: bool (level brows), big: size of the head, beard: bool, cape: Color, cape_end: height of its hem, cape_trim: Color of its border,
 ##   held: "spear" | "bow" | "crossbow" | "oar" | "sword" | "drum" | "none" (rows), blade: length of the sword, shield: bool or Color}
-## Cost: about 250 triangles bare; armor 28 a row + cord, trim 28, pads 52, face 24, beard 20, cape 38.
+## Cost: about 400 triangles bare; armor 28 a row + cord, trim 48, pads 50, face 24, beard 20, cape 68, its border 32.
 static func person(k: MeshKit, look: Dictionary, legs := true) -> void:
 	var skin: Color = look.get("skin", Color("e3b081"))
 	var coat: Color = look.get("coat", Color("8a5a2e"))
@@ -42,36 +132,45 @@ static func person(k: MeshKit, look: Dictionary, legs := true) -> void:
 		for s: float in [-1.0, 1.0]:
 			k.part(MeshKit.P_LEG_L if s < 0.0 else MeshKit.P_LEG_R, Vector3(0.15 * s, 0.85, 0.0))
 			k.tone = look.get("legs", Color("4a3626"))
-			k.beam(Vector3(0.14 * s, 0.9, 0.0), Vector3(0.15 * s, 0.43, 0.0), 0.22, 0.25, Vector3.FORWARD)
+			pipe(k, PackedVector3Array([Vector3(0.14 * s, 0.92, 0.0), Vector3(0.155 * s, 0.40, 0.0)]), [0.14, 0.15])   # trousers, wide at the knee
 			k.tone = look.get("shins", shoes if shoes is Color else k.tone)
-			k.beam(Vector3(0.15 * s, 0.43, 0.0), Vector3(0.16 * s, 0.1, 0.0), 0.19, 0.21, Vector3.FORWARD)
-			k.tone = shoes if shoes is Color else skin.darkened(0.12)
-			k.box(Vector3(0.21, 0.16, 0.4), Vector3(0.16 * s, 0.08, -0.07))
+			pipe(k, PackedVector3Array([Vector3(0.155 * s, 0.45, 0.0), Vector3(0.16 * s, 0.07, 0.01)]), [0.125, 0.09] if not shoes is Color else [0.135, 0.11])
+			k.tone = shoes if shoes is Color else skin.darkened(0.06)
+			foot(k, Vector3(0.165 * s, 0.0, 0.0), 0.2 if shoes is Color else 0.15, 0.23 if shoes is Color else 0.2, 0.42)
 	# ---- body
 	k.part(MeshKit.P_TORSO, HIP)
 	k.tone = coat
-	k.lathe(PackedVector2Array([Vector2(0.30 + (0.85 - hem) * 0.34, hem), Vector2(0.27, 0.9), Vector2(0.33, 1.28), Vector2(0.15, 1.5)]), 8, Vector3.ZERO, wide)
+	var flare := 0.32 + (0.85 - hem) * 0.36
+	gown(k, [[flare, hem, 0.12], [0.275, 0.92, 0.0], [0.34, 1.26, 0.0], [0.27, 1.43, 0.0], [0.13, 1.52, 0.0]])
 	if look.get("armor") is Color:
 		plates(k, look["armor"], look.get("cord", look["armor"].darkened(0.45)), 0.96, 1.34, int(look.get("rows", 3)))
 	if look.get("trim") is Color:
 		k.tone = look["trim"]
-		var r := 0.30 + (0.85 - hem) * 0.34
 		k.line = 0.5
-		k.lathe(PackedVector2Array([Vector2(r + 0.03, hem - 0.03), Vector2(r + 0.005, hem + 0.07)]), 8, Vector3.ZERO, wide)
+		gown(k, [[flare + 0.03, hem - 0.03, 0.12], [lerpf(flare, 0.275, 0.08 / (0.92 - hem)) + 0.014, hem + 0.08, 0.11]])
 		k.line = 1.0
 	k.tone = look.get("belt", Color("b8321f"))
-	k.lathe(PackedVector2Array([Vector2(0.30, 0.84), Vector2(0.31, 0.96)]), 8, Vector3.ZERO, wide)
+	var was := k.soft
+	k.soft = 0.8
+	k.lathe(PackedVector2Array([Vector2(0.305, 0.84), Vector2(0.32, 0.9), Vector2(0.305, 0.97)]), 8, Vector3.ZERO, wide)
+	k.soft = was
 	if look.get("cape") is Color:
 		cape(k, look["cape"], float(look.get("cape_end", 0.5)))
-	# ---- head
+		if look.get("cape_trim") is Color:
+			cape_border(k, look["cape_trim"], float(look.get("cape_end", 0.5)))
+	# ---- head, `big` times life size about the neck
+	var whole := k.xf
+	var big := float(look.get("big", 1.0))
+	if big != 1.0:
+		k.xf = whole * Transform3D(Basis.from_scale(Vector3.ONE * big), Vector3(0, 1.45 * (1.0 - big), 0))
 	k.part(MeshKit.P_HEAD, Vector3(0, 1.45, 0))
-	k.tone = skin
-	k.lathe(PackedVector2Array([Vector2(0.14, 1.42), Vector2(0.27, 1.56), Vector2(0.29, 1.86)]), 8)
+	skull(k, skin)
 	if bool(look.get("face", false)):
-		face(k)
+		face(k, skin, bool(look.get("mild", false)))
 	if bool(look.get("beard", false)):
 		beard(k)
 	hat(k, str(look.get("hat_kind", "scarf")), look.get("hat", INK), look.get("tuft", Color("c8351f")))
+	k.xf = whole
 	# ---- arms
 	var sleeve: Color = look.get("sleeve", coat)
 	var cuff: Color = look.get("cuff", skin)
@@ -79,14 +178,17 @@ static func person(k: MeshKit, look: Dictionary, legs := true) -> void:
 		var at := SHOULDER_L if s < 0.0 else SHOULDER_R
 		k.part(MeshKit.P_ARM_L if s < 0.0 else MeshKit.P_ARM_R, at)
 		k.tone = sleeve
-		k.beam(at + Vector3(-0.05 * s, 0.1, 0), at + ELBOW, 0.2, 0.2, Vector3.FORWARD)
+		pipe(k, PackedVector3Array([at + Vector3(-0.1 * s, 0.1, 0), at + Vector3(0.0, 0.0, 0), at + ELBOW]), [0.085, 0.135, 0.13])
 		k.tone = cuff
-		k.beam(at + ELBOW, at + HAND + Vector3(0, 0.08, 0), 0.17, 0.17, Vector3.FORWARD)
+		pipe(k, PackedVector3Array([at + ELBOW + Vector3(0, 0.05, 0), at + HAND + Vector3(0, 0.06, 0)]), [0.1, 0.08])
 		k.tone = skin
-		k.box(Vector3(0.17, 0.17, 0.19), at + HAND)
+		pipe(k, PackedVector3Array([at + HAND + Vector3(0, 0.1, 0), at + HAND + Vector3(0, 0.0, -0.01), at + HAND + Vector3(0, -0.1, -0.01)]), [0.07, 0.105, 0.06], 5)
 		if look.get("pads") is Color:
+			was = k.soft
+			k.soft = 0.6
 			k.tone = look["pads"]
-			k.lathe(PackedVector2Array([Vector2(0.23, -0.16), Vector2(0.2, 0.05), Vector2(0.05, 0.17)]), 5, at + Vector3(0.02 * s, 0.02, 0), Basis(Vector3.BACK, 0.35 * -s))
+			k.lathe(PackedVector2Array([Vector2(0.24, -0.16), Vector2(0.21, 0.03), Vector2(0.06, 0.16)]), 7, at + Vector3(0.02 * s, 0.03, 0), Basis(Vector3.BACK, 0.35 * -s))
+			k.soft = was
 	var shield_: Variant = look.get("shield", false)
 	if shield_ is Color or shield_ == true:
 		shield(k, shield_ if shield_ is Color else Color("8a2416"))
@@ -112,22 +214,23 @@ static func plates(k: MeshKit, tone: Color, cord: Color, from: float, to: float,
 	k.line = was
 
 
-## Eyes and brows, dark and a little stern; only for a close look.
-static func face(k: MeshKit) -> void:
-	var was := k.line
-	k.line = 0.0
-	k.tone = INK
+## Eyes large enough to be seen from the camera of a battle, a brow over each, a little red on the cheeks. 22 triangles.
+static func face(k: MeshKit, skin := Color("e3b081"), mild := false) -> void:
 	for s: float in [-1.0, 1.0]:
-		k.beam(Vector3(0.045 * s, 1.685, -0.275), Vector3(0.16 * s, 1.72, -0.255), 0.05, 0.045, Vector3.BACK)
-	k.line = was
+		k.tone = skin.lerp(Color("d8563a"), 0.34)
+		mark(k, Vector3(0.175 * s, 1.58, -0.268), 0.11, 0.075, 0.6 * s, 0.0, 5)
+		k.tone = INK
+		mark(k, Vector3(0.115 * s, 1.665, -0.297), 0.085, 0.14, 0.35 * s)
+		mark(k, Vector3(0.12 * s, 1.765, -0.298), 0.19, 0.06, 0.35 * s, (0.02 if mild else 0.26) * s, 4)
 
 
 static func beard(k: MeshKit) -> void:
 	var was := k.line
 	k.line = 0.0
 	k.tone = INK
-	k.box(Vector3(0.24, 0.045, 0.06), Vector3(0, 1.6, -0.265))
-	k.lathe(PackedVector2Array([Vector2(0.01, 1.34), Vector2(0.085, 1.54)]), 3, Vector3(0, 0, -0.24))
+	for s: float in [-1.0, 1.0]:
+		mark(k, Vector3(0.07 * s, 1.575, -0.30), 0.16, 0.055, 0.2 * s, 0.25 * -s, 4)
+	k.lathe(PackedVector2Array([Vector2(0.01, 1.33), Vector2(0.085, 1.47), Vector2(0.06, 1.53)]), 4, Vector3(0, 0, -0.235))
 	k.line = was
 
 
@@ -161,26 +264,39 @@ static func hat(k: MeshKit, kind: String, tone: Color, tuft := Color("c8351f")) 
 			k.ball(0.13, Vector3(0, 2.1, 0.06), 6, 3, 0.95)
 
 
-## A cape from the shoulders, flared and folded; `end` = height of its hem. It sways by itself.
+## A cape from the shoulders, flared, in deep folds; `end` = height of its hem. It sways by itself.
 static func cape(k: MeshKit, tone: Color, end := 0.5, wide := 0.0) -> void:
 	k.part(MeshKit.P_CAPE, Vector3(0, 1.42, 0.2))
 	k.tone = tone
-	var top := Vector3(0.33 + wide, 1.47, 0.12)
-	var low := Vector3(0.52 + wide, end, 0.5)
-	var ribs := []
-	for y: float in [0.0, 0.35, 1.0]:   # shoulders, shoulder blades, hem; five folds across
-		var c := top.lerp(low, y)
-		var bow := 0.16 * (1.0 - y * 0.4)
-		var fold := 0.07 * y
-		var out := PackedVector3Array()
-		for i in 5:
-			var u := (i - 2) / 2.0
-			out.append(Vector3(c.x * u, c.y, c.z + bow * (1.0 - u * u) + (fold if i % 2 == 0 else -fold)))
-		for i: int in [4, 0]:
-			out.append(out[i] + Vector3(0, 0, -0.07))
-		ribs.append(out)
-	k.loft(ribs)
+	var was := k.soft
+	k.soft = maxf(0.5, was)
+	k.loft([_cape_row(0.0, end, wide), _cape_row(0.3, end, wide), _cape_row(1.0, end, wide)])
+	k.soft = was
 	k.part(MeshKit.P_TORSO, HIP)
+
+
+## A border along the hem of that cape, seen from behind.
+static func cape_border(k: MeshKit, tone: Color, end := 0.5, wide := 0.0) -> void:
+	k.part(MeshKit.P_CAPE, Vector3(0, 1.42, 0.2))
+	k.tone = tone
+	var line := k.line
+	k.line = 0.0
+	k.loft([_cape_row(0.86, end, wide, 0.014), _cape_row(1.02, end, wide, 0.014)])
+	k.line = line
+	k.part(MeshKit.P_TORSO, HIP)
+
+
+## The cape cut across at `t` (0 shoulders, 1 hem): seven points of folds, and its thickness.
+static func _cape_row(t: float, end: float, wide: float, out := 0.0) -> PackedVector3Array:
+	var c := Vector3(0.31 + wide, 1.48, 0.1).lerp(Vector3(0.60 + wide, end, 0.54), t)
+	var bow := 0.19 * (1.0 - t * 0.35)
+	var row := PackedVector3Array()
+	for i in 7:
+		var u := (i - 3) / 3.0
+		row.append(Vector3(c.x * u * (1.0 + out), c.y, c.z + bow * (1.0 - u * u) + (0.065 if i % 2 == 0 else -0.065) * t + out))
+	for i: int in [6, 0]:
+		row.append(row[i] + Vector3(0, 0, -0.07))
+	return row
 
 
 ## A ribbon or plume tied at `from`: `path` are the points after it. It sways.

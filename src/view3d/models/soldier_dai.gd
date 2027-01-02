@@ -14,15 +14,15 @@ const TRIS := 450
 const VARIANTS := 15   # leather cap 0 spear, 1 bow; Trần 2 javelins, 3 crossbow; Lam Sơn 4 spear, 5 bow, 6 crouching in a bush;
 # lacquered hat (1460-97) 7 spear, 8 bow; Tây Sơn 9 spear, 10 bow; Nguyễn 11 spear and shield, 12 bow; Yên Thế 13 spear, 14 gun
 
-const SKIN := Color("dfa671")
-const TAN := Color("cf9460")
-const LEATHER := Color("5e3d22")
-const INDIGO := Color("34497f")
-const STRAW := Color("ead9ac")
-const RED := Color("c8402a")
-const BLACK := Color("3a302e")
-const LEAF := Color("6f8a3e")
-const EARTH := Color("9a6a3c")
+const SKIN := Color("e0a278")
+const TAN := Color("cf8c60")
+const LEATHER := Color("8a5430")
+const INDIGO := Color("365aa0")
+const STRAW := Color("f2e2b6")
+const RED := Color("d6442c")
+const BLACK := Color("463c52")
+const LEAF := Color("5f9a48")
+const EARTH := Color("c08040")
 
 
 static func build(k: MeshKit, variant := 0) -> void:
@@ -46,7 +46,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 				Troop.crossbow(k, Color("a8763e"), Color("3b2416"), RED)
 		4, 5:
 			k.stance = 2 if variant == 4 else 1
-			_body(k, SKIN if variant == 4 else TAN, Color("7d4428") if variant == 4 else LEAF, STRAW, Color("d9b25a") if variant == 4 else RED)
+			_body(k, SKIN if variant == 4 else TAN, Color("b8643a") if variant == 4 else LEAF, STRAW, Color("d9b25a") if variant == 4 else RED)
 			Own.turban(k, LEAF if variant == 4 else EARTH)
 			Own.sprigs(k)
 			if variant == 4:
@@ -57,7 +57,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 			_ambush(k)
 		7, 8:
 			k.stance = 2 if variant == 7 else 1
-			_body(k, SKIN, Color("8a4a30") if variant == 7 else STRAW, STRAW if variant == 7 else RED, INDIGO, 0.64, Color("e6d2a5"))
+			_body(k, SKIN, Color("b85a34") if variant == 7 else STRAW, STRAW if variant == 7 else RED, INDIGO, 0.64, Color("e6d2a5"))
 			Own.lacquer_hat(k, Color("d2301c"), Color("f0b62f"))
 			if variant == 7:
 				Troop.spear(k, Color("a8432c"), STRAW)
@@ -65,7 +65,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 				Troop.bow(k, Color("e8bf63"), STRAW, RED)
 		9, 10:
 			k.stance = 2 if variant == 9 else 1
-			_body(k, SKIN if variant == 9 else TAN, Color("8a5f3c") if variant == 9 else INDIGO, STRAW, RED, 0.64, Color("e6d2a5"))
+			_body(k, SKIN if variant == 9 else TAN, Color("c07a40") if variant == 9 else INDIGO, STRAW, RED, 0.64, Color("e6d2a5"))
 			Own.headscarf(k, Color("d8321e"))
 			if variant == 9:
 				Troop.spear(k, Own.BAMBOO, RED)
@@ -73,7 +73,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 				Troop.bow(k, Color("e8bf63"), STRAW, RED)
 		11, 12:
 			k.stance = 2 if variant == 11 else 1
-			_body(k, SKIN, Color("c0482f"), Color("f0dfb4"), INDIGO, 0.5)
+			_body(k, SKIN, Color("d04c32"), Color("f0dfb4"), INDIGO, 0.5)
 			Own.lacquer_hat(k, Color("d9a84a"), Color("f6d36b"), 0.44, 0.3, 0.5, variant == 12)
 			if variant == 11:
 				Troop.spear(k, Own.BAMBOO)
@@ -82,13 +82,15 @@ static func build(k: MeshKit, variant := 0) -> void:
 				Troop.bow(k, Color("8a5a2e"), STRAW, RED)
 		13, 14:
 			k.stance = 2 if variant == 13 else 3
-			_body(k, SKIN if variant == 13 else TAN, Color("65493a") if variant == 13 else INDIGO, STRAW, Color("c9a15a") if variant == 13 else Color("5a4632"), 0.62, Color("e0cfa0") if variant == 14 else Color("4a4050"))
+			_body(k, SKIN if variant == 13 else TAN, Color("a0663c") if variant == 13 else INDIGO, STRAW, Color("c9a15a") if variant == 13 else Color("c9a15a"), 0.62, Color("e0cfa0") if variant == 14 else Color("5a5078"))
 			Own.turban(k, Color("a8783e") if variant == 13 else Color("e0cfa0"))
 			if variant == 13:
 				Troop.spear(k, Own.BAMBOO)
 			else:
 				Own.sash(k, Color("c9a15a"))
 				Own.rifle(k, Color("8a5a2e"), Color("c9c4b4"))
+	if variant != 6:
+		Figure.grow_head(k, 1.1)
 	k.part(MeshKit.P_BODY)
 
 
@@ -139,8 +141,8 @@ static func _ambush(k: MeshKit) -> void:
 	k.xf = was * Transform3D(Basis(), low)
 	k.figure(was * low)
 	k.stance = 2
-	Own.jacket(k, Color("7d4428"), STRAW, LEAF)
-	Troop.arms(k, Color("7d4428"), TAN, TAN)
+	Own.jacket(k, Color("b8643a"), STRAW, LEAF)
+	Troop.arms(k, Color("b8643a"), TAN, TAN)
 	Troop.head(k, TAN)
 	Own.turban(k, LEAF)
 	Own.sprigs(k)

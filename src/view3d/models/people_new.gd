@@ -12,15 +12,15 @@ const TRIS := 400
 const VARIANTS := 11   # 0 man in a leaf hat, 1 woman, 2 with a lantern, 3 with a woven screen against wind and rain, 4 sitting,
 # 5 scholar in a long tunic with a book, 6 with a shovel, 7 with a bag of earth, 8 porter with a back load, 9 the same under leaves, 10 postal runner
 
-const SKIN := Color("e3b081")
-const TAN := Color("c68a52")
-const BROWN := Color("8a5636")
-const INDIGO := Color("34497f")
-const BLACK := Color("33292c")
-const CREAM := Color("efe2bd")
+const SKIN := Color("e6aa80")
+const TAN := Color("cf8c60")
+const BROWN := Color("b0663c")
+const INDIGO := Color("365aa0")
+const BLACK := Color("40364a")
+const CREAM := Color("f4e8c4")
 const SACK := Color("d2aa66")
-const ROAD := Color("66784a")
-const RED := Color("c8402a")
+const ROAD := Color("6f8a50")
+const RED := Color("d6442c")
 
 
 static func build(k: MeshKit, variant := 0) -> void:
@@ -51,13 +51,14 @@ static func build(k: MeshKit, variant := 0) -> void:
 			Modern.floppy_hat(k, Color("8a9a5c"))
 			Modern.shovel(k)
 		7:
-			_shirt(k, Color("a8683c"), BLACK, TAN)
+			_shirt(k, Color("c8783c"), BLACK, TAN)
 			Modern.cone_hat(k)
 			_bag(k)
 		8, 9:
 			_porter(k, variant == 9)
 		10:
 			_runner(k)
+	Figure.grow_head(k, 1.08)
 	k.part(MeshKit.P_BODY)
 
 
@@ -103,7 +104,7 @@ static func _woman(k: MeshKit) -> void:
 	_shins(k, SKIN, null)
 	Troop.arms(k, BROWN, BROWN, SKIN, 0.19)
 	Troop.chest(k, BLACK, PackedVector2Array([Vector2(0.45, 0.3), Vector2(0.29, 0.92)]), 7)
-	k.tone = Color("b4552f")
+	k.tone = Color("c85a36")
 	k.lathe(PackedVector2Array([Vector2(0.33, 0.8), Vector2(0.265, 0.97), Vector2(0.32, 1.3), Vector2(0.16, 1.5)]), 7, Vector3.ZERO, Basis.from_scale(Figure.WIDE))
 	k.tone = CREAM
 	Modern.mark(k, Vector3(0, 0.98, -0.23), Vector3(0, 1.51, -0.13), 0.2, Vector3(0, 0.1, -1).normalized(), 0.08)
@@ -151,7 +152,7 @@ static func _screen(k: MeshKit) -> void:
 ## On a log, hands out to the warmth; the shader seats him (stance of the rowers).
 static func _sitting(k: MeshKit) -> void:
 	k.stance = Figure.STANCE["none"]
-	_shirt(k, Color("a8683c"), INDIGO, SKIN)
+	_shirt(k, Color("c8783c"), INDIGO, SKIN)
 	_turban(k, Color("4a3a52"))
 	k.part(MeshKit.P_BODY)
 	k.tone = Color("7a5030")

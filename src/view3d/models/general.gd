@@ -49,6 +49,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 		13: _lieu_thang(k)
 		14: _ton_si_nghi(k)
 		_: _chieu_tang(k)
+	Figure.grow_head(k, 1.1)
 	k.part(MeshKit.P_BODY)
 
 

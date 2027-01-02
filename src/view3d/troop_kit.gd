@@ -16,18 +16,26 @@ static func legs(k: MeshKit, thigh: Color, shin: Color, shoe: Variant, thick := 
 	for s: float in [-1.0, 1.0]:
 		k.part(MeshKit.P_LEG_L if s < 0.0 else MeshKit.P_LEG_R, Vector3(0.15 * s, 0.85, 0.0))
 		k.tone = thigh
-		k.beam(Vector3(0.16 * s, 0.41, 0.0), Vector3(0.14 * s, 0.86, 0.0), thick + 0.03, thick + 0.05, Vector3.FORWARD)
+		limb(k, Vector3(0.14 * s, 0.88, 0.0), Vector3(0.16 * s, 0.41, 0.0), thick + 0.07, thick + (0.05 if thigh != shin else 0.0))
 		k.tone = shin
-		k.beam(Vector3(0.16 * s, 0.08, 0.02), Vector3(0.16 * s, 0.44, 0.0), thick - 0.04, thick - 0.02, Vector3.FORWARD)
-		k.tone = shoe if shoe is Color else shin.darkened(0.08)
-		k.box(Vector3(0.2, 0.12 if not shoe is Color else 0.2, 0.38), Vector3(0.17 * s, 0.06 if not shoe is Color else 0.1, -0.07))
+		limb(k, Vector3(0.16 * s, 0.46, 0.0), Vector3(0.165 * s, 0.05, 0.02), thick + 0.01, thick - 0.06)
+		k.tone = shoe if shoe is Color else shin.darkened(0.05)
+		Figure.foot(k, Vector3(0.17 * s, 0.0, 0.0), 0.15 if not shoe is Color else 0.22, 0.21, 0.4)
+
+
+## A limb from `a` to `b`, `w0` and `w1` thick: four sides, round to the light. 12 triangles, like a beam.
+static func limb(k: MeshKit, a: Vector3, b: Vector3, w0: float, w1: float) -> void:
+	Figure.pipe(k, PackedVector3Array([a, b]), [w0 * 0.68, w1 * 0.68], 4, 0.8)
 
 
 ## The chest, from (radius, height) pairs, wider than deep.
 static func chest(k: MeshKit, tone: Color, profile: PackedVector2Array, sides := 8) -> void:
 	k.part(MeshKit.P_TORSO, Figure.HIP)
 	k.tone = tone
+	var was := k.soft
+	k.soft = maxf(0.75, was)
 	k.lathe(profile, sides, Vector3.ZERO, Basis.from_scale(Figure.WIDE))
+	k.soft = was
 
 
 static func arms(k: MeshKit, sleeve: Color, cuff: Color, skin: Color, thick := 0.21) -> void:
@@ -35,26 +43,32 @@ static func arms(k: MeshKit, sleeve: Color, cuff: Color, skin: Color, thick := 0
 		var at := Figure.SHOULDER_L if s < 0.0 else Figure.SHOULDER_R
 		k.part(MeshKit.P_ARM_L if s < 0.0 else MeshKit.P_ARM_R, at)
 		k.tone = sleeve
-		k.beam(at + Vector3(-0.05 * s, 0.1, 0), at + Figure.ELBOW, thick, thick, Vector3.FORWARD)
+		limb(k, at + Vector3(-0.05 * s, 0.11, 0), at + Figure.ELBOW, thick, thick + (0.04 if sleeve != cuff else -0.01))
 		k.tone = cuff
-		k.beam(at + Figure.ELBOW, at + Figure.HAND + Vector3(0, -0.08, 0), thick - 0.035, thick - 0.035, Vector3.FORWARD)
+		limb(k, at + Figure.ELBOW + Vector3(0, 0.04, 0), at + Figure.HAND + Vector3(0, -0.08, 0), thick - 0.03, thick - 0.05)
 		if cuff != skin:
+			var was := k.soft
+			k.soft = maxf(0.8, was)
 			k.tone = skin
-			k.box(Vector3(0.18, 0.15, 0.2), at + Figure.HAND + Vector3(0, -0.04, 0))
+			k.box(Vector3(0.18, 0.16, 0.2), at + Figure.HAND + Vector3(0, -0.04, 0))
+			k.soft = was
 
 
 static func head(k: MeshKit, skin: Color, moustache := false) -> void:
 	k.part(MeshKit.P_HEAD, Vector3(0, 1.45, 0))
 	k.tone = skin
-	k.lathe(PackedVector2Array([Vector2(0.17, 1.42), Vector2(0.3, 1.6), Vector2(0.3, 1.86)]), 8)
-	var was := k.line
-	k.line = 0.0
+	var was := k.soft
+	k.soft = 0.9
+	k.lathe(PackedVector2Array([Vector2(0.2, 1.42), Vector2(0.31, 1.58), Vector2(0.3, 1.87)]), 8)
+	k.soft = was
 	k.tone = INK
-	for s: float in [-1.0, 1.0]:
-		chip(k, Vector3(0.1 * s, 1.72, -0.272), 0.085, 0.075)
+	for s: float in [-1.0, 1.0]:   # eyes, large enough to be seen from above
+		Figure.mark(k, Vector3(0.115 * s, 1.665, -0.3), 0.09, 0.14, 0.35 * s)
 	if moustache:
-		chip(k, Vector3(0, 1.585, -0.262), 0.2, 0.05)
-	k.line = was
+		var line := k.line
+		k.line = 0.0
+		chip(k, Vector3(0, 1.575, -0.275), 0.22, 0.05)
+		k.line = line
 
 
 ## A flat dark mark on something that faces ahead: 4 triangles.

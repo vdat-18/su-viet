@@ -4,7 +4,7 @@ extends RefCounted
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Figure := preload("res://src/view3d/figure_kit.gd")
 const SIZE := Vector3(1.0, 2.3, 1.0)
-const TRIS := 600
+const TRIS := 900
 const VARIANTS := 1
 
 
