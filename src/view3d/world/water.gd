@@ -48,7 +48,8 @@ func setup(run, land) -> void:
 	_colour(land.scene.get("water", {}) if not land.home else {})
 
 
-## scene.water: "tone" the usual water, "deep" where it is deep; the shallows and the silt follow from them.
+## scene.water: "tone" the usual water, "deep" where it is deep; the shallows and the silt follow from them
+## unless it says "shallow"; "still" 1 = a pond, "swell" 0..1 = how high it runs (a river 0.25, the open sea 1).
 func _colour(w: Dictionary) -> void:
 	if w.has("tone"):
 		var tone := Color(str(w["tone"]))
@@ -58,7 +59,12 @@ func _colour(w: Dictionary) -> void:
 		mat.set_shader_parameter("ink", tone.darkened(0.62))
 	if w.has("deep"):
 		mat.set_shader_parameter("deep", Color(str(w["deep"])))
+	if w.has("shallow"):
+		mat.set_shader_parameter("shallow", Color(str(w["shallow"])))
+	var rain := float((_land.scene.get("fx", {}) as Dictionary).get("rain", 0.0)) if not _land.home else 0.0
+	mat.set_shader_parameter("gleam", clampf(1.0 - 1.8 * rain, 0.0, 1.0))
 	_still = clampf(float(w.get("still", 0.0)), 0.0, 1.0)
+	mat.set_shader_parameter("swell", clampf(float(w.get("swell", 0.25 * (1.0 - _still))), 0.0, 1.0))
 
 
 ## High water over a field: a sheet whose ground is a little uneven, so that it comes up in the hollows first and runs

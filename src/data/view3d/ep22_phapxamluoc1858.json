@@ -22,7 +22,7 @@
   "day": "#fff8e6",
   "mist": "#dce8ea"
  },
- "water": {"tone": "#2f86a0", "deep": "#1f5f80", "sea": "none", "open": "north"},
+ "water": {"tone": "#2f86a0", "deep": "#1c5a7c", "shallow": "#86c4b4", "swell": 1, "sea": "none", "open": "north"},
  "props": [
   {"m": "headland/0", "at": [0.3, -0.4], "s": 1.0, "haze": 0.22},
   {"m": "headland/1", "at": [0.6, -0.3], "s": 1.15, "turn": 6, "haze": 0.12},

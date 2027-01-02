@@ -12,8 +12,8 @@ const PUFFS := 90
 const RAIN := 260          # streaks at rain 1
 const LEAVES := 40         # at wind 1
 const SPARKS := 60         # at embers 1
-const PALE := Color(0.93, 0.96, 0.95, 0.75)   # strokes of rain
-const DARK := Color(0.26, 0.36, 0.42, 0.6)
+const PALE := Color(0.95, 0.98, 1.0, 0.85)   # strokes of rain
+const DARK := Color(0.62, 0.72, 0.80, 0.55)
 const PLAIN := Color(0, 0, 0, 0)
 const EARTH := Color("7a5a38")
 
@@ -24,9 +24,15 @@ var low := false
 var lean := false   # a slow machine (pace.gd)
 var calm := false
 var light := Color.WHITE   # the hour (world/land.gd): a fire keeps its own colour in the dark
+var sun := Vector3(-0.7, 0.66, 0.16)   # where it stands (world/light.gd), by night the moon
+var mist := Color("e8dcc0")
+var lamps: Array[Vector4] = []   # x, z, metres, strength: the lights of this frame (world/field.gd)
+var land := true
+var foggy := false
 var quads: Batch           # streaks, sparks, leaves, scorched ground
 var puffs: Batch           # smoke, flames, clods
 var _t := 0.0
+var _eye := Basis()        # how the camera is turned
 var _rng := RandomNumberGenerator.new()
 var _fires: Array = []     # [at, size] of this frame
 var _glints: Array = []
@@ -87,6 +93,7 @@ func _puff(p: Vector3, v: Vector3, life: float, s: float, grow: float, tone: Col
 ## `eye` the camera, `focus` what it looks at, `dist` from how far.
 func step(delta: float, eye: Transform3D, focus: Vector3, dist: float, level := 0.0) -> void:
 	_t += delta
+	_eye = eye.basis
 	quads.begin()
 	puffs.begin()
 	var i := _spots.size() - 1
@@ -115,6 +122,8 @@ func step(delta: float, eye: Transform3D, focus: Vector3, dist: float, level := 
 	_twinkle(eye)
 	if not calm:
 		_fall(eye, focus, dist, level)
+	if not low and not lean:
+		_shimmer(eye, focus, level)
 	quads.flush()
 	puffs.flush()
 
@@ -122,10 +131,17 @@ func step(delta: float, eye: Transform3D, focus: Vector3, dist: float, level := 
 ## Three tongues, one in the other, that lick at their own pace: a flame of the folk prints, not a cloud of sparks.
 func _burn(delta: float, level: float) -> void:
 	var own := Color(1.15 / maxf(light.r, 0.35), 1.15 / maxf(light.g, 0.35), 1.15 / maxf(light.b, 0.35))
+	var dark := light.g < 0.8
 	for f: Array in _fires:
 		var at: Vector3 = f[0]
 		var size: float = f[1]
 		var ph := at.x * 1.7 + at.z
+		_glow(at + Vector3(0, 1.3 * size, 0), (5.2 if dark else 3.4) * size, Color(1.0, 0.66, 0.28, (0.50 if dark else 0.30) * (1.0 if calm else 0.9 + 0.1 * sin(_t * 7.0 + ph))))
+		for j in 0 if calm or low else 6:   # sparks that it lets go
+			var k := fposmod(_t * (0.55 + 0.06 * j) + _h(j, ph), 1.0)
+			var s := 0.16 * size * (1.0 - k)
+			var p := at + Vector3((_h(j, 3.0) - 0.5) * 1.6 + sin(k * 6.0 + j) * 0.5 + k * k * (0.8 + 5.0 * wind), 1.6 + k * 5.5, (_h(j, 4.0) - 0.5) * 1.2) * size
+			quads.add(Transform3D(_eye.x * s, _eye.z, -_eye.y * s, p), Color(1.0, 0.80, 0.36, 0.95), PLAIN)
 		for j in 2 if low else 4:
 			var lick := 1.0 if calm else 1.0 + 0.28 * sin(_t * (9.0 + j * 2.3) + ph + j * 2.1)
 			var off := Vector3([0.0, -0.5, 0.52, 0.06][j], 0.0, [0.0, 0.18, 0.1, 0.34][j]) * size
@@ -141,6 +157,40 @@ func _burn(delta: float, level: float) -> void:
 		if not calm and _rng.randf() < delta * (0.8 if low else 2.2):
 			smoke(at + Vector3(0, 2.4 * size, 0), 0.8 * size, Color("6f675c"))
 	_fires.clear()
+
+
+## A soft round of light in the air, towards us.
+func _glow(at: Vector3, r: float, tone: Color) -> void:
+	quads.add(Transform3D(_eye.x * r, _eye.z, -_eye.y * r, at + _eye.z * 0.5), tone, Color(20.0, 0, 0, 0))
+
+
+## What the light does in the air: a halo round every lamp of the night, broad beams between the trees, banks of mist along
+## the far edge. A dozen quads in the batch that is there anyway; nothing over the hero.
+func _shimmer(eye: Transform3D, focus: Vector3, level: float) -> void:
+	var dark := light.g < 0.8
+	if dark:
+		for l in lamps:
+			_glow(Vector3(l.x, level + 2.4, l.y), l.z * 0.5, Color(1.0, 0.76, 0.42, 0.62 * l.w * smoothstep(0.3, 0.65, l.w)))
+	if land and not foggy and rain < 0.05:
+		var way := Vector3(sun.x, sun.y, sun.z)
+		var side := way.cross(eye.basis.z).normalized()
+		var tone := Color(0.74, 0.84, 1.0, 0.26) if dark else Color(1.0, 0.94, 0.72, 0.20)
+		for i in 4:
+			var cell := Vector2(34.0, 30.0)
+			var q := Vector2(floorf(focus.x / cell.x + i * 0.5) - i * 0.5 + 0.5, floorf((focus.z - 9.0) / cell.y + i * 0.27) - i * 0.27 + 0.5) * cell
+			var h := _h(int(q.x * 3.0 + q.y * 7.0), 31.0)
+			var p := Vector3(q.x + (h - 0.5) * 16.0, 0.0, q.y + (_h(i, h) - 0.5) * 8.0)
+			var near := smoothstep(7.0, 17.0, Vector2(p.x - focus.x, p.z - focus.z).length())   # never over the fight
+			var k := near * (0.55 if calm else 0.55 + 0.45 * sin(_t * 0.21 + h * 40.0))
+			if k > 0.05:
+				quads.add(Transform3D(side * (2.2 + 2.6 * h), eye.basis.z, -way * 11.0, p + way * 10.0), Color(tone, tone.a * k), Color(21.0, h, 0, 0))
+	var thick := 0.20 + 0.22 * rain + (0.10 if dark else 0.0)
+	for i in 3:
+		var wide := 15.0 + 4.0 * i
+		var x := _cell(Vector3(i * 37.0 + _t * (0.5 + 0.2 * i + 2.0 * wind), 0, 0), Vector3(110, 1, 1), focus).x
+		var edge := 1.0 - smoothstep(36.0, 52.0, absf(x - focus.x))
+		quads.add(Transform3D(eye.basis.x * wide, eye.basis.z, -eye.basis.y * 2.1, Vector3(x, level + 2.6 + 0.8 * i, -5.0 - 4.5 * i)),
+			Color(mist.r * light.r, mist.g * light.g, mist.b * light.b, thick * edge), Color(22.0, i * 0.31, 0, 0))
 
 
 func _twinkle(eye: Transform3D) -> void:
@@ -173,9 +223,9 @@ func _fall(eye: Transform3D, focus: Vector3, dist: float, level: float) -> void:
 	var r1 := PackedColorArray()
 	var r2 := PackedColorArray()
 	for k in 3:
-		var x := eye.basis.x * 0.085
+		var x := eye.basis.x * (0.062 + 0.018 * k)
 		var y := eye.basis.z
-		var z := way * (2.2 + k * 0.8)
+		var z := way * (1.3 + k * 1.0)
 		r0.append(Color(x.x, y.x, z.x))
 		r1.append(Color(x.y, y.y, z.y))
 		r2.append(Color(x.z, y.z, z.z))
@@ -198,7 +248,7 @@ func _fall(eye: Transform3D, focus: Vector3, dist: float, level: float) -> void:
 			buf[at + 4] = PLAIN
 			at += Batch.ROWS
 		quads.give(buf, n)
-	for j in range(0, n, 6):   # where one has come down
+	for j in range(0, n, 4):   # where one has come down
 		var beat := _t * 2.2 + _seeds[j].z
 		var k := fposmod(beat, 1.0)
 		quads.lay(west + fposmod(_h(j, 5.0 + floorf(beat)) * box.x - west, box.x), level + 0.08, north + fposmod(_h(j, 7.0 + floorf(beat)) * box.z - north, box.z), 0.15 + 0.55 * k, 0.15 + 0.55 * k, 0.0, Color(0.9, 0.92, 0.86, 0.5 * (1.0 - k)), 1.0, 0.72)

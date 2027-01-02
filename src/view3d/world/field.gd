@@ -37,6 +37,7 @@ var _v: Node
 var _clock := 0.0
 var _draped := false
 var _out: Array = []
+const LAMPLIGHT := Vector3(1.62, 1.12, 0.60)   # what a lamp makes of the colours round it
 var _lamps: Array[Vector4] = []   # asked for in this frame
 var _lit := false
 
@@ -708,6 +709,7 @@ func _shine() -> void:
 	if _lamps.size() > LAMPS:
 		_lamps.sort_custom(func(a: Vector4, b: Vector4) -> bool: return a.z * a.w > b.z * b.w)
 		_lamps.resize(LAMPS)
+	air.lamps = _lamps.duplicate()
 	var n := _lamps.size()
 	while _lamps.size() < LAMPS:
 		_lamps.append(Vector4(0, 0, 1, 0))
@@ -715,6 +717,7 @@ func _shine() -> void:
 		if m != null:
 			m.set_shader_parameter("lamps", n)
 			m.set_shader_parameter("lamp", _lamps)
+			m.set_shader_parameter("lamplight", LAMPLIGHT)
 	_lamps.clear()
 
 
@@ -742,6 +745,10 @@ func step(v, delta: float, calm: bool) -> void:
 	air.low = v.low
 	air.calm = calm
 	air.light = v.land_._day
+	air.sun = v.light.sun
+	air.mist = mist if mist is Color else Color("e8dcc0")
+	air.land = run.land
+	air.foggy = run.fog
 	air.step(delta, v.eye, v.focus, v.dist, v.level)
 
 

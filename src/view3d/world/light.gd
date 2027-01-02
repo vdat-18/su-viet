@@ -18,7 +18,7 @@ const FINE := 8.0
 const NO_SHADE: Array[String] = ["projectile", "drop", "gust", "storm", "dragon_cloud", "flood", "sky", "lamp", "stake", "meadow", "field",
 	"hill", "headland", "harvest", "survey", "crater", "trench", "egret"]
 const DAY := {"sun": Color(1.14, 1.08, 0.91), "shade": Color(0.50, 0.57, 0.78)}
-const NIGHT := {"sun": Color(1.08, 1.08, 1.06), "shade": Color(0.54, 0.59, 0.74)}
+const NIGHT := {"sun": Color(1.20, 1.24, 1.22), "shade": Color(0.45, 0.50, 0.70)}   # a clear moon: pools of silver, deep blue beside them
 const KEYS: Array[String] = ["sun", "sun_tone", "shade_tone", "still_u", "still_v", "still_map"]
 
 var sun := Vector3(-0.70, 0.66, 0.16)
@@ -41,7 +41,7 @@ func setup(v) -> void:
 	lean = (-Vector2(sun.x, sun.z) / sun.y).limit_length(1.35)
 	var x := (Vector3.RIGHT - sun * sun.x).normalized()
 	_basis = Basis(x, sun.cross(x), sun)
-	_clouds = float(w.get("clouds", 0.8 if not dark else 0.25))
+	_clouds = float(w.get("clouds", 0.8 if not dark else 0.6))
 	mats = [v.land_.mat, MeshKit.material()]
 	if v.water.mat != null:
 		mats.append(v.water.mat)

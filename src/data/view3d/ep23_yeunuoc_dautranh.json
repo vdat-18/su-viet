@@ -16,7 +16,7 @@
  "as": {"light": "cloud", "archer": "cloud", "heavy": "cloud", "boss": "cloud"},
  "end": "calm",
  "fog": {"thick": 0.8, "shapes": true},
- "light": {"from": 285, "high": 42, "sun": "#e9eefc", "shade": "#7f8cba", "clouds": 0.35},
+ "light": {"from": 285, "high": 42, "sun": "#f4f8ff", "shade": "#707fb6", "clouds": 0.6},
  "ground": {"grass": "#84955c", "grass2": "#6f8350", "earth": "#a98a62", "road": "#b8986c", "day": "#8f9fd6", "mist": "#262f4a"},
  "features": {"hut": "hut/0", "palisade": "wall/6"},
  "border": {"north": ["tree/0", "tree/1"], "south": ["reeds/1"], "every": 56},
