@@ -21,6 +21,7 @@
   }
  },
  "end": "wreck",
+ "view": {"north": 6},
  "ground": {
   "grass": "#86a352",
   "grass2": "#66804a",
