@@ -38,13 +38,13 @@ static func _broad(k: MeshKit) -> void:
 static func _areca(k: MeshKit) -> void:
 	k.line = 0.45
 	var path := PackedVector3Array()
-	for i in 8:
-		path.append(Vector3(0.28 * sin(i / 7.0 * PI), -0.3 + 6.0 * i / 7.0, 0))
+	for i in 6:
+		path.append(Vector3(0.28 * sin(i / 5.0 * PI), -0.3 + 6.0 * i / 5.0, 0))
 	k.tone = Color("b9ac8e")
 	var from := k._v.size()
 	k.tube(path, 0.24, 0.15, 4)
 	for i in range(from, k._v.size()):   # the scars of old leaves: light and dark in turn
-		if k._c0[i * 4 + 3] < 50.0 and roundi((k._v[i].y + 0.3) / 6.0 * 7.0) % 2 == 1:
+		if k._c0[i * 4 + 3] < 50.0 and roundi((k._v[i].y + 0.3) / 6.0 * 5.0) % 2 == 1:
 			k._c[i] = Color("8d7f64")
 	k.tone = Color("8fae4c")
 	k.tube(PackedVector3Array([Vector3(0, 5.7, 0), Vector3(0, 6.3, 0), Vector3(0, 6.8, 0)]), 0.24, 0.12, 5)

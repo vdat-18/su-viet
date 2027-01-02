@@ -23,7 +23,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 				Nature.puff(k, q[0], q[1], q[2], q[4], q[1] * 7.0 + q[2], q[3])
 			k.part(MeshKit.P_BODY)
 		1:
-			for i in 6:   # bamboo: the stems go up together and bow outwards under their leaves
+			for i in 5:   # bamboo: the stems go up together and bow outwards under their leaves
 				var a := i * 2.4 + 0.5
 				var out := Vector3(cos(a), 0, sin(a))
 				var tall := 6.9 - 0.42 * i
