@@ -5,9 +5,10 @@ extends RefCounted
 ## Sure: limestone at Hoa Lu, Chi Lang, Dong Khe. Inferred: the straw stack is an old custom, its shape is today's.
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Nature := preload("res://src/view3d/nature_kit.gd")
+const Build := preload("res://src/view3d/build_kit.gd")
 const SIZE := Vector3(6.0, 4.2, 6.0)
 const SIZE_CLIFF := Vector3(30.0, 17.0, 11.0)
-const TRIS := 300     # the cliff; the others stay below 60
+const TRIS := 300     # the cliff; the straw stack has 190
 const VARIANTS := 5   # 0 broad boulder, 1 tall leaning one, 2 two stones, 3 straw stack, 4 far limestone cliff
 const R := 3.0
 const MOSS := Color("7f9a45")
@@ -27,14 +28,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 			_worn(k, Vector3(-0.9, 0, -0.6), 2.05, 3.0, Color("b0aa9a"), 3.3, 0.3)
 			_worn(k, Vector3(1.4, 0, 0.95), 1.5, 1.9, Color("a19c8d"), 1.5, 0.2)
 		3:
-			k.tone = Color("dcb25c")
-			k.lathe(PackedVector2Array([Vector2(2.35, 0.0), Vector2(2.75, 1.3), Vector2(2.3, 1.9)]), 9)
-			k.tone = Color("c0913f")   # laid in courses, each hanging over the one below
-			k.lathe(PackedVector2Array([Vector2(2.95, 1.35), Vector2(1.75, 2.75)]), 9, Vector3.ZERO, Basis(Vector3.UP, 0.3))
-			k.tone = Color("ecc978")
-			k.lathe(PackedVector2Array([Vector2(2.35, 2.35), Vector2(0.3, 4.3)]), 9, Vector3.ZERO, Basis(Vector3.UP, 0.3))
-			k.tone = Color("7a5230")
-			k.beam(Vector3(0, 3.7, 0), Vector3(0.05, 5.1, 0), 0.2, 0.2)
+			Build.new(k).haystack(2.9, 4.4)
 		4:
 			_cliff(k)
 

@@ -4,6 +4,7 @@ extends RefCounted
 ## sizes, that one field stands for a whole village. 4 a white egret standing, 5 the same on the wing. Hand tools and straw only: no machine, no sprayer. Metres of the scene.
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Hazard := preload("res://src/view3d/hazard_kit.gd")
+const Build := preload("res://src/view3d/build_kit.gd")
 const Plot := preload("res://src/view3d/models/field.gd")
 const SIZE := Vector3(15.4, 5.6, 12.4)
 const TRIS := 900
@@ -25,15 +26,8 @@ static func build(k: MeshKit, variant := 0) -> void:
 	h.still()
 
 
-static func _stack(k: MeshKit, h: Hazard) -> void:
-	k.tone = WOOD
-	k.beam(Vector3.ZERO, Vector3(0.1, 5.5, 0), 0.22, 0.22, Vector3.BACK)
-	k.tone = STRAW
-	k.lathe(PackedVector2Array([Vector2(1.75, 0), Vector2(2.15, 1.3), Vector2(2.0, 2.5), Vector2(1.1, 3.9), Vector2(0.15, 4.7)]), 9)
-	for i in 9:   # straw combed down
-		var a := TAU * (i + 0.5) / 9.0
-		var o := Vector3(cos(a), 0, sin(a))
-		h.stroke(PackedVector3Array([o * 0.5 + Vector3(0, 4.35, 0), o * 1.5 + Vector3(0, 3.1, 0), o * 2.02 + Vector3(0, 2.0, 0), o * 1.9 + Vector3(0, 0.7, 0)]), PackedVector3Array([o + Vector3.UP * 0.5]), 0.1, 0.26, DARK if i % 3 == 0 else PALE, 0.1)
+static func _stack(k: MeshKit, _h: Hazard) -> void:
+	Build.new(k).haystack(2.15, 4.7)
 	k.tone = Color("7a4a26")   # a pot over the pole keeps the rain out
 	k.lathe(PackedVector2Array([Vector2(0.42, 4.75), Vector2(0.45, 5.1), Vector2(0.2, 5.4)]), 6)
 

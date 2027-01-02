@@ -309,6 +309,34 @@ func _straw(wide: float, deep: float, low: float, high: float, ridge: float, hip
 	k.soft = was[1]
 
 
+## A stack of rice straw round its pole, `r` at its widest: a mushroom, eaten away below, the newest straw on top. 160 triangles.
+func haystack(r: float, h: float, tone := STRAW, dark := STRAW_DARK) -> void:
+	var was := [k.made, k.soft]
+	k.tone = WOOD
+	k.beam(Vector3(0.04 * r, h * 0.9, 0), Vector3(0.1 * r, h * 1.2, 0), 0.2, 0.2, Vector3.FORWARD)
+	k.made = MeshKit.M_STRAW
+	k.soft = 0.55
+	k.tone = dark
+	k.lathe(PackedVector2Array([Vector2(r * 0.76, -0.1), Vector2(r * 0.72, h * 0.12), Vector2(r * 0.86, h * 0.42)]), 10)
+	k.tone = tone
+	var ribs := []
+	for q: Array in [[0.90, 0.24, 1.0], [1.0, 0.36, 0.5], [0.93, 0.55, 0.0], [0.66, 0.78, 0.0], [0.30, 0.94, 0.0], [0.06, 1.0, 0.0]]:
+		var ring := PackedVector3Array()
+		for i in 12:
+			var a := TAU * i / 12.0
+			var torn := [0.0, 0.07, 0.02, 0.10, 0.04][i * 3 % 5] as float
+			ring.append(Vector3(cos(a) * r * q[0] * (1.0 - torn * 0.5), h * (float(q[1]) - torn * float(q[2])), sin(a) * r * q[0] * (1.0 - torn * 0.5)))
+		ribs.append(ring)
+	k.loft(ribs)
+	k.made = MeshKit.M_PLAIN   # a rope of straw round its shoulder
+	k.tone = dark.darkened(0.2)
+	k.line = 0.5
+	k.lathe(PackedVector2Array([Vector2(r * 0.64, h * 0.795), Vector2(r * 0.66, h * 0.83)]), 10)
+	k.line = 1.0
+	k.made = was[0]
+	k.soft = was[1]
+
+
 ## The thatched saddle roof of the houses on the bronze drums: the ridge rises by `horn` and reaches out by `out` at both ends,
 ## the eaves follow a little. Half width and depth at the eaves. About 170 triangles.
 func saddle(wide: float, deep: float, low: float, high: float, horn: float, out: float, tone: Color, dark: Color) -> void:
