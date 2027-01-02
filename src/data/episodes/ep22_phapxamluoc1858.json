@@ -96,7 +96,7 @@
    ],
    "text": {
     "vi": "Cháu là Sơn, con nhà chài ở Đà Nẵng. Tàu to quá, đầy cả cửa biển! Cháu sẽ giúp ông Sử trông sóng gió.",
-    "en": "I am Son, a fisherman's child from Da Nang. The ships are huge and fill the whole bay! I will help the Storyteller watch the waves."
+    "en": "I am Son, a fisherman's child from Da Nang. The ships are huge and fill the whole bay! I will help Ong Su watch the waves."
    }
   },
   {
@@ -223,7 +223,7 @@
     "who": "ong_su",
     "name": {
      "vi": "Ông Sử",
-     "en": "The Storyteller"
+     "en": "Ong Su"
     },
     "text": {
      "vi": "Quân triều đình và dân địa phương cùng chống cự trên bờ biển.",
@@ -236,7 +236,7 @@
     "who": "ong_su",
     "name": {
      "vi": "Ông Sử",
-     "en": "The Storyteller"
+     "en": "Ong Su"
     },
     "text": {
      "vi": "Soái hạm đã tới! Dọn thuyền hộ tống trước đã.",
@@ -262,7 +262,7 @@
     "who": "ong_su",
     "name": {
      "vi": "Ông Sử",
-     "en": "The Storyteller"
+     "en": "Ong Su"
     },
     "text": {
      "vi": "Đà Nẵng giữ vững! Nhưng cuộc chiến còn dài, bạn nhé.",

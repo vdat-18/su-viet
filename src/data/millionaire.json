@@ -3,7 +3,7 @@
  "note": "AI draft - needs a teacher's review. Questions come from the episode quizzes; friends are short invented quips (not quotes).",
  "friends": [
   {"id": "guide", "acc": 0.04,
-   "name": {"vi": "Ông Sử", "en": "Old Master Su"},
+   "name": {"vi": "Ông Sử", "en": "Ong Su"},
    "role": {"vi": "người dẫn chuyện của trò chơi (nhân vật hư cấu)", "en": "the game's storyteller (a made-up character)"},
    "sure": {"vi": "Ông nhớ rõ lắm! Chọn %s nhé.", "en": "I remember this well! Pick %s."},
    "unsure": {"vi": "Hừm... Ông đoán là %s, nhưng chưa chắc đâu.", "en": "Hmm... I guess %s, but I'm not certain."}},
