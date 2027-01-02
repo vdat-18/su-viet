@@ -15,7 +15,7 @@
  },
  "as": {"light": "cloud", "archer": "cloud", "heavy": "cloud", "boss": "cloud"},
  "end": "calm",
- "ground": {"grass": "#b6ca62", "grass2": "#659a54", "earth": "#c96a42", "road": "#eba878", "day": "#eceee2", "mist": "#d8e8e4"},
+ "ground": {"grass": "#b0cc6a", "grass2": "#67a268", "earth": "#c67e56", "road": "#ecbc90", "day": "#fbeee0", "mist": "#f6e2d6"},
  "water": {"tone": "#3fa0a6", "deep": "#236f80", "shallow": "#9ccdb4"},
  "features": {"hut": "hut/0", "palisade": "wall/6"},
  "patches": [
@@ -64,6 +64,6 @@
   {"m": "old_set/6", "at": [0.194, 0.86], "s": 0.8, "turn": 200, "thin": false}
  ],
  "shot": {"enemy": "projectile/3"},
- "light": {"from": 272, "high": 40, "sun": "#fff2cc", "shade": "#7596c8", "clouds": 0.5},
+ "light": {"from": 272, "high": 38, "sun": "#ffefd2", "shade": "#8096d0", "clouds": 0.5},
  "border": {"north": ["tree/1", "tree_light/0", "tree_light/1", "tree/4"], "south": ["reeds/1", "tree/4", "reeds/0"]}
 }

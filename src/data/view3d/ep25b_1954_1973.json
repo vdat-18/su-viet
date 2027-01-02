@@ -13,8 +13,8 @@
  },
  "as": {"light": "cloud", "archer": "cloud", "heavy": "cloud", "boss": "cloud"},
  "end": "calm",
- "fog": {"thick": 0.46, "shapes": true},
- "ground": {"grass": "#5f9350", "grass2": "#2a6652", "earth": "#b06a3c", "road": "#d28652", "day": "#d8ebda", "mist": "#a8cfc2"},
+ "fog": {"thick": 0.34, "shapes": true},
+ "ground": {"grass": "#86ab58", "grass2": "#2f6e50", "earth": "#b8703e", "road": "#dd9460", "day": "#eef5e2", "mist": "#bcd9c6"},
  "water": {"tone": "#a07c50"},
  "features": {"forest": {"m": "tree_light/0", "scale": 1.15}},
  "props": [
@@ -45,7 +45,7 @@
  "fx": {"rain": 0.3},
  "view": {"north": 4},
  "shot": {"enemy": "projectile/3"},
- "light": {"from": 282, "high": 44, "sun": "#fbf7cc", "shade": "#4c7c92", "clouds": 0.9},
+ "light": {"from": 282, "high": 42, "sun": "#fff6c0", "shade": "#5582a0", "clouds": 0.8},
  "border": {"north": ["tree_light/0", "tree/4", "tree_light/1", "tree/0"], "south": ["tree/4", "reeds/1", "tree/4", "reeds/0"], "every": 52},
  "patches": [
   {"kind": "wood", "at": [0.1, 0.3], "r": [15, 13]},

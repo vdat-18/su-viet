@@ -13,8 +13,8 @@
  },
  "end": "calm",
  "fog": {"thick": 0.34, "shapes": true},
- "ground": {"grass": "#c2aa62", "grass2": "#7f8052", "earth": "#b06c42", "road": "#dcaa74", "day": "#ffe8c6", "mist": "#ecc8a2"},
- "water": {"tone": "#8f8a72", "deep": "#5f6a68", "shallow": "#c49a68"},
+ "ground": {"grass": "#c6b068", "grass2": "#94864f", "earth": "#b8744a", "road": "#dcaa74", "day": "#ffe8c6", "mist": "#ecc8a2"},
+ "water": {"tone": "#4f9c96", "deep": "#2f6f70", "shallow": "#c49a68"},
  "features": {"trench": "none", "rampart": {"m": "wall/1", "tint": "#ffb088"}, "forest": "tree_light/2", "palisade": "wall/0"},
  "props": [
   {"m": "headland/2", "at": [0.2, -0.205], "s": 1.1, "haze": 0.45, "tint": "#d8c8a0"},

@@ -33,4 +33,4 @@ static func build(k: MeshKit, variant := 0) -> void:
 static func _cloud(k: MeshKit, at: Vector3, r: float, h: float, tone: Color, salt: float, sides: int, pale := false) -> void:
 	var from := k._v.size()
 	Nature.puff(k, at, r, h, tone, salt, sides)
-	Nature.wash(k, from, at.y, at.y + h * 0.9, Color(1.0, 1.0, 1.16) if pale else Color(1.45, 1.05, 0.98), Color(0.95, 0.96, 1.08))
+	Nature.wash(k, from, at.y, at.y + h * 0.9, Color(1.16, 1.0, 1.0) if pale else Color(1.45, 1.05, 0.98), Color(0.95, 0.96, 1.08))
