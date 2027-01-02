@@ -5,7 +5,7 @@ extends RefCounted
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Hazard := preload("res://src/view3d/hazard_kit.gd")
 const SIZE := Vector3(3.6, 3.6, 2.8)
-const TRIS := 190
+const TRIS := 240
 const VARIANTS := 5
 const SACK := Color("e2c488")
 const CLAY := Color("a4572f")

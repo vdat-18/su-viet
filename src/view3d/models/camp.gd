@@ -5,7 +5,7 @@ extends RefCounted
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Kit := preload("res://src/view3d/build_kit.gd")
 const SIZE := Vector3(13.0, 4.6, 9.6)
-const TRIS := 720
+const TRIS := 740
 const VARIANTS := 1
 
 

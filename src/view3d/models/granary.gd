@@ -8,7 +8,7 @@ const Kit := preload("res://src/view3d/build_kit.gd")
 const Hazard := preload("res://src/view3d/hazard_kit.gd")
 const SIZE := Vector3(9.0, 7.5, 9.0)
 const SIZES := [Vector3(9, 7.5, 8.5), Vector3(9, 7.5, 8.5), Vector3(9, 7.5, 8.5), Vector3(9, 7.5, 8.5), Vector3(6, 6, 5)]
-const TRIS := 800
+const TRIS := 900
 const VARIANTS := 5
 
 
