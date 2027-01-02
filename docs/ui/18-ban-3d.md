@@ -187,6 +187,7 @@ Canh bằng `tests/view3d_field_tests.gd`: thứ gì chặn đường mà không
 | `ground_canvas.gd` | vẽ các dấu cảnh báo 2D có sẵn (`draw_ground`) lên một tấm phủ sát mặt nước (`flat`, kiểu 4: nền nhạt, viền rõ); trên 20 địch thì vẽ lại cách một khung |
 | `labels.gd` | lớp 2D dưới HUD: số sát thương, vòng của tướng khi bị thuyền che, tên, mũi tên chỉ địch ngoài màn hình |
 | `fx3d.gd` | nước bắn, gỗ vỡ, ván trôi, giọt từ mái chèo, vòng sóng, thanh máu; nhận dấu đánh từ `hit_fx.gd` |
+| `world/life.gd` | cò bay qua, bướm (đêm: đom đóm), khói mái nhà, lá ở hai góc dưới (tự lùi khi có người đứng đó); chỉ để ngắm, tắt khi "hiệu ứng nhẹ" hoặc giảm chuyển động |
 | `model_room.gd`, `dev_stage.gd` | để xem và để đo |
 | `shaders/` | `toon` (mọi mô hình), `flat` (bóng, vòng, vệt nước, bọt cọc, cảnh báo, vệt tên, thanh máu: số đầu của `custom`), `water`, `land` |
 
@@ -209,6 +210,13 @@ static func build(k: MeshKit, variant := 0) -> void:
 - `P_CAPE`: vải trên người (choàng, dải khăn, tua mũ); đi theo thân hoặc đầu, càng xa chốt càng bay.
 - Người: `figure_kit.person(k, look)`, các khóa của `look` ghi ngay trên hàm. Khuỷu tay thấp hơn vai 0,34 m, gối ở cao 0,43 m, vũ khí dựng đứng (+Y) tại bàn tay: shader gập và xoay ở đúng các điểm đó. `k.stance` (gươm, cung, giáo, nỏ, chèo, trống) chọn thế tay; `person` tự đặt theo `held`.
 - Shader lo chuyển động. Mỗi bản sao mang `custom = (nhịp 0..1, hành động + tiến độ, chớp trắng, hạt giống)`; hành động: 0 đứng, 1 đi, 2 chèo, 3 ngắm, 4 đánh, 5 trúng đòn, 6 ngã. Đòn bắt đầu ở tiến độ 0,25 nếu đã ngắm trước (đúng thế cuối của ngắm), ở 0,1 nếu đánh ngay. Người chèo và người đánh trống không ngừng việc khi thuyền đánh; thuyền vỡ thì cả tốp văng xuống nước.
+
+### Ánh sáng, chất liệu, bóng
+
+- Nắng thấp từ phía tây, ghi thẳng trong `toon` và `land` (cùng một vectơ). Bóng dài của mọi vật đổ theo `Field.LEAN` (mét bóng cho mỗi mét cao): đổi hướng nắng thì đổi cả ba chỗ. Vật đứng yên: `field.shadows()` gom thành **một** lệnh vẽ; người: hình số 7 của `flat`.
+- `k.made` là chất liệu: `M_LEAF` lá, `M_STONE` đá (vân, rêu), `M_STRAW` rạ, `M_BLADE` cỏ. `k.soft` 0..1 cho ánh sáng lượn tròn thay vì gãy từng mặt. **Trả cả hai về như cũ sau khi dùng.**
+- Cỏ, hoa, dương xỉ, sỏi: `field.meadow()`, mô hình `meadow`, số ngẫu nhiên riêng theo tên trận. Bỏ ở một trận: `"meadow": "none"` trong tệp cảnh.
+- Ngoài mép bản đồ 9 m đất dâng lên (`land._rise`); trong bản đồ cao đúng 0, nên luật 2D và chỗ bấm không đổi.
 
 ### Thuyền (`ship_kit.gd`)
 - `Ship.new(k, trạm, sàn)`: `hull()` dựng thân làm **hai nửa** rời nhau ở `z = 0`; `strake()` dải ván theo mạn, `ribs()`, `planks()`, `rail()` tường trên mép, `patch()` mảng màu phẳng 2 tam giác không nét mực (gom lại, gọi `flush()` để vẽ), `mat()` buồm chiếu đan. Thuyền phương Bắc: **không** treo khiên tròn dọc mạn, không buồm sọc đỏ trắng (hai thứ ấy gộp lại thành thuyền Viking).
@@ -269,7 +277,7 @@ Chữ nổi trong trận (`words` của bộ nối, tên sự kiện, thanh máu
 
 Nhiều người làm song song: mỗi người một tiền tố ảnh riêng; cổng tự chọn; dùng chung bản xuất bằng `SHOT3D_BASE=<thư mục>`. Bước `l` chỉ báo trò chơi đã vẽ, chưa phải đã vào trận: chờ thêm `w9000` trở lên. Xuất đầy đủ có thể đụng vào `assets/*.import`; trả lại bằng `git checkout -- assets`.
 
-Cảnh dựng sẵn, thêm `,--stage=<tên>` vào chuỗi của `shot3d.sh url` (2D cũng chạy): `low` nước cạn có cọc, `tide:55` giữ nước ở mức đó, `fall` nước rút trong 20 giây (không có địch), `ebb` thuyền mắc cọc, `marks` mọi loại cảnh báo, `crowd:45` đông quân để đo. `land:30`, `gold:30` bờ sông không HUD (số âm = bờ nam), `vista:10` cảnh mở màn đứng yên; thêm `:low` sau cùng để xem hiệu ứng nhẹ. `--boss` vào thẳng đợt Lưu Hoằng Tháo.
+Cảnh dựng sẵn, thêm `,--stage=<tên>` vào chuỗi của `shot3d.sh url` (2D cũng chạy): `low` nước cạn có cọc, `tide:55` giữ nước ở mức đó, `fall` nước rút trong 20 giây (không có địch), `ebb` thuyền mắc cọc, `marks` mọi loại cảnh báo, `crowd:45` đông quân để đo, `pose:38:50` tướng đứng yên ở 38 % ngang, 50 % dọc với bảy địch quanh (để chụp trước và sau cùng một lúc). `land:30`, `gold:30` bờ sông không HUD (số âm = bờ nam), `vista:10` cảnh mở màn đứng yên; thêm `:low` sau cùng để xem hiệu ứng nhẹ. `--boss` vào thẳng đợt Lưu Hoằng Tháo.
 
 Trong phòng mô hình (`--scene=model_room`): trái/phải đổi mô hình, lên/xuống đổi động tác, cách dừng xoay.
 
