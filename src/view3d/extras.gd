@@ -320,10 +320,11 @@ func _word(pen: Node2D, screen: Rect2, w: Dictionary) -> void:
 	if done:
 		first = first.trim_suffix("✓").strip_edges()
 		second = second.trim_suffix("✓")
-	at = fit(screen, at, maxf(maxf(wide(first, big), wide(second, big - 3)), 92.0 if bar >= 0.0 else 0.0) * 0.5,
-			big * (1.0 if first == "" or second == "" else 2.0), 30.0 if done else (18.0 if bar >= 0.0 else 6.0))
+	at = fit(screen, at, maxf(maxf(wide(first, big), wide(second, big - 3)), (160.0 if done else 92.0) if bar >= 0.0 else 0.0) * 0.5,
+			big * (1.0 if first == "" or second == "" else 2.0), 18.0 if bar >= 0.0 else (30.0 if done else 6.0))
 	if done:
-		var tick := PackedVector2Array([at + Vector2(-13, 15), at + Vector2(-4, 24), at + Vector2(14, 5)])
+		var c := at + (Vector2(0, 15) if bar < 0.0 else Vector2(64, 9))   # under the word, or after its bar
+		var tick := PackedVector2Array([c + Vector2(-13, 0), c + Vector2(-4, 9), c + Vector2(14, -10)])
 		DrawKit.pline(pen, tick, UI.INK, 13.0)
 		DrawKit.pline(pen, tick, Color("b9e08a"), 6.0)
 	if bar >= 0.0:
