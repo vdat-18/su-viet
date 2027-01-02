@@ -2,6 +2,7 @@ extends Node3D
 ## A turntable for the models (dev only, ?args=--scene=model_room). One model:  --model=big_ship/1  with --act=row and
 ## --turn=45 (degrees; else it turns by itself). Without --model: every model and variant side by side.
 ## --model=sheet:soldier_viet.soldier_han : every variant in a row of poses (--act=low looks from lower down).
+## --model=row:hut/0.hut/3~gate/2  things side by side on grass, seen from as high as in a battle; right = the next page after ~
 ## Keys: left / right = other model, up / down = other action, space = stop turning.
 
 const Coords := preload("res://src/view3d/coords.gd")
@@ -47,6 +48,10 @@ func _ready() -> void:
 		turn = deg_to_rad(float(args.get("turn", -35.0)))
 		_sheet(want.substr(6).split("."))
 		return
+	if want.begins_with("row:"):
+		_pages = want.substr(4).split("~")
+		_page(0)
+		return
 	if want != "" and not Models.LIST.has(want.get_slice("/", 0)):   # a model of some other battle
 		for v in Models.variants(want.get_slice("/", 0)):
 			keys.append("%s/%d" % [want.get_slice("/", 0), v])
@@ -64,6 +69,10 @@ func _exit_tree() -> void:
 
 func _unhandled_key_input(e: InputEvent) -> void:
 	if not e.is_pressed():
+		return
+	if _pages.size() > 0:
+		if (e as InputEventKey).keycode == KEY_RIGHT:
+			_page((at + 1) % _pages.size())
 		return
 	if _rows.size() > 0:   # a sheet: right = the next one alone, space = turned by an eighth, up = from above / from low
 		match (e as InputEventKey).keycode:
@@ -145,6 +154,51 @@ func _sheet(ids: PackedStringArray) -> void:
 	var low := str(args.get("act", "")) == "low"
 	cam.transform = Transform3D(Basis(Vector3.RIGHT, -deg_to_rad(18.0 if low else 50.0)), Vector3.ZERO)
 	cam.position = Vector3(13.0, 0.9, (list.size() - 1) * 1.65) + cam.basis.z * (maxf(28.0, list.size() * 5.6))
+
+
+var _pages := PackedStringArray()
+
+## Buildings as a battle shows them: its tilt, its lens, a soldier for the size.
+func _page(n: int) -> void:
+	set_process(false)
+	at = n
+	for s: Array in _shown:
+		s[0].queue_free()
+	_shown.clear()
+	var x := 0.0
+	var z := 0.0
+	var deep := 0.0
+	var wide := 0.0
+	var spots := []
+	for id in _pages[n].split("."):
+		var v := id.get_slice("/", 1).to_int()
+		var s: Vector3 = Models.trait_of(id.get_slice("/", 0), "SIZES", [])[v] if (Models.trait_of(id.get_slice("/", 0), "SIZES", []) as Array).size() > v else Models.trait_of(id.get_slice("/", 0), "SIZE", Vector3.ONE * 6)
+		if x + s.x > 46.0:
+			x = 0.0
+			z += deep + 5.0
+			deep = 0.0
+		spots.append([id, Vector3(x + s.x * 0.5, 0, z)])
+		info.text += "%s %d   " % [id, Models.tris(id.get_slice("/", 0), v)]
+		x += s.x + 2.5
+		wide = maxf(wide, x)
+		deep = maxf(deep, s.z)
+	info.text = ", ".join(_pages[n].split("."))
+	for q: Array in spots:
+		_add(q[0], q[1])
+	_add("soldier_viet", Vector3(-2.0, 0, 3.0), 2.7)
+	var k := Models.MeshKit.new()
+	k.tone = Color("93a860")
+	k.line = 0.0
+	k.box(Vector3(300, 0.1, 300), Vector3(0, -0.05, 0))
+	var g := Batch.new(k.commit(), 1)
+	add_child(g)
+	_shown.append([g, Transform3D()])
+	for s: Array in _shown:
+		s[0].begin()
+		s[0].add(Transform3D((s[1] as Transform3D).basis * Basis(Vector3.UP, deg_to_rad(float(args.get("turn", 12)))), s[1].origin), Color.WHITE, Color(0, 0, 0, 0.3))
+		s[0].flush()
+	cam.transform = Transform3D(Basis(Vector3.RIGHT, -Coords.TILT), Vector3.ZERO)
+	cam.position = Vector3(wide * 0.5 - 2.0, 2.0, z * 0.5) + cam.basis.z * clampf(maxf(wide * 0.95, z * 1.6 + 22.0), 14.0, 90.0)
 
 
 func _box(b: Batch) -> AABB:
