@@ -6,7 +6,7 @@ extends RefCounted
 const Kit := preload("res://src/view3d/rules_kit.gd")
 const Coords := preload("res://src/view3d/coords.gd")
 const PERSON := 2.45
-const NIGHT := Color("9aa6ca")
+const NIGHT := Color("8298bc")
 const AFTER := Color(1.26, 1.1, 0.88)   # past white: the change is slow and the battle ends a few seconds later
 const LOOKS := ["people_new/0", "people_new/1", "people_new/3"]
 
@@ -48,6 +48,7 @@ func _hamlets(v, r, calm: bool) -> void:
 		var p: Vector2 = h["p"]
 		var on := str(h["state"]) == "ready"
 		v.put("lamp/0", p + Vector2(52, -14), PI, 1.0, Color.WHITE if on else Color(0.5, 0.5, 0.55))
+		v.lamp(p + Vector2(0, -44), 7.0, 0.42)   # somebody is at home: light from the doors
 		if on:
 			v.lamp(p + Vector2(30, -8), 8.5, 0.75 + (0.0 if calm else 0.03 * sin(r._t * 8.0 + i)))
 			for k in r.GROUP_N:   # they wait at the door with their stools and books
