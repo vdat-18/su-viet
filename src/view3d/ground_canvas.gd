@@ -170,7 +170,7 @@ func _all(hook: String, without_rule: bool) -> void:
 			if hook == "draw_spot":
 				for f: Dictionary in m.folk:
 					if not f["saved"]:
-						DrawKit.circle_line(pen, f["p"], 36.0, Color(UI.GOLD, 0.85), 3.0, 32)
+						DrawKit.circle_line(pen, f["p"], 36.0, Color("ffd24d", 0.95), 3.5, 32)
 			continue
 		if m == run.boons:   # its fires burn upright (extras.gd); rings and darts lie here
 			var fires: Array = m.patches
