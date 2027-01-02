@@ -44,6 +44,7 @@ static func _bake(key: String, svg: String, w: int, h: int, scale: float = 1.0) 
 		return Rect2i()
 	if im.get_format() != Image.FORMAT_RGBA8:
 		im.convert(Image.FORMAT_RGBA8)
+	im.fix_alpha_edges()   # clear pixels are black: between two pixels they gave every edge a dirty seam
 	var r := Rect2i(_x, _y, im.get_width(), im.get_height())
 	_img.blit_rect(im, Rect2i(Vector2i.ZERO, im.get_size()), r.position)
 	_x += r.size.x + PAD
@@ -98,39 +99,78 @@ static func box(bg: Color, border: Color, radius: int = 12, bw: int = 2, pad: in
 	return s
 
 
-## A lacquer plate. kind "" and "rim": gold rim; "bare": no rim, a little lighter (hint strip). "rim" and "bare"
-## turn opaque in the high-contrast and dyslexia modes, "" always keeps the see-through fill.
+# ---- lacquer (docs/ui/20-3d-dep.md, "Giao diện"): red-brown son mai, one gold hairline inside the edge, scooped corners with a stud
+const LACQUER := Color("3d1a12")       # cockroach-wing brown; on bright grass a plate of it is as dark as the black one was
+const LACQUER_DEEP := Color("1f0d09")  # wells and edges
+const LACQUER_A := 0.88
+const HAIR := Color("e2b24a")
+
+
+## Outline of a board of side `n` with its four corners scooped out (radius c), `d` units inside the edge.
+static func _scoop(n: float, c: float, d: float) -> String:
+	var r := c + d
+	var x := sqrt(r * r - d * d)
+	var m := n - d
+	return "M%f,%f H%f A%f,%f 0 0 0 %f,%f V%f A%f,%f 0 0 0 %f,%f H%f A%f,%f 0 0 0 %f,%f V%f A%f,%f 0 0 0 %f,%f Z" % [
+		x, d, n - x, r, r, m, x, n - x, r, r, n - x, m, x, r, r, d, n - x, x, r, r, x, d]
+
+
+## The board every plate of the HUD is cut from. `a`: how much of it covers the field; `line`: with its hairline and studs.
+static func board(pad: int = 10, a: float = LACQUER_A, line := true) -> StyleBox:
+	var n := 34.0
+	var c := 7.0
+	var svg := "<svg xmlns='http://www.w3.org/2000/svg' width='34' height='34'>"
+	svg += "<path d='%s' fill='%s' fill-opacity='%f'/>" % [_scoop(n, c, 0.0), _hex(LACQUER), a]
+	if line:
+		svg += "<path d='%s' fill='none' stroke='%s' stroke-width='1'/>" % [_scoop(n, c, 0.5), _hex(LACQUER_DEEP)]
+		svg += "<path d='%s' fill='none' stroke='%s' stroke-width='1.2'/>" % [_scoop(n, c, 2.6), _hex(HAIR)]
+		for at: Vector2 in [Vector2(3, 3), Vector2(n - 3.0, 3), Vector2(3, n - 3.0), Vector2(n - 3.0, n - 3.0)]:
+			svg += "<circle cx='%f' cy='%f' r='2' fill='%s' stroke='%s' stroke-width='1'/>" % [at.x, at.y, _hex(HAIR), _hex(LACQUER_DEEP)]
+	svg += "</svg>"
+	var r := _bake("board|%f|%d" % [a, int(line)], svg, int(n), int(n), BAKE)
+	if r.size.x == 0:
+		return UI.box(Color(LACQUER, a), Color(UI.GOLD, 0.85 if line else 0.0), 8, 1 if line else 0, pad)
+	var s := _atlas_box(r, 14.0)
+	s.content_margin_left = pad
+	s.content_margin_right = pad
+	s.content_margin_top = pad * 0.6
+	s.content_margin_bottom = pad * 0.6
+	return s
+
+
+## A lacquer plate. kind "" and "rim": with its gold hairline; "bare": without, a little lighter (hint strip). "rim" and
+## "bare" turn opaque in the high-contrast and dyslexia modes, "" always keeps the see-through fill.
 static func plate(child: Control, kind: String = "") -> PanelContainer:
 	var p := PanelContainer.new()
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var bg := UI.HUD_BG
-	bg.a = 0.72 if kind == "bare" else 0.82
+	var a := 0.78 if kind == "bare" else LACQUER_A
 	if kind != "" and (UI.ACCESS.high_contrast() or UI.ACCESS.dyslexia()):
-		bg.a = 1.0
-	if kind == "bare":
-		p.add_theme_stylebox_override("panel", box(bg, Color(UI.HUD_BG, 0.0), 12, 0, 12))
-	else:
-		p.add_theme_stylebox_override("panel", box(bg, Color(UI.GOLD, 0.85), 12, 2, 12))
+		a = 1.0
+	p.add_theme_stylebox_override("panel", board(12 if kind == "bare" else 10, a, kind != "bare"))
 	p.add_child(child)
 	return p
 
 
-## Fill of a lacquer bar: flat `color`, ink border 2, radius 8 and, when `stripe` is visible, one flat 3-unit line of
-## that second ink along the top. The matching track is box(Color(0, 0, 0, 0.55), UI.INK, 8, 2, 0).
+## The well a bar runs in: deep lacquer in a gold hairline, which stays in sight round the fill.
+static func bar_track() -> StyleBox:
+	var svg := "<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20'>"
+	svg += "<path d='%s' fill='%s' fill-opacity='0.94'/>" % [_rrect(0, 0, 20, 20, 6), _hex(LACQUER_DEEP)]
+	svg += "<path fill-rule='evenodd' d='%s %s' fill='%s' fill-opacity='0.8'/></svg>" % [_rrect(1, 1, 18, 18, 5), _rrect(2, 2, 16, 16, 4), _hex(HAIR)]
+	var r := _bake("bar_track", svg, 20, 20, BAKE)
+	return box(Color(LACQUER_DEEP, 0.94), HAIR, 6, 1, 0) if r.size.x == 0 else _atlas_box(r, 8.0)
+
+
+## Fill of a bar, 3 units inside its well: three flat inks like a print, `stripe` along the top (a lighter `color` when it is
+## transparent) and a darker line along the bottom.
 static func bar_fill(color: Color, stripe: Color = Color.TRANSPARENT) -> StyleBox:
 	if stripe.a <= 0.0:
-		return box(color, UI.INK, 8, 2, 0)
-	var n := 20
-	var i := 6.0 - sqrt(27.0)   # how far the inner radius-6 corner has come in, 3 units down
-	var svg := "<svg xmlns='http://www.w3.org/2000/svg' width='%d' height='%d'>" % [n, n]
-	svg += "<path d='%s' fill='%s'/>" % [_rrect(0, 0, n, n, 8), _hex(UI.INK)]
-	svg += "<path d='%s' fill='%s'/>" % [_rrect(2, 2, n - 4, n - 4, 6), _hex(color)]
-	svg += "<path d='M%f,5 A6,6 0 0 1 8,2 H12 A6,6 0 0 1 %f,5 Z' fill='%s' fill-opacity='%f'/>" % [2.0 + i, 18.0 - i, _hex(stripe), stripe.a]
-	svg += "</svg>"
-	var r := _bake("bar|%s|%s" % [color.to_html(true), stripe.to_html(true)], svg, n, n, BAKE)
-	if r.size.x == 0:
-		return box(color, UI.INK, 8, 2, 0)
-	return _atlas_box(r, 8.0)
+		stripe = color.lerp(UI.PAPER_LIGHT, 0.4)
+	var svg := "<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20'>"
+	svg += "<path d='%s' fill='%s'/>" % [_rrect(3, 3, 14, 14, 3.5), _hex(color)]
+	svg += "<path d='M3.3,5 A3.5,3.5 0 0 1 6.5,3 H13.5 A3.5,3.5 0 0 1 16.7,5 Z' fill='%s'/>" % _hex(stripe)
+	svg += "<path d='M3.3,15 A3.5,3.5 0 0 0 6.5,17 H13.5 A3.5,3.5 0 0 0 16.7,15 Z' fill='%s'/></svg>" % _hex(color.lerp(LACQUER_DEEP, 0.35))
+	var r := _bake("bar|%s|%s" % [color.to_html(true), stripe.to_html(true)], svg, 20, 20, BAKE)
+	return box(color, UI.INK, 8, 2, 0) if r.size.x == 0 else _atlas_box(r, 8.0)
 
 
 static func _atlas_box(r: Rect2i, margin: float) -> AtlasBox:
@@ -345,6 +385,15 @@ class AtlasBox extends StyleBox:
 				RenderingServer.canvas_item_add_texture_rect_region(ci, Rect2(dx[i], dy[j], w, h), rid, Rect2(tx[i], ty[j], tw, th))
 
 
+## Frame of the small map: a narrow lacquer rim with the same hairline.
+static func map_frame() -> StyleBox:
+	var svg := "<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20'>"
+	svg += "<path d='%s' fill='%s'/>" % [_rrect(0, 0, 20, 20, 5), _hex(LACQUER)]
+	svg += "<path fill-rule='evenodd' d='%s %s' fill='%s'/></svg>" % [_rrect(1.8, 1.8, 16.4, 16.4, 3.4), _rrect(3, 3, 14, 14, 2.4), _hex(HAIR)]
+	var r := _bake("map_frame", svg, 20, 20, BAKE)
+	return box(LACQUER, HAIR, 6, 2, 0) if r.size.x == 0 else _atlas_box(r, 7.0)
+
+
 # ---- minimap shapes: a solid block and a disc of the same atlas, drawn as plain rects, so the map shares the HUD's draw call
 static var _solid := Rect2i()
 static var _dotr := Rect2i()
@@ -370,6 +419,16 @@ static func frame_rect(ci: CanvasItem, r: Rect2, col: Color, w: float) -> void:
 	fill_rect(ci, Rect2(r.position.x - h, r.end.y - h, r.size.x + w, w), col)
 	fill_rect(ci, Rect2(r.position.x - h, r.position.y + h, w, r.size.y - w), col)
 	fill_rect(ci, Rect2(r.end.x - h, r.position.y + h, w, r.size.y - w), col)
+
+
+## The four corners of r only: says "this part" without a box over the picture.
+static func corner_marks(ci: CanvasItem, r: Rect2, col: Color, w: float, arm: float) -> void:
+	arm = minf(arm, minf(r.size.x, r.size.y) * 0.5)
+	for x: float in [r.position.x, r.end.x]:
+		for y: float in [r.position.y, r.end.y]:
+			fill_rect(ci, Rect2(x - w if x > r.position.x else x, y - w if y > r.position.y else y, w, w), col)
+			fill_rect(ci, Rect2(x - arm if x > r.position.x else x + w, y - w if y > r.position.y else y, arm - w, w), col)
+			fill_rect(ci, Rect2(x - w if x > r.position.x else x, y - arm if y > r.position.y else y + w, w, arm - w), col)
 
 
 ## Same look as ci.draw_circle(p, r, col).
@@ -443,9 +502,9 @@ static func _faces(kind: String, vpad: float) -> Dictionary:
 	match kind:
 		"block":
 			return {
-				"normal": _block_style(UI.PAPER_DARK, UI.PAPER_SHADE, UI.INK, 3.0, false, true, false),
-				"hover": _block_style(UI.GOLD_LIGHT, UI.PAPER_SHADE, UI.INK, 3.0, false, true, false),
-				"pressed": _block_style(UI.INDIGO, none, UI.INK, 3.0, true, false, false),
+				"normal": _block_style(UI.PAPER_DARK, UI.PAPER_SHADE, UI.INK, 2.0, false, true, false),
+				"hover": _block_style(UI.GOLD_LIGHT, UI.PAPER_SHADE, UI.INK, 2.0, false, true, false),
+				"pressed": _block_style(UI.INDIGO, none, UI.INK, 2.0, true, false, true),
 				"disabled": _block_style(UI.PAPER, none, UI.INK_SOFT, 2.0, false, false, false),
 			}
 		"primary":

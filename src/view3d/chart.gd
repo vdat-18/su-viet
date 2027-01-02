@@ -9,6 +9,8 @@ const SHORE := Color("c9b47e")
 const TONES := [["sandbar", Color("e9d6a2")], ["marsh", Color("a3a980")], ["reeds", Color("c3bd82")], ["grass", Color("c3bd82")],
 	["forest", Color("8fa26d")], ["road", Color("bf9457")], ["trench", Color("bd9c6a")], ["river", Color("6f9fa3")]]
 const STONE := Color("a29679")
+const EDGE := Color("b9975e")
+const NIGHT := Color(0.74, 0.76, 0.86)
 const RIM := 5.0
 
 var _run
@@ -19,6 +21,8 @@ func setup(run, land) -> void:
 	_run = run
 	_land = land
 	show_behind_parent = true
+	var day := Color(str(land.scene.get("ground", {}).get("day", "#fffaf0"))).get_luminance()
+	self_modulate = Color.WHITE.lerp(NIGHT, clampf((0.92 - day) * 3.0, 0.0, 1.0))   # by lamplight the paper does not outshine the fight
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	run.hud_map.add_child(self)
@@ -32,6 +36,7 @@ func _draw() -> void:
 	if _run.hud_map.frame != null:
 		draw_style_box(_run.hud_map.frame, all.grow(RIM))
 	HudSkin.fill_rect(self, all, PAPER)
+	_edge(all)
 	if not _run.land:   # water between its banks
 		var n := maxf(_land.north(_run.WW * 0.5) / _run.WH, 0.0)
 		var s := minf(_land.south(_run.WW * 0.5) / _run.WH, 1.0)
@@ -62,6 +67,12 @@ func _draw() -> void:
 	for s: Dictionary in _run.terrain.solids:
 		if int(s["kind"]) == 0:
 			_dot(s["a"], maxf(float(s["r"]), 22.0), STONE)
+
+
+## Old paper is darker along its edge.
+func _edge(all: Rect2) -> void:
+	for i in 3:
+		HudSkin.frame_rect(self, all.grow(-3.0 - i * 3.0), Color(EDGE, 0.42 - i * 0.13), 3.0)
 
 
 ## Battle position and radius; never over the edge of the map.

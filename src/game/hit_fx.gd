@@ -440,13 +440,12 @@ func _style(i: int) -> void:
 	var v := int(_n_sum[i])
 	var kind := _n_kind[i]
 	var size := 24
-	var title := false
+	var title := true   # numbers are cut from the same block as the titles
 	var tone := UI.PAPER_LIGHT
 	var table := _plain
 	match kind:
 		HIT, WEAK:
-			title = v >= 50
-			size = 34 if title else (28 if v >= 20 else 24)
+			size = 34 if v >= 50 else (28 if v >= 20 else 24)
 			if kind == WEAK:
 				size += 4
 				tone = UI.GOLD_LIGHT

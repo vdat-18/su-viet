@@ -65,10 +65,11 @@ void fragment() {
 		a = max(a, 1.25 * (1.0 - smoothstep(0.45, 1.0, length(vec2(p.x / 0.98, (p.y + 0.76) / 0.24)))));
 	} else if (v_what.x > 5.5) {
 		vec2 q = vec2(UV.x * (1.0 + 2.0 * 0.05) - 0.05, UV.y * 1.5 - 0.25);   // the inside is 0..1
-		a = 1.0;
-		tone = q.x < v_what.y ? v_color.rgb : (q.x < v_what.z ? vec3(0.96, 0.90, 0.73) : vec3(0.023, 0.014, 0.01));
+		vec2 in_ = min(UV, 1.0 - UV) / fwidth(UV);   // pixels from the nearest sides: the corners are cut
+		a = clamp(in_.x + in_.y - 1.5, 0.0, 1.0);
+		tone = q.x < v_what.y ? v_color.rgb * (q.y < 0.34 ? 1.35 : (q.y > 0.8 ? 0.72 : 1.0)) : (q.x < v_what.z ? vec3(0.96, 0.90, 0.73) : vec3(0.060, 0.022, 0.013));
 		if (q.x < 0.0 || q.x > 1.0 || q.y < 0.0 || q.y > 1.0) {
-			tone = v_what.w > 0.5 ? vec3(0.69, 0.36, 0.02) : vec3(0.023, 0.008, 0.004);
+			tone = v_what.w > 0.5 ? vec3(0.76, 0.43, 0.06) : vec3(0.030, 0.009, 0.005);
 		}
 	} else if (v_what.x > 4.5) {  // thin and gone at the tail (+1), full behind the arrow
 		float back = (p.y + 1.0) * 0.5;

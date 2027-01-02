@@ -98,8 +98,8 @@ func _ready() -> void:
 
 
 func _build() -> void:
-	_board = HudSkin.box(UI.HUD_BG, UI.HUD_BG.lerp(UI.GOLD, 0.45), 12, 2, 0)
-	_board_on = HudSkin.box(UI.HUD_BG, UI.GOLD_LIGHT, 12, 2, 0)
+	_board = HudSkin.box(HudSkin.LACQUER, HudSkin.LACQUER.lerp(HudSkin.HAIR, 0.6), 8, 1, 0)
+	_board_on = HudSkin.box(HudSkin.LACQUER, UI.GOLD_LIGHT, 8, 2, 0)
 	HudSkin.flush()
 	faces = _layer(self, _draw_faces)
 	_stake_icon = HudSkin.icon("stake", STAKE_ICON)
@@ -387,7 +387,7 @@ func _opaque() -> bool:
 
 
 ## See-through at rest, because boats pass under the buttons, but dense enough to keep the ink colours.
-func _face(col: Color, down: bool, rest: float = 0.8) -> Color:
+func _face(col: Color, down: bool, rest: float = 0.74) -> Color:
 	return Color(col, 1.0 if down or _opaque() else rest)
 
 
@@ -418,12 +418,17 @@ func _draw() -> void:
 		return
 	var c := _stick_home()
 	_disc(self, c, STICK_R, Color(UI.PAPER_LIGHT, 0.14))
-	_ring(self, "ring4", c, STICK_R, Color(UI.INK, 0.45))
-	_disc(self, c, 36.0, Color(UI.PAPER_LIGHT, 0.22))
-	_ring(self, "ring4", c, 36.0, Color(UI.INK, 0.45))
+	_ring(self, "ring2", c, STICK_R, Color(UI.INK, 0.6))
+	_ring(self, "ring2", c, STICK_R - 2.0, Color(UI.PAPER_LIGHT, 0.6))
+	_disc(self, c, 36.0, Color(UI.PAPER_LIGHT, 0.26))
+	_ring(self, "ring2", c, 36.0, Color(UI.INK, 0.6))
 	if not _opaque():
 		for d: Vector2 in [Vector2.UP, Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT]:
 			HudSkin.draw_sprite(self, "loz", Rect2(c + d * 88.0 - Vector2(7, 7), Vector2(14, 14)), UI.GOLD)
+
+
+const PIC := {"attack": "i_sword", "dash": "i_dash"}   # what the button does, over its word
+const WORD_DOWN := 0.34   # the word, as a share of the radius under the middle
 
 
 func _draw_faces() -> void:
@@ -439,8 +444,15 @@ func _draw_faces() -> void:
 		if down:
 			rule = UI.PAPER_LIGHT if n == "stake" else UI.GOLD   # gold on the gold disc would vanish
 		_disc(faces, c, r, _face(col, down))
-		_ring(faces, "ring4", c, r, UI.INK)
-		_ring(faces, "ring2", c, r - 8.0, rule)
+		if not _opaque():   # the drum's face pressed into the lacquer, quiet enough to read over
+			var h := r * 0.86
+			HudSkin.draw_sprite(faces, "drum", Rect2(c - Vector2(h, h), Vector2(h, h) * 2.0), Color(rule, 0.2))
+		_ring(faces, "ring2", c, r, UI.INK)
+		_ring(faces, "ring2", c, r - 2.0, UI.INK)
+		_ring(faces, "ring2", c, r - 6.0, HudSkin.HAIR if not down and n != "stake" else rule)
+		if PIC.has(n):
+			var w := b.z * 0.72 * (PRESSED if down else 1.0)
+			HudSkin.draw_sprite(faces, PIC[n], Rect2(c + Vector2(-w * 0.5, -w * 0.98), Vector2(w, w)))
 	var s := _btn("stake")
 	_stake_icon.visible = show_stake
 	_stake_icon.position = Vector2(s.x - STAKE_ICON * 0.5, s.y - STAKE_ICON - 2.0)
@@ -451,8 +463,9 @@ func _draw_special() -> void:
 	special.position = Vector2(b.x, b.y)
 	var down := _is_down("special")
 	var r := b.z * (PRESSED if down else 1.0)
-	_disc(special, Vector2.ZERO, r, _face(UI.HUD_BG, down, 0.7))
-	_ring(special, "ring2", Vector2.ZERO, r, UI.GOLD)
+	_disc(special, Vector2.ZERO, r, _face(HudSkin.LACQUER, down, 0.72))
+	_ring(special, "ring2", Vector2.ZERO, r, UI.INK)
+	_ring(special, "ring2", Vector2.ZERO, r - 2.0, HudSkin.HAIR)
 	if special_ready:
 		_ring(special, "ring4", Vector2.ZERO, r - 4.0, UI.GOLD_LIGHT if down else UI.GOLD)
 		return
@@ -467,8 +480,8 @@ func _draw_star() -> void:
 
 
 func _draw_labels() -> void:
-	_word(labels, "attack", 28, UI.PAPER_LIGHT, 6)
-	_word(labels, "dash", 26, UI.PAPER_LIGHT, 6)
+	_word(labels, "attack", 28, UI.PAPER_LIGHT, 6, _btn("attack").z * WORD_DOWN)
+	_word(labels, "dash", 26, UI.PAPER_LIGHT, 6, _btn("dash").z * WORD_DOWN)
 	if show_stake:
 		_word(labels, "stake", 24, UI.INK, 0, 14.0)
 

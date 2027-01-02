@@ -840,7 +840,7 @@ func _bar(u: Unit, a: Actor) -> void:
 	var at := eye.origin.lerp(Vector3(p.x * Coords.M, (level if _even else foot(p)) + a.top, p.y * Coords.M), 0.5)
 	var px := (eye.origin - at).dot(eye.basis.z) / _lens   # metres for one pixel there
 	var x := eye.basis.x * px * (maxf(u.radius * 2.0, 44.0) * 0.5 + 2.0)
-	fx.bars.add(Transform3D(x, eye.basis.z, -eye.basis.y * px * 6.0, at), _bar_foe if u.team == 1 else _bar_ally,
+	fx.bars.add(Transform3D(x, eye.basis.z, -eye.basis.y * px * 5.25, at), _bar_foe if u.team == 1 else _bar_ally,
 		Color(6.0, clampf(u.hp / u.max_hp, 0.0, 1.0), clampf(u.bar_from / u.max_hp, 0.0, 1.0) if u.flash > 0.0 else 0.0, 1.0 if u.has_meta("champion") or u == run.player else 0.0))
 
 

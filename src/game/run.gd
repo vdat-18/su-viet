@@ -304,6 +304,7 @@ var hud_hp: ProgressBar
 var hud_tide: ProgressBar
 var hud_stakes: Label
 var hud_cycle: Label
+var hud_heart: Control
 var hud_warn_slot: Control      # hudfx puts the low-health mark here
 var hud_merit: Label
 var hud_hp_text: Label
@@ -393,9 +394,9 @@ class Minimap extends Control:
 			if frame != null:
 				draw_style_box(frame, Rect2(Vector2.ZERO, sz).grow(RIM))
 			HudSkin.fill_rect(self, Rect2(Vector2.ZERO, sz), Color(UI.PAPER, 0.92))
-		HudSkin.frame_rect(self, Rect2(Vector2.ZERO, sz), UI.INK, 2.0)
+		HudSkin.frame_rect(self, Rect2(Vector2.ZERO, sz), UI.INK, 1.5)
 		if run.cam:
-			HudSkin.frame_rect(self, _view(k), UI.INK, 2.0)
+			HudSkin.corner_marks(self, _view(k), UI.INK, 2.0, 12.0)
 		if run.target and run.target.hp > 0.0:
 			HudSkin.fill_rect(self, Rect2(run.target.position * k - Vector2(5, 5), Vector2(10, 10)), UI.INDIGO)
 		for sc in run.scrolls:
@@ -4457,15 +4458,15 @@ func _draw_entry_mark(o: Node2D, view: Rect2, place: Vector2) -> void:
 	var side := dirn.orthogonal()
 	var k := 1.0 if Access.reduce_motion() else 1.0 + 0.12 * sin(time_total * 8.0)
 	var red: Color = Pal.pick("bad", UI.RED)
-	var r := 34.0 * k
-	var tip := at + dirn * (r + 30.0 * k)
+	var r := (34.0 if hud_touchy else 28.0) * k
+	var tip := at + dirn * (r + 22.0 * k)
 	var root := at + dirn * (r * 0.55)
-	DrawKit.tri_q(o, tip + dirn * 9.0, root + side * (r * 0.92 + 5.0), root - side * (r * 0.92 + 5.0), UI.INK)
-	DrawKit.tri_q(o, tip, root + side * r * 0.86, root - side * r * 0.86, red)
-	DrawKit.disc(o, at, r + 4.0, UI.INK)
+	DrawKit.tri_q(o, tip + dirn * 9.0, root + side * (r * 0.8 + 4.0), root - side * (r * 0.8 + 4.0), UI.INK)
+	DrawKit.tri_q(o, tip, root + side * r * 0.76, root - side * r * 0.76, red)
+	DrawKit.disc(o, at, r + 3.0, UI.INK)
 	DrawKit.disc(o, at, r, red)
 	DrawKit.circle_line(o, at, r - 4.0, UI.GOLD_LIGHT, 2.5, 32)
-	var h := 23.0 * k
+	var h := r * 0.68
 	HudSkin.draw_sprite(o, "i_foe", Rect2(at - Vector2(h, h), Vector2(h, h) * 2.0))
 
 
@@ -4549,7 +4550,7 @@ func _build_hud() -> void:
 	_build_hero_plate()
 	_build_phase_plate()
 	tut_box = PanelContainer.new()
-	tut_box.add_theme_stylebox_override("panel", HudSkin.box(Color(UI.HUD_BG, 0.82), Color(UI.GOLD, 0.85), 12, 2, 16))
+	tut_box.add_theme_stylebox_override("panel", HudSkin.board(16))
 	tut_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tut_box.resized.connect(_place_tut)
 	tut_lbl = UI.label("", 28 if touchy else 26, UI.PAPER, HORIZONTAL_ALIGNMENT_CENTER, false)
@@ -4623,12 +4624,13 @@ func _build_hud() -> void:
 	if WW > W or WH > H:
 		var mm := Minimap.new()
 		mm.run = self
-		mm.position = Vector2(17, 119)   # its frame lines up with the hero plate
-		mm.frame = HudSkin.box(Color(UI.HUD_BG, 0.82), Color(UI.GOLD, 0.85), 8, 2, 0)
+		mm.position = Vector2(17, 104)   # its frame lines up with the hero plate
+		mm.frame = HudSkin.map_frame()
 		mm.size = Vector2(224, 224.0 * WH / WW)
 		mm.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		ui.add_child(mm)
 		hud_map = mm
+		_hang_map()
 	# troop commands (keys 1 2 3)
 	if army:
 		_build_orders()
@@ -4723,7 +4725,7 @@ func _bar(size: Vector2, fill: StyleBox, track: StyleBox) -> ProgressBar:
 
 
 func _track() -> StyleBox:
-	return HudSkin.box(Color(0, 0, 0, 0.55), UI.INK, 8, 2, 0)
+	return HudSkin.bar_track()
 
 
 func _hud_row(gap: int) -> HBoxContainer:
@@ -4749,31 +4751,36 @@ func _build_hero_plate() -> void:
 	top.add_theme_constant_override("separation", 2)
 	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var hp_row := _hud_row(8)
-	hp_row.add_child(HudSkin.icon("heart", 26.0))
-	hud_hp = _bar(Vector2(240, 24), _bad_fill(), StyleBoxEmpty.new())
-	hud_ghost = _bar(Vector2.ZERO, HudSkin.box(UI.RED_LIGHT, UI.INK, 8, 2, 0), _track())
+	hud_heart = HudSkin.icon("heart", 26.0)
+	hp_row.add_child(hud_heart)
+	hud_hp = _bar(Vector2(180, 24), _bad_fill(), StyleBoxEmpty.new())
+	hud_ghost = _bar(Vector2.ZERO, HudSkin.bar_fill(UI.RED_LIGHT), _track())
 	hud_ghost.show_behind_parent = true
 	UI.full(hud_ghost)
 	hud_hp.add_child(hud_ghost)
 	var ticks := _hud_mark(Vector2.ZERO, func(c: Control):
 		if HudSkin.map_ready():
 			for i in 3:
-				HudSkin.fill_rect(c, Rect2(roundf(c.size.x * 0.25 * (i + 1)) - 1.0, 2.0, 2.0, c.size.y - 4.0), Color(UI.HUD_BG, 0.5)))
+				HudSkin.fill_rect(c, Rect2(roundf(c.size.x * 0.25 * (i + 1)) - 1.0, 3.0, 2.0, c.size.y - 6.0), Color(HudSkin.LACQUER_DEEP, 0.55)))
 	UI.full(ticks)
 	hud_hp.add_child(ticks)
 	hp_row.add_child(hud_hp)
 	hud_hp_text = UI.label("", 22, UI.PAPER, HORIZONTAL_ALIGNMENT_RIGHT, false)
 	hud_hp_text.add_theme_font_override("font", _tight())
-	hud_hp_text.custom_minimum_size.x = 48
-	hp_row.add_child(hud_hp_text)
+	hud_hp_text.add_theme_color_override("font_outline_color", HudSkin.LACQUER_DEEP)
+	hud_hp_text.add_theme_constant_override("outline_size", 6)
+	hud_hp_text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	UI.full(hud_hp_text)
+	hud_hp_text.offset_right = -9.0
+	hud_hp.add_child(hud_hp_text)   # the number stands in the end of its own bar, so the plate needs no room for it
 	top.add_child(hp_row)
 	var sp_row := _hud_row(8)
-	hud_star = _hud_mark(Vector2(26, 24), func(c: Control):
+	hud_star = _hud_mark(Vector2(26, 22), func(c: Control):
 		var on := CL.meter_full(meter)
-		if not HudSkin.draw_sprite(c, "drum", Rect2(1, 0, 24, 24), UI.GOLD_LIGHT if on else Color(UI.GOLD, 0.4)):
+		if not HudSkin.draw_sprite(c, "drum", Rect2(2, 0, 22, 22), UI.GOLD_LIGHT if on else Color(UI.GOLD, 0.4)):
 			c.draw_circle(Vector2(13, 12), 10.0, UI.GOLD_LIGHT if on else Color(UI.GOLD, 0.4)))
 	sp_row.add_child(hud_star)
-	hud_meter = _bar(Vector2(240, 20), HudSkin.bar_fill(UI.GOLD), _track())
+	hud_meter = _bar(Vector2(148, 18), HudSkin.bar_fill(UI.GOLD), _track())
 	hud_meter.max_value = CL.METER_MAX
 	hud_ready = UI.label("", 18, UI.INK, HORIZONTAL_ALIGNMENT_CENTER, false)   # the key to press, as a key cap on the full bar
 	hud_ready.add_theme_font_override("font", _tight())
@@ -4786,11 +4793,11 @@ func _build_hero_plate() -> void:
 	hud_ready.visible = false
 	hud_meter.add_child(hud_ready)
 	sp_row.add_child(hud_meter)
-	hud_warn_slot = _hud_mark(Vector2(48, 24), func(_c: Control): pass)
+	hud_warn_slot = _hud_mark(Vector2(24, 24), func(_c: Control): pass)
 	sp_row.add_child(hud_warn_slot)
 	top.add_child(sp_row)
 	var stats := MarginContainer.new()
-	stats.add_theme_constant_override("margin_top", 4)
+	stats.add_theme_constant_override("margin_top", 1)
 	stats.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var row := _hud_row(10)
 	stats.add_child(row)
@@ -4812,11 +4819,15 @@ func _build_hero_plate() -> void:
 		row.add_child(n)
 	hud_top = HudSkin.plate(top, "rim")
 	hud_top.position = Vector2(12, 8)
-	hud_top.resized.connect(func():  # big text or a second player: the map makes room
-		if hud_map != null:
-			hud_map.position.y = maxf(119.0, hud_top.position.y + hud_top.size.y + 13.0))
+	hud_top.resized.connect(_hang_map)  # big text or a second player: the map makes room
 	hud_top.minimum_size_changed.connect(hud_top.reset_size, CONNECT_DEFERRED)  # and it shrinks back
 	ui.add_child(hud_top)
+
+
+## The small map hangs under the hero's plate, as wide as it with its frame.
+func _hang_map() -> void:
+	if hud_map != null:
+		hud_map.position.y = hud_top.position.y + hud_top.size.y + hud_map.RIM + 5.0
 
 
 ## P2, top centre: the phase, then the wave coins and (tide levels) the tide gauge.
@@ -4868,10 +4879,6 @@ func _build_phase_plate() -> void:
 	hud_tb.position = Vector2(VW * 0.5 - 232, 8)
 	hud_tb.resized.connect(func(): hud_tb.position.x = (VW - hud_tb.size.x) * 0.5)
 	hud_tb.minimum_size_changed.connect(hud_tb.reset_size, CONNECT_DEFERRED)
-	if not (Access.high_contrast() or Access.dyslexia()):
-		hud_tb.draw.connect(func():  # two gold studs on the rim
-			for x: float in [0.0, hud_tb.size.x]:
-				HudSkin.draw_sprite(hud_tb, "loz", Rect2(x - 6.0, hud_tb.size.y * 0.5 - 6.0, 12, 12), UI.GOLD))
 	ui.add_child(hud_tb)
 
 

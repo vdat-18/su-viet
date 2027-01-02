@@ -6,6 +6,11 @@ Follows `00-huong-thiet-ke.md` (tokens, L3 lacquer recipe, type floors, motion).
 runs `UI.fit_canvas(win, true)`, so the canvas is always 1280x720 (KEEP). An 844x390 phone shows the same coordinates at
 `k = 0.542 css px / unit` (693x390 picture, 75 px bars left and right); what changes is the touch profile (`hud_touchy`).
 
+**Newer than this page (look of 2027):** the black plates are now red-brown lacquer boards with scooped corners, the hero
+plate is 234 wide with the small map hung under it at the same width, bars run in a gold-lined well, the studs of the phase
+plate are gone and the boss plate is 70 high. See `20-3d-dep.md`, "Giao diện trên hình 3D"; sizes and colours below that
+differ are history. Order of pieces, states, motion and tests below still hold.
+
 ## 1. Today, and why it falls flat (`vi_run_short.png`, `tools/.cache/review/battle18.png`, `mob_after.png`)
 - Four black boxes of four heights (78 / 74 / 64-110 / 44) with four top edges (6, 8, 10, 12) and no shared row: it reads
   as a debug overlay on top of the folk-print field. The phase box even sits 8 units off centre (400-864).

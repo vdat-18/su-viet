@@ -80,11 +80,15 @@ Người phải khác đất ít nhất một bậc. Nét mực giữ cho ngư�
 - Bãi cạn vẽ bằng `Kit.shoal` với màu **rất nhạt** (alpha 0.10–0.18), không thành quả trứng xanh.
 
 ## Giao diện trên hình 3D
-Chưa ai làm phần này; người làm tiếp theo theo các ý sau.
-- Bảng đen ở góc đang nặng nhất hình. Hướng tới: sơn mài nâu đỏ trong hơn (khoảng 70 %), viền vàng mảnh 1 px, thấp và gọn hơn; không che quá một phần sáu chiều ngang ở 1280.
-- Bản đồ nhỏ (`chart.gd`): giấy dó, đường, sông, rừng nhạt; chấm người đậm. Không thêm lệnh vẽ.
-- Vòng nơi phải đến: nét mảnh vàng ngà, tia trống đồng ở trong (`Kit.ring`). Vòng báo đòn: đỏ, dày, có mảng; **không** làm nhạt đi.
-- Chữ trên cảnh: một dòng, nhỏ, chỉ hiện khi ở gần. Một lúc không quá ba chữ nổi ngoài số sát thương.
+Dùng chung cho cả bản 2D. Mọi mảnh nằm trong một tấm ảnh chung của `hud_skin.gd`, nên thêm bảng không thêm lệnh vẽ.
+- **Bảng** (`HudSkin.plate`, `board`): sơn cánh gián `LACQUER` phủ 88 %, một chỉ vàng mảnh bên trong mép, bốn góc khuyết có đinh vàng như hoành phi. Trên cỏ sáng, chữ rõ ngang bảng đen cũ (kiểm trong `hud_skin_sprites_tests.gd`). Không dùng bảng đen nữa.
+- **Cột trái** rộng 234 (18 % của 1280, trước là 354): máu, tuyệt kỹ, số đếm, rồi bản đồ nhỏ rộng đúng bằng bảng. Số máu đứng trong cuối thanh máu, chỉ hiện khi đã mất máu.
+- **Thanh** (`bar_track`, `bar_fill`): rãnh sẫm viền chỉ vàng, ruột ba mảng phẳng (sáng, màu, sẫm). Không thêm vệt bóng kính.
+- **Bản đồ nhỏ** (`chart.gd`): giấy dó, mép sẫm dần, khung sơn. Vùng đang nhìn chỉ vẽ bốn góc (`corner_marks`). Trận đêm thì giấy tự tối bớt.
+- **Nút bấm** là giấy như ở menu, viền mực 2; lệnh đang giữ màu chàm có chỉ vàng. Nút ngón cái: mặt trống đồng chìm, hình trên, chữ dưới.
+- **Dải tên** tan dần ở hai đầu; chữ nằm ở giữa.
+- Dấu nơi địch tới: bán kính 28, điện thoại 34. Vòng báo đòn vẫn đỏ, dày; **không** làm nhạt đi.
+- Chữ trên cảnh: một dòng, nhỏ. Một lúc không quá ba chữ nổi ngoài số sát thương.
 - Vòng, vệt của luật: tránh nét đứt cam dài theo đường (ep21 trông như vạch sơn đường nhựa).
 
 ## Nên và đừng

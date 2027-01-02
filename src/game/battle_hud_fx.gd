@@ -19,10 +19,10 @@ const LOW_STEADY := 0.7
 const HURT_GAP_MS := 350      # at most 3 frame flashes a second
 const BAND_TOP := 150.0
 const PLATE_Y := 612.0
-const PLATE_H := 96.0
+const PLATE_H := 70.0
 const NAME_Y := 613.0
 const NAME_H := 36.0
-const BAR_Y := 651.0   # the caption under it starts at 677 on phones
+const BAR_Y := 649.0   # the caption under it starts at 677 on phones
 const BAR_H := 22.0
 const INSET := 16.0
 const NAME_SIZE := 26
@@ -127,7 +127,7 @@ func setup(run: Object) -> void:
 	var hp_text := _ctl("hud_hp_text")
 	if hp_text != null and hp_text.get_parent() != null and warn_mark == null:
 		var row := hp_text.get_parent()
-		_heart = row.get_child(0) as Control
+		_heart = _ctl("hud_heart") if _ctl("hud_heart") != null else row.get_child(0) as Control
 		warn_mark = UI.mark("warn", 24.0)  # low health is never told by colour alone
 		warn_mark.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		warn_mark.visible = _low
@@ -309,9 +309,10 @@ func _build_band() -> void:
 	band.visible = false
 	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	band.draw.connect(func():
-		band.draw_rect(Rect2(Vector2.ZERO, band.size), Color(UI.HUD_BG, 0.82))
-		for y: float in [0.0, band.size.y - 2.0]:
-			band.draw_rect(Rect2(0, y, band.size.x, 2), Color(UI.GOLD, 0.85)))
+		_band_strip(Rect2(Vector2.ZERO, band.size), HudSkin.LACQUER, 1.0 if Access.high_contrast() else HudSkin.LACQUER_A)
+		for y: float in [3.0, band.size.y - 4.5]:
+			_band_strip(Rect2(0, y, band.size.x, 1.5), HudSkin.HAIR, 1.0)
+			HudSkin.draw_sprite(band, "loz", Rect2(band.size.x * 0.5 - 7.0, y - 6.0, 14, 14), HudSkin.HAIR))
 	host.add_child(band)
 	host.move_child(band, title_lbl.get_index())
 	sub_lbl = UI.label("", 24, UI.GOLD_LIGHT, HORIZONTAL_ALIGNMENT_CENTER)
@@ -325,6 +326,18 @@ func _build_band() -> void:
 	title_lbl.visibility_changed.connect(func():
 		if not title_lbl.visible:
 			_band_off())
+
+
+## A strip that runs out at both ends, like lacquer from a dry brush: the field beside the words stays in sight.
+func _band_strip(r: Rect2, c: Color, a: float) -> void:
+	var x := [r.position.x, r.position.x + r.size.x * 0.17, r.end.x - r.size.x * 0.17, r.end.x]
+	var full := Color(c, a)
+	var none := Color(c, 0.0)
+	for i in 3:
+		var left: Color = none if i == 0 else full
+		var right: Color = none if i == 2 else full
+		band.draw_primitive(PackedVector2Array([Vector2(x[i], r.position.y), Vector2(x[i + 1], r.position.y), Vector2(x[i + 1], r.end.y), Vector2(x[i], r.end.y)]),
+			PackedColorArray([left, right, right, left]), PackedVector2Array())
 
 
 ## Title and one short line over the upper field, clear of the hero.
@@ -548,16 +561,16 @@ func _build_boss(bar: ProgressBar, name_lbl: Label) -> void:
 	plate = Panel.new()
 	plate.name = "BossPlate"
 	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	plate.add_theme_stylebox_override("panel", HudSkin.box(Color(UI.HUD_BG, 0.82), Color(UI.GOLD, 0.85), 12, 2, 0))
+	plate.add_theme_stylebox_override("panel", HudSkin.board(0))
 	# the track moves to the lag bar underneath, so the lost chunk shows between track and fill
 	lag = ProgressBar.new()
 	lag.name = "BossLag"
 	lag.show_percentage = false
 	lag.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	lag.add_theme_stylebox_override("background", HudSkin.box(Color(0, 0, 0, 0.55), UI.INK, 8, 2, 0))
-	lag.add_theme_stylebox_override("fill", HudSkin.box(UI.GOLD_LIGHT, UI.INK, 8, 2, 0))
-	_fill = HudSkin.box(Pal.pick("bad", UI.RED), UI.INK, 8, 2, 0)
-	_fill_guard = HudSkin.box(UI.PAPER_SHADE, UI.INK, 8, 2, 0)
+	lag.add_theme_stylebox_override("background", HudSkin.bar_track())
+	lag.add_theme_stylebox_override("fill", HudSkin.bar_fill(UI.GOLD_LIGHT))
+	_fill = HudSkin.bar_fill(Pal.pick("bad", UI.RED), UI.RED_LIGHT if Pal.pick("bad", UI.RED) == UI.RED else Color.TRANSPARENT)
+	_fill_guard = HudSkin.bar_fill(UI.PAPER_SHADE)
 	bar.add_theme_stylebox_override("background", StyleBoxEmpty.new())
 	bar.add_theme_stylebox_override("fill", _fill)
 	bar.add_theme_font_size_override("font_size", 1)

@@ -102,19 +102,32 @@ func _bars_and_plates() -> void:
 	_check(img.get_pixelv(p + Vector2i(20, 7)).is_equal_approx(U.RED_LIGHT), "bar fill has its stripe")
 	_check(img.get_pixelv(p + Vector2i(20, 20)).is_equal_approx(U.RED), "bar fill is flat below the stripe")
 	_check(HS.bar_fill(U.RED, U.RED_LIGHT).region == f.region, "bar fill is cached")
-	_check(HS.bar_fill(U.RED).region == HS.box(U.RED, U.INK, 8, 2, 0).region, "no stripe: the plain bar")
+	_check(HS.bar_fill(U.RED).region != f.region and HS.bar_fill(U.GOLD).get("ts") == 2.0, "no stripe given: a lighter line of its own colour")
+	_check(HS.bar_track().get("ts") == 2.0 and HS.map_frame().get("ts") == 2.0 and HS.board(0).get("ts") == 2.0, "well, map frame and board come from the atlas")
+	_contrast()
 	var alpha := func(kind: String) -> float:
 		var pl: PanelContainer = HS.plate(Control.new(), kind)
 		var sb = pl.get_theme_stylebox("panel")
 		var a: float = HS._img.get_pixelv(Vector2i(sb.region.get_center())).a
 		pl.free()
 		return a
-	_check(absf(alpha.call("") - 0.82) < 0.02 and absf(alpha.call("rim") - 0.82) < 0.02, "rim plate fill 0.82")
-	_check(absf(alpha.call("bare") - 0.72) < 0.02, "bare plate fill 0.72")
+	_check(absf(alpha.call("") - 0.88) < 0.02 and absf(alpha.call("rim") - 0.88) < 0.02, "rim plate fill 0.88")
+	_check(absf(alpha.call("bare") - 0.78) < 0.02, "bare plate fill 0.78")
 	_save.d["high_contrast"] = true
 	_check(alpha.call("bare") > 0.99 and alpha.call("rim") > 0.99, "plates are opaque in high contrast")
-	_check(absf(alpha.call("") - 0.82) < 0.02, "the default plate is unchanged")
+	_check(absf(alpha.call("") - 0.88) < 0.02, "the default plate is unchanged")
 	_save.d["high_contrast"] = false
+
+
+## The brown board must not read worse than the black one (HUD_BG at 0.82) did, whatever lies behind it.
+func _contrast() -> void:
+	for under: Color in [Color("c9d66a"), Color("fbf3dd"), Color("2f86a0"), Color("20283c")]:
+		var was := under.lerp(U.HUD_BG, 0.82).srgb_to_linear().get_luminance()
+		var now := under.lerp(HS.LACQUER, HS.LACQUER_A).srgb_to_linear().get_luminance()
+		for ink: Color in [U.PAPER, U.GOLD, U.GOLD_LIGHT, U.JADE_LIGHT, U.RED_LIGHT]:
+			var l := ink.srgb_to_linear().get_luminance() + 0.05
+			print("%s on %s: was %.1f, now %.1f" % [ink.to_html(false), under.to_html(false), l / (was + 0.05), l / (now + 0.05)])
+			_check(l / (now + 0.05) >= 4.5, "%s on the board over %s: %.1f" % [ink.to_html(false), under.to_html(false), l / (now + 0.05)])
 
 
 func _buttons() -> void:
