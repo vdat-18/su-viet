@@ -162,7 +162,10 @@ void fragment() {
 		}
 		c = mix(c, mix(mid, lit, 0.62), swell * 0.75 * lace * smoothstep(0.45, 1.0, back) * smoothstep(0.55, 0.9, set_) * smoothstep(0.45, 0.8, dome));
 		// drifts of scales, tone on tone, where the water rests; the brush leaves gaps in them
-		float band = smoothstep(0.57, 0.64, texture(brush, p / vec2(72.8, 45.0) + 0.55).r + dry * 0.05) * s2 * (1.0 - set_) * (1.0 - 0.75 * swell);
+		float band = 0.0;
+		if (swell < 0.9) {
+			band = smoothstep(0.57, 0.64, texture(brush, p / vec2(72.8, 45.0) + 0.55).r + dry * 0.05) * s2 * (1.0 - set_) * (1.0 - 0.75 * swell);
+		}
 		if (band > 0.02) {
 			vec2 sc = scales(p + vec2(0.25 * sin(v_at.z * 0.5 + clock * 0.5), 0.16 * sin(v_at.x * 0.35 + clock * 0.9)), 3.0, px);
 			c = mix(c, c * 0.86, band * 0.7 * sc.y);
