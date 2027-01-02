@@ -10,6 +10,7 @@ const DrawKit := preload("res://src/game/draw_kit.gd")
 const SECTIONS := 10
 const PIECE := 54.0        # battle pixels: two pieces make a section
 const NEAR := 130.0        # a raft so close to the line is a danger
+const SHOALS := [[170.0, 330.0, 120.0, 30.0], [480.0, 410.0, 150.0, 32.0], [790.0, 300.0, 130.0, 28.0], [1090.0, 400.0, 140.0, 32.0]]   # silt under the water: middle and half sizes, battle pixels
 const MEN := "soldier_dai/1"
 
 var _down: Array[int] = []     # broken sections, the oldest first
@@ -99,6 +100,8 @@ func _watch(run) -> void:
 
 
 func marks(c: Node2D, run) -> void:
+	for p: Array in SHOALS:
+		Kit.shoal(c, Vector2(p[0], p[1]), p[2], p[3], Color(0.86, 0.80, 0.62, 0.13), p[0] * 0.03)
 	# the shallows the rampart stands in, to the south bank
 	var pts := PackedVector2Array()
 	for i in 41:

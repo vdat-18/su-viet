@@ -21,7 +21,7 @@
   }
  },
  "end": "flee",
- "view": {"north": 7},
+ "view": {"north": 12},
  "ground": {
   "grass": "#9a985a",
   "grass2": "#82864c",

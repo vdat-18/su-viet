@@ -7,7 +7,7 @@ const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Ship := preload("res://src/view3d/ship_kit.gd")
 const Nature := preload("res://src/view3d/nature_kit.gd")
 const SIZE := Vector3(4.0, 3.0, 6.6)
-const SIZES := [Vector3(4.0, 3.0, 6.6), Vector3(4.0, 3.0, 6.6), Vector3(5.2, 3.2, 8.4), Vector3(5.8, 7.0, 9.4)]
+const SIZES := [Vector3(4.0, 3.0, 6.6), Vector3(4.0, 3.0, 6.6), Vector3(5.2, 3.2, 8.4), Vector3(5.8, 8.7, 9.4)]
 const TRIS := 1800    # with its men
 const VARIANTS := 4   # 0 = spears, 1 = crossbows behind a screen, 2 = large, six men in armour, 3 = the commander's
 const BOSS_AT := Vector3(0.0, 1.35, 1.9)
@@ -51,7 +51,7 @@ static func build(k: MeshKit, variant := 0) -> void:
 			s.patch(RED, Vector3(-1.4, 0.55, 0.9), Vector3(1.4, 0.55, 0.9), Vector3(1.4, 1.1, 0.9), Vector3(-1.4, 1.1, 0.9), Vector3.FORWARD)
 			s.flush()
 			_screen(k, s, 2.5, -3.7)
-			Nature.parasol(k, Vector3(0.95, 1.2, 3.2), 5.1, 1.7, RED, Color("d9a12b"))
+			Nature.parasol(k, Vector3(1.15, 1.2, 1.7), 7.0, 1.1, RED, Color("d9a12b"))
 			Nature.pennant(k, Vector3(-2.3, 0.4, 3.9), 5.6, RED, 2.2, 0.9)
 			Nature.pennant(k, Vector3(2.4, 0.4, -3.3), 4.4, Color("d9a12b"), 1.6, 0.8, 0.4)
 			Nature.crew(k, [[-1.6, 0.46, -2.2, 0, HEAVY], [1.5, 0.46, -2.2, 0, HEAVY], [0.0, 0.46, -1.4, 0, _with(HEAVY, {"held": "crossbow"})], [-2.1, 0.46, 1.1, 1, HEAVY], [2.1, 0.46, 1.1, 7, HEAVY]])

@@ -14,7 +14,12 @@ const ROW := 2.0
 const LOGS: Array[Vector2] = [Vector2(40, -36), Vector2(58, 6), Vector2(44, 46)]
 const MEN: Array[Vector2] = [Vector2(16, -44), Vector2(28, 2), Vector2(14, 42)]   # behind the logs; no more, our boats crowd here too
 const BOATS: Array[Vector2] = [Vector2(-64, -52), Vector2(-104, -10)]   # back in the reeds: the fight needs the middle
+const ASIDE: Array[Vector2] = [Vector2(-128, -84), Vector2(-182, -70)]   # where they row when our own boats fill the ring
+const FULL := 3       # so many of ours in it
 const STAKES: Array[Vector2] = [Vector2(108, -56), Vector2(126, -28), Vector2(118, 4), Vector2(130, 34), Vector2(110, 62)]
+
+
+var _aside := 0.0
 
 
 func cast(_run) -> Array:
@@ -42,8 +47,13 @@ func _row(m: String, variant: int, p: Vector2, turn: float, s := 1.0, up := 0.0)
 	return [m, variant, Transform3D(Basis(Vector3.UP, turn).scaled(Vector3.ONE * s), Coords.to3(p, up)), Color.WHITE, 0.0, false, -1.0 if m == "reeds" else 0.0]
 
 
-func step(v, run, _delta: float, calm: bool) -> void:
+func step(v, run, delta: float, calm: bool) -> void:
 	var r = run.rule
+	var ours := 0
+	for a: Unit in run.army.allies if run.army != null else []:
+		if is_instance_valid(a) and a.position.distance_to(r.pts[0]) < r.CAP_R + 30.0:
+			ours += 1
+	_aside = move_toward(_aside, 1.0 if ours >= FULL else 0.0, delta * 0.5)
 	var since: float = r.TICK - r._tick      # seconds since the last blow
 	for i in 2:
 		var p: Vector2 = r.pts[i]
@@ -63,7 +73,7 @@ func step(v, run, _delta: float, calm: bool) -> void:
 					v.put("soldier_dai/1", p + MEN[j], face + 0.2 * sin(j * 2.0), 2.1, Color.WHITE, Color(beat, act, 0, j * 0.19), 0.2)
 		else:
 			for j in BOATS.size():
-				var q := p + BOATS[j]
+				var q := p + BOATS[j].lerp(ASIDE[j], smoothstep(0.0, 1.0, _aside))
 				v.put("light_boat/5", q, face + 0.25 * (j - 0.5), 0.95, Color.WHITE, Color(beat, act if on else (ROW if going > 0.0 else 0.0), 0, 0.4 * j))
 		if on and since < 0.34 and not calm:   # an arrow on its way to each one the next moment hurts
 			for e: Unit in run.enemies:
