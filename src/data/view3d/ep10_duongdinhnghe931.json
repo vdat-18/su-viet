@@ -3,7 +3,7 @@
  "button": true,
  "cast": {"light": "soldier_han/1", "archer": "soldier_han/2", "heavy": "officer_han/0", "boss": "general/6", "hero": "hero_young", "ally:spear": "soldier_dai/0", "ally:archer": "soldier_dai/1"},
  "end": "calm",
- "ground": {"grass": "#bcae6a", "grass2": "#8b9a68", "earth": "#b58c62", "road": "#e6c898", "day": "#f8f4ee", "mist": "#e6e5de"},
+ "ground": {"grass": "#bbb06c", "grass2": "#97a06a", "earth": "#b58c62", "road": "#e6c898", "day": "#f8f4ee", "mist": "#e6e5de"},
  "features": {"palisade": "wall/2", "forest": "tree_light/1", "grass": "reeds/0"},
  "view": {"north": 4},
  "props": [
