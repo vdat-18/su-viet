@@ -13,16 +13,9 @@
   "folk": "people_new/0"
  },
  "end": "flee",
- "light": {"from": 250, "high": 48, "sun": "#fff3da", "shade": "#7f9ccc", "clouds": 0.6},
- "ground": {
-  "grass": "#b9b264",
-  "grass2": "#8f9a4e",
-  "earth": "#e9cf92",
-  "mud": "#ecd59a",
-  "day": "#fff8e6",
-  "mist": "#dce8ea"
- },
- "water": {"tone": "#2f86a0", "deep": "#1c5a7c", "shallow": "#86c4b4", "swell": 1, "sea": "none", "open": "north"},
+ "light": {"from": 250, "high": 50, "sun": "#fff6de", "shade": "#6f95cc", "clouds": 0.5},
+ "ground": {"grass": "#b9b264", "grass2": "#8f9a4e", "earth": "#f2dca6", "mud": "#f4e2b0", "day": "#fffaf0", "mist": "#d4ecee"},
+ "water": {"tone": "#1ba9ae", "deep": "#0f5c8a", "shallow": "#a4e4c8", "swell": 0.92, "sea": "none", "open": "north"},
  "props": [
   {"m": "headland/0", "at": [0.3, -0.4], "s": 1.0, "haze": 0.22},
   {"m": "headland/1", "at": [0.6, -0.3], "s": 1.15, "turn": 6, "haze": 0.12},

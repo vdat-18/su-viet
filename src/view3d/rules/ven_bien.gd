@@ -16,6 +16,7 @@ const BIRDS := 4
 var shells := Shells.new()
 var _puff := {}              # ship -> seconds since its broadside
 var _was := {}
+var _gleam := 1.0            # of the sun on the water: it goes down while a red ring lies there, so that the warning wins
 
 
 func cast(_run) -> Array:
@@ -59,6 +60,9 @@ func step(v, run, delta: float, calm: bool) -> void:
 			var p := Vector2(lerpf(-200.0, run.WW + 200.0, k if east else 1.0 - k), (0.34 + 0.11 * i) * run.WH + 42.0 * sin(k * 9.0 + i * 2.0))
 			v.put("egret/0", p, Coords.yaw(0.0 if east else PI) + 0.2 * sin(k * 9.0 + i), 0.95, Color.WHITE, Color(0, 0, 0, i * 0.21), 6.5 + sin(t * 40.0))
 	shells.step(v, r, 1.6, true)
+	_gleam = move_toward(_gleam, 0.12 if shells.busy(r) else 0.8, delta * 1.6)
+	if v.water.mat != null:
+		v.water.mat.set_shader_parameter("gleam", _gleam)
 
 
 ## Under the warnings: the bay gets light towards the beach, weed on the bottom, and the floats of fishing nets.
@@ -78,7 +82,7 @@ func _shallows(c: Node2D, run) -> void:
 		var pts := edge.duplicate()
 		for i in range(edge.size() - 1, -1, -1):
 			pts.append(Vector2(edge[i].x, 690.0))
-		DrawKit.strip(c, pts, Color(0.45, 0.86, 0.80, 0.19))
+		DrawKit.strip(c, pts, Color(0.50, 0.92, 0.80, 0.25))
 	for n: Vector3 in NETS:
 		if absf(n.x * run.WW + 110.0 - run.cam.position.x) > 900.0:
 			continue
