@@ -302,6 +302,8 @@ static func breaks_guard(src: String, finisher: bool, dash_strike: bool, rear: b
 
 const FEW_LEFT := 3                 # the last ones of a wave: not a scratch for this long and out of the hero's sight ...
 const QUIET_TIME := 8.0             # ... and they come out to him (nobody hides behind a rock for ever)
+const FAR_QUIET := 24.0             # the same for one in plain sight but further off than FAR_OFF: a big man can turn about for
+const FAR_OFF := 600.0              # ever at a gate that is too narrow for him, out of everybody's reach
 
 
 # ---- drops: what the hero's kills leave on the ground (src/game/drops.gd). A fixed count, never luck.

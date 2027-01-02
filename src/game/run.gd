@@ -3842,7 +3842,9 @@ func _comes_out(e: Unit, delta: float) -> bool:
 	if float(q[1]) < CL.QUIET_TIME or e.is_stuck() or e.retreating or e.wind_t > 0.0 or e.lunge_t > 0.0 or e.charge_t > 0.0 \
 			or (_boss_owns(e) and str(bossctl.get("state")) != "idle"):
 		return false
-	return not terrain.los(player.position, e.position)
+	if not terrain.los(player.position, e.position):
+		return true
+	return float(q[1]) > CL.FAR_QUIET and not e.is_boss and e.position.distance_to(player.position) > CL.FAR_OFF and _goal_for(e) != target
 
 
 ## An ordinary soldier can be pinned between a rock and the bank (the path grid is coarser than a big man). After
@@ -5432,7 +5434,7 @@ static func boss_kind(data: Dictionary) -> String:
 func _show_boss_kind() -> void:
 	var chip: Label = hud_boss_name.get_node_or_null("Kind")
 	if chip == null:
-		chip = UI.label("", 18, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false)
+		chip = UI.label("", 22 if hud_touchy else 18, UI.INK, HORIZONTAL_ALIGNMENT_LEFT, false)
 		chip.name = "Kind"
 		var face := HudSkin.box(UI.PAPER_LIGHT, UI.INK, 8, 2, 4)
 		if face is HudSkin.AtlasBox:  # long names on phones need the room: a slim label, its face drawn 3 units wider

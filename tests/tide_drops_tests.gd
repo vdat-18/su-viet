@@ -323,4 +323,13 @@ func test_comes_out(errs: Array) -> void:
 		_eq(errs, r._comes_out(e, C.QUIET_TIME), true, "again")
 		e.position = r.player.position + Vector2(0, 60)
 		_eq(errs, r._comes_out(e, 1.0), false, "in plain sight: he fights as usual")
+		_eq(errs, r._comes_out(e, C.FAR_QUIET), false, "and so he does for as long as it takes")
+	await _free(r)
+	r = await _make_run("ep10_duongdinhnghe931")   # the heavy soldier who turned about at the north gate for minutes
+	r.wave_queue.clear()
+	r.player.position = Vector2(335, 360)
+	var big := _enemy(r, "heavy", Vector2(1502, 229))
+	_eq(errs, r.terrain.los(r.player.position, big.position), true, "far off, nothing in between")
+	_eq(errs, r._comes_out(big, C.QUIET_TIME), false, "far off he may take his time")
+	_eq(errs, r._comes_out(big, C.FAR_QUIET), true, "but not for ever")
 	await _free(r)
