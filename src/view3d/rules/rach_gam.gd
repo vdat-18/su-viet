@@ -9,6 +9,8 @@ const DrawKit := preload("res://src/game/draw_kit.gd")
 const WING := "light_boat/9"
 const CREW := "soldier_dai/0"
 const GUNS: Array[Vector2] = [Vector2(0.38, 0.0), Vector2(0.62, 0.0), Vector2(0.5, 1.0), Vector2(0.72, 1.0)]   # batteries: x of the map, 0 north bank, 1 south
+const SHOALS := [[0.40, 0.60, 130.0, 34.0], [0.54, 0.40, 150.0, 34.0], [0.70, 0.64, 165.0, 38.0], [0.80, 0.36, 120.0, 28.0], [0.94, 0.56, 130.0, 36.0], [0.12, 0.62, 110.0, 30.0]]   # x, y of the map, half sizes
+const WEED: Array[Vector2] = [Vector2(0.07, 0.43), Vector2(0.18, 0.66), Vector2(0.33, 0.44), Vector2(0.47, 0.53), Vector2(0.49, 0.29), Vector2(0.60, 0.55), Vector2(0.63, 0.31), Vector2(0.74, 0.47), Vector2(0.77, 0.73), Vector2(0.87, 0.44), Vector2(0.90, 0.70), Vector2(0.97, 0.33)]
 const DARK := Color(0.88, 0.86, 1.0)          # an hour before the sun, and the sun on the river
 const SUN := Color(1.10, 0.93, 0.76)
 const ROWING := 2.0   # toon.gdshader: action 2 + progress
@@ -84,6 +86,11 @@ func _boat(v, p: Vector2, turn: float, act: float, beat: float) -> void:
 
 func marks(c: Node2D, run) -> void:
 	var r = run.rule
+	for p: Array in SHOALS:     # the broad river is not one colour: silt under it, duckweed in rafts on it
+		Kit.shoal(c, Vector2(p[0] * run.WW, p[1] * run.WH), p[2], p[3], Color(0.93, 0.84, 0.58, 0.13), p[0] * 37.0)
+	for i in WEED.size():
+		if absf(WEED[i].x * run.WW - run.cam.position.x) < 850.0:
+			_weed(c, Vector2(WEED[i].x * run.WW, WEED[i].y * run.WH), i)
 	var top: float = run._bank_top()
 	for x: float in [r._x0(), r._x1()]:
 		DrawKit.dashed(c, Vector2(x, top), Vector2(x, run._bank_bot()), Color(Kit.BRIGHT, 0.75), 6.0, 18.0)
@@ -92,6 +99,15 @@ func marks(c: Node2D, run) -> void:
 	for s: Dictionary in r.splashes:
 		var a := float(s["age"]) / 0.6
 		DrawKit.circle_line(c, s["p"], 30.0 + 60.0 * a, Color(UI.RED if s["ram"] else Color("f08a24"), 1.0 - a), 5.0, 28)
+
+
+func _weed(c: Node2D, p: Vector2, n: int) -> void:
+	for i in 11:
+		var a := i * 2.4 + n
+		var q := p + Vector2(cos(a) * 8.5 * sqrt(i), sin(a) * 4.2 * sqrt(i))
+		var s := 4.2 + 1.8 * sin(i * 2.7 + n)
+		DrawKit.oval(c, q + Vector2(0, 1.2), s + 1.4, s * 0.8 + 1.2, Color(0.10, 0.20, 0.13, 0.55))
+		DrawKit.oval(c, q, s, s * 0.8, Color("8fae4c") if i % 3 else Color("b2c465"))
 
 
 func key(run) -> int:

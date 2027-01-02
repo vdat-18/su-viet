@@ -43,3 +43,16 @@ static func word(p: Vector2, text: String, sub := "", bar := -1.0, up := 6.0, co
 ## For key(): the sheet of the marks is painted again only when this number changes. Use it while a ring beats.
 static func beat(times_a_second := 15) -> int:
 	return 0 if Access.reduce_motion() else Time.get_ticks_msec() * times_a_second / 1000
+
+
+## For marks() of a battle on wide water: a shoal seen through it, paler (or a bed of weed, darker) in two steps. Nothing
+## but a colour: it has no edge one could take for land. `seed` bends its outline.
+static func shoal(c: CanvasItem, p: Vector2, rx: float, ry: float, tone: Color, seed := 0.0) -> void:
+	for k in 2:
+		var pts := PackedVector2Array()
+		var s := 1.0 - 0.38 * k
+		for i in 26:       # from the left over the top to the right, and back below
+			var a := PI + PI * i / 12.0 if i < 13 else PI * (i - 13) / 12.0
+			var w := s * (1.0 + 0.13 * sin(a * 3.0 + seed) + 0.08 * sin(a * 5.0 - seed * 1.7))
+			pts.append(p + Vector2(cos(a) * rx * w + 0.05 * rx * k, sin(a) * ry * w))
+		DrawKit.strip(c, pts, tone)

@@ -106,6 +106,8 @@ func key(run) -> int:
 func words(run) -> Array:
 	return [Kit.word(run.rule._ring(), run.rule._s("rg_lookout"), "✓" if run.rule.sprung else "", run.rule.meter, 9.0)]
 ```
+Sông biển rộng mà trống: trong `marks`, vẽ trước mọi vòng báo, `Kit.shoal(c, chỗ, rx, ry, màu mờ, số)` là bãi ngầm nhìn qua nước; phao lưới (ep22), bèo (ep20) cũng vẽ phẳng như vậy, vì vật đứng giữa vùng đi được trông như vật cản.
+
 Vòng dưới đất luôn đúng bằng bán kính của luật (lấy hằng của luật, không chép số). Không chỉ dựa vào màu: cờ kèm dấu ✓ hoặc thanh.
 
 ### Mặt đất, nước, thời tiết của một cảnh
