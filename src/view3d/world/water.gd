@@ -4,6 +4,7 @@ extends MeshInstance3D
 ##   race = how hard the tide runs (-1 out to sea in the east .. 1 up the river);  wet = height to which things are wet.
 ## One mesh, one draw call: the surface, and a skin on the banks for the wet mud (shaders/water.gdshader).
 
+const Paint := preload("res://src/view3d/paint.gd")
 const SHADER := preload("res://src/view3d/shaders/water.gdshader")
 const Access := preload("res://src/core/access.gd")
 const RANGE := 4.0        # metres between tide 0 and tide 1 (the slope of the banks in world/land.gd fits this)
@@ -37,6 +38,7 @@ func setup(run, land) -> void:
 		return           # dry; a rule may still flood it (_flood)
 	mat = ShaderMaterial.new()
 	mat.shader = SHADER
+	mat.set_shader_parameter("brush", Paint.sheet())
 	mesh = _two_sheets(land._sheet(func(p: Vector2) -> Vector3: return Vector3(p.x * 0.1, 0.0, p.y * 0.1), func(p: Vector2) -> float: return land.height(p)))
 	material_override = mat
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -64,6 +66,7 @@ func _colour(w: Dictionary) -> void:
 func _make_flood() -> void:
 	mat = ShaderMaterial.new()
 	mat.shader = SHADER
+	mat.set_shader_parameter("brush", Paint.sheet())
 	_colour(_land.scene.get("water", {}))
 	mat.set_shader_parameter("flood", 1.0)
 	mesh = _two_sheets(_land._sheet(func(p: Vector2) -> Vector3: return Vector3(p.x * 0.1, 0.0, p.y * 0.1), func(_p: Vector2) -> float: return -0.4), false)
@@ -92,6 +95,7 @@ static func _two_sheets(one: ArrayMesh, banks := true) -> ArrayMesh:
 	skin.append_array(t)   # the skin first: the water is painted over it
 	a[Mesh.ARRAY_VERTEX] = v
 	a[Mesh.ARRAY_TEX_UV2] = u
+	a[Mesh.ARRAY_TEX_UV] = null    # the slope of a field (world/land.gd): water has none
 	a[Mesh.ARRAY_INDEX] = skin
 	var m := ArrayMesh.new()
 	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)

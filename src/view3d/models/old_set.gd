@@ -16,7 +16,7 @@ const Nature := preload("res://src/view3d/nature_kit.gd")
 const SIZE := Vector3(25.0, 8.0, 25.0)
 const SIZES := [Vector3(3.4, 2.4, 3.4), Vector3(3.6, 0.6, 3.6), Vector3(25, 0.5, 25), Vector3(5.4, 4.6, 3.6), Vector3(9, 6.4, 6.4), Vector3(1.2, 2.4, 1.2),
 	Vector3(6, 1.2, 5), Vector3(7, 5, 6), Vector3(3.6, 3.6, 3.6), Vector3(3.2, 1.6, 3.2), Vector3(5, 10, 5), Vector3(10, 4.4, 5), Vector3(5, 1.6, 3), Vector3(10, 8.4, 8), Vector3(8.5, 11, 8)]
-const TRIS := 800
+const TRIS := 1500
 const VARIANTS := 15
 const WOOD := Color("7a5230")
 const DARK := Color("4a3120")
@@ -354,10 +354,22 @@ static func _silk_cotton(k: MeshKit) -> void:
 			for j in 3:
 				n += 1
 				var at := out * far * (0.5 + 0.27 * j) + Vector3(0.45 * sin(n * 2.1), y + 0.45 + 0.3 * j, 0.45 * cos(n * 2.1))
-				k.tone = Color("e2452c") if n % 3 else Color("f26a3c")
-				k.cone(0.66 - 0.06 * tier, 0.72, at, 5)
+				k.tone = Color("d8402c") if n % 3 else Color("f0683e")
+				_bloom(k, at, 0.78 - 0.08 * tier + 0.12 * sin(n * 1.7))
 	k.tone = Color("e2452c")
-	k.cone(0.7, 0.8, Vector3(0.1, 10.2, 0), 5)
+	_bloom(k, Vector3(0.1, 10.5, 0), 0.72)
 	for i in 5:   # some have fallen
 		var a := i * 2.4
 		k.cone(0.34, 0.16, Vector3(cos(a), 0, sin(a)) * (1.7 + 0.3 * i), 5)
+
+
+## A bunch of red cups seen from afar: one round cloud, dabbed like leaves (MeshKit.M_LEAF).
+static func _bloom(k: MeshKit, at: Vector3, r: float) -> void:
+	var was := [k.made, k.soft, k.line]
+	k.made = MeshKit.M_LEAF
+	k.soft = 1.0
+	k.line = 0.0
+	k.ball(r, at, 6, 3, 0.72)
+	k.made = was[0]
+	k.soft = was[1]
+	k.line = was[2]

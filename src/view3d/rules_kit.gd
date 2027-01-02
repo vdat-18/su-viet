@@ -6,7 +6,7 @@ const DrawKit := preload("res://src/game/draw_kit.gd")
 const Pal := preload("res://src/core/palette.gd")
 const Access := preload("res://src/core/access.gd")
 const BRIGHT := Color("ffd24d")   # UI.GOLD beside the ink stroke, on grass or water, reads as brown
-const WON := Color("3fd68a")      # the same for UI.JADE: how far it has got
+const WON := Color("5fcf9a")      # the same for UI.JADE: how far it has got
 
 
 ## For marks(): a soft ring of `r` battle pixels; `frac` 0..1 fills the arc round it (< 0 = none); `beat` = asks to be entered.
@@ -16,12 +16,15 @@ static func ring(c: CanvasItem, p: Vector2, r: float, frac := -1.0, col := UI.GO
 		col = Color(BRIGHT, col.a)
 	elif Color(col, 1.0) == UI.JADE:
 		col = Color(WON, col.a)
-	DrawKit.disc(c, p, r, Color(col, 0.12 * col.a))
-	DrawKit.circle_line(c, p, r, Color(UI.INK, 0.4 * col.a), 8.0, 40)
-	DrawKit.circle_line(c, p, r, Color(col, (0.7 + 0.3 * t) * col.a), 5.5, 40)
+	DrawKit.disc(c, p, r, Color(col, 0.07 * col.a))
+	DrawKit.circle_line(c, p, r, Color(UI.INK, 0.42 * col.a), 7.0, 40)
+	DrawKit.circle_line(c, p, r, Color(col.lerp(Color("fff3cf"), 0.45), (0.80 + 0.20 * t) * col.a), 4.0, 40)
+	for i in 24:   # the rays of the bronze drum, cut small along the inside: a place to go to, not an alarm
+		var way := Vector2.from_angle(TAU * i / 24.0)
+		c.draw_line(p + way * (r - 5.0), p + way * (r - (15.0 if i % 2 == 0 else 10.0)), Color(col.lerp(Color("fff3cf"), 0.45), 0.70 * col.a), 2.6)
 	if frac > 0.0:
-		DrawKit.arc(c, p, r - 9.0, -PI * 0.5, -PI * 0.5 + TAU, 40, Color(UI.INK, 0.35), 10.0)
-		DrawKit.arc(c, p, r - 9.0, -PI * 0.5, -PI * 0.5 + TAU * minf(frac, 1.0), 40, WON, 8.0)
+		DrawKit.arc(c, p, r - 9.0, -PI * 0.5, -PI * 0.5 + TAU, 40, Color(UI.INK, 0.28), 8.0)
+		DrawKit.arc(c, p, r - 9.0, -PI * 0.5, -PI * 0.5 + TAU * minf(frac, 1.0), 40, WON, 6.0)
 
 
 ## For step(): `mine` 0 = theirs .. 1 = ours: brown, gold while it is being won, then our red. Not by colour alone: add a

@@ -9,6 +9,7 @@ const Coords := preload("res://src/view3d/coords.gd")
 const Batch := preload("res://src/view3d/batch.gd")
 const Models := preload("res://src/view3d/models.gd")
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
+const Paint := preload("res://src/view3d/paint.gd")
 const SHADER := preload("res://src/view3d/shaders/land.gdshader")
 const OUT := 620.0        # battle pixels painted past the edges of the map
 const SLOPE := 0.08       # metres a bank rises per pixel
@@ -43,11 +44,12 @@ func setup(run) -> void:
 	size = Vector2(run.WW, run.WH)
 	mat = ShaderMaterial.new()
 	mat.shader = SHADER
+	mat.set_shader_parameter("brush", Paint.sheet())
 	mat.set_shader_parameter("east", size.x * Coords.M + (20.0 if sea > 0.0 else 400.0))
 	if not home:
 		for key: String in ["grass", "grass2", "earth", "mist", "mud"]:
 			if scene.get("ground", {}).has(key):
-				mat.set_shader_parameter(key, Color(str(scene["ground"][key])))
+				mat.set_shader_parameter(key, Paint.mixed(key, Color(str(scene["ground"][key]))))
 	if flat:
 		mat.set_shader_parameter("turf", -1.0)
 	mesh = _sheet(func(p: Vector2) -> Vector3: return Coords.to3(p, height(p)), Callable())

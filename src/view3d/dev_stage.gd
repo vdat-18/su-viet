@@ -15,6 +15,8 @@ extends Node
 ##   spot:83:60 the hero held at 83 % of the width and 60 % of the height of the map; the battle goes on
 ##   pose:42:50 the hero at that spot, seven enemies in a fixed ring round him who stand still: the same picture every time,
 ##              to compare two looks of the same battle (one draws back to strike, two are wounded)
+##   hold:20    the battle with the bot from a fixed seed, standing still after that many seconds: the same picture before and
+##              after a change of the look (with SHOT3D_STEP=1 before tools/shot3d.sh, which makes every frame equally long)
 ##   plain      nothing but the battle, and no card about lighter effects over the picture
 ##   boss:5     the same until five seconds after the commander has come; he cannot be beaten for half a minute
 ##              (boss:5:83:60 holds the hero at that spot from then on, as "spot" does)
@@ -31,6 +33,8 @@ func setup(r) -> void:
 	run = r
 	var s := str(run.args["stage"])
 	(Save.d["seen"] as Array).append("fps_hint_seen")   # several hidden Chromes at once are slow: no card over the picture
+	if s.begins_with("hold"):
+		seed(7)
 	if s.ends_with(":low"):
 		Save.d["low_fx"] = true
 	_what = s.get_slice(":", 0)
@@ -110,6 +114,9 @@ func _process(delta: float) -> void:
 				e.speed = 0.0
 				e.heading = (_here() - e.position).angle()
 				e.hp = e.max_hp * (0.55 if k % 3 == 1 else 1.0)
+		"hold":
+			if run.time_total >= _n:
+				run.process_mode = Node.PROCESS_MODE_DISABLED
 		"spot":
 			run.player.position = Vector2(run.WW * _n, run.WH * int(str(run.args["stage"]).get_slice(":", 2))) * 0.01
 		"vista":
@@ -149,7 +156,9 @@ func _exit_tree() -> void:
 
 
 func _begin() -> void:
-	if _what in ["warp", "boss", "plain", "spot"]:
+	if _what == "hold":
+		seed(7)
+	if _what in ["warp", "boss", "plain", "spot", "hold"]:
 		return
 	run.wave_queue.clear()
 	if _what in ["ebb", "low", "marks", "tide", "fall"]:

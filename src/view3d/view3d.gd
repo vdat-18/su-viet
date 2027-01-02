@@ -21,6 +21,8 @@ const Access := preload("res://src/core/access.gd")
 const Scenes := preload("res://src/view3d/scenes.gd")
 const Extras := preload("res://src/view3d/extras.gd")
 const Field := preload("res://src/view3d/world/field.gd")
+const Light := preload("res://src/view3d/world/light.gd")
+const Chart := preload("res://src/view3d/chart.gd")
 const Life := preload("res://src/view3d/world/life.gd")
 const Stake := preload("res://src/view3d/models/stake.gd")
 
@@ -40,14 +42,12 @@ const SEE_THROUGH := 2.0    # added to the flash of toon.gdshader: this hull ope
 const SINK := 2.2           # seconds a beaten ship takes to go down
 const SIGHT := 3.2e6        # most 3D pixels drawn (edges are drawn twice as fine on top): beyond it the picture is scaled up
 const SIGHT_LOW := 0.9e6
-const PIECE_TRIS := 5000    # triangles of one kind of scenery drawn in one piece ...
-const PIECE_SIDE := 36.0    # ... and metres from which such a piece is cut in two
+const PIECE_TRIS := 9000    # triangles of one kind of scenery drawn in one piece ...
+const PIECE_SIDE := 48.0    # ... and metres from which such a piece is cut in two
 const SHADOW_WATER := Color(0.04, 0.10, 0.18, 0.62)
 const SHADOW_LAND := Color(0.09, 0.11, 0.18, 0.55)
-const LEAN := Field.LEAN           # of a shadow for each metre of height
-const LEAN_YAW := 1.7935            # atan2(LEAN.x, LEAN.y)
-const CAST := Field.SHADE
-const HIS := Color("ffc93c")       # the ring under the hero, on an ink one: reads on sand, grass and water alike
+const CAST := Color(0.07, 0.11, 0.20, 0.50)   # ... of a person: laid on the ground away from the sun
+const HIS := Color("ffe488")       # shown as #ffc93c (flat.gdshader darkens what it is given): the ring under the hero, on an ink one: reads on sand, grass and water alike
 const FOE := Color("c4281a")       # ... and under those against him
 const HEADS := {"light": 4.4, "archer": 4.4, "heavy": 6.6, "boss": 9.0, "player": 4.8}   # metres to the health bar
 
@@ -106,6 +106,8 @@ var fx: Fx3D
 var batches := {}              # "model/variant" -> Batch
 var scene := {}                # src/data/view3d/<episode>.json (scenes.gd)
 var extras: Extras             # flags, people to rescue, words, the rule's own things
+var _chart: Chart              # the painted ground of the small map
+var light: Light               # the sun, and the shadows of what stands still
 var life := Life.new()          # birds, butterflies, smoke, leaves at the corners
 var field: Field               # rocks, walls, woods, roads of the rules
 var water_level := NAN         # a rule connector may set it (a flood)
@@ -131,6 +133,7 @@ var _ally := Color.WHITE
 var _bar_foe := Color.WHITE
 var _bar_ally := Color.WHITE
 var _shadow := Color.WHITE
+var _lean_yaw := 0.0
 var pace := Pace.new()         # eases the picture on a slow machine
 var _paced := false
 var _frame_at := 0             # microseconds
@@ -153,8 +156,8 @@ var _north := 0.0              # scene.view.north: metres the picture looks fart
 
 
 func _exit_tree() -> void:
-	if is_instance_valid(run) and is_instance_valid(run.hud_map):
-		run.hud_map.self_modulate = Color.WHITE
+	if is_instance_valid(_chart):
+		_chart.queue_free()
 	if run != null and run.hitfx != null:
 		run.hitfx.sink = null
 		run.hitfx.place = Callable()
@@ -213,7 +216,10 @@ func setup(r) -> void:
 		_batch(key)
 		await run._breath()
 	await _plant(still)
-	add_child(field.shadows(still))
+	light = Light.new()
+	add_child(light)
+	light.setup(self)
+	_lean_yaw = atan2(light.lean.x, light.lean.y)
 	life.setup(still)
 	ground = Ground.new()
 	add_child(ground)
@@ -234,8 +240,9 @@ func setup(r) -> void:
 	_look(100.0)
 	await _rehearse()
 	_ready_all = true
-	if is_instance_valid(run.hud_map):   # the small map is paper in the shade, not a white card
-		run.hud_map.self_modulate = Color(0.90, 0.85, 0.74)
+	if is_instance_valid(run.hud_map):
+		_chart = Chart.new()
+		_chart.setup(run, land_)
 
 
 ## Every model file the scene names is compiled behind the cover, a few a frame: all at once would hold the picture still.
@@ -300,7 +307,7 @@ func _plant(list: Array) -> void:
 		var all: Array = kinds[key]
 		var m := Models.mesh(all[0][0], all[0][1])
 		var tris := int(m.surface_get_array_index_len(0) / 3.0)
-		for part: Array in _pieces(all, tris if key.get_slice("/", 0) != "meadow" else maxi(1, tris / 16)):   # grass is cheap: few pieces
+		for part: Array in _pieces(all, tris if key.get_slice("/", 0) != "meadow" else 1):   # grass is cheap: one piece
 			var b := Batch.new(m, part.size())
 			for late: bool in [false, true]:
 				for it: Array in part:
@@ -309,6 +316,8 @@ func _plant(list: Array) -> void:
 				if not late:
 					b.least = b.count
 			b.settle()
+			if Light.casts(key) and all[0][4] < 0.3:
+				b.layers = 1 | Light.STILL
 			add_child(b)
 			still.append(b)
 		await run._breath()
@@ -332,7 +341,7 @@ static func _pieces(all: Array, tris: int) -> Array:
 
 func _root(b: Batch, it: Array) -> void:
 	var at: Vector3 = it[2].origin
-	b.add(it[2], it[3], Color(0, it[6] if it.size() > 6 else 0.0, it[4], fposmod(at.x * 0.13 + at.z * 0.07, 1.0)))
+	b.add(it[2], it[3], Color(0, minf(it[6] if it.size() > 6 else 0.0, -0.25), it[4], fposmod(at.x * 0.13 + at.z * 0.07, 1.0)))
 
 
 ## One more copy of "model/variant" in this frame, at a battle position: for extras.gd and src/view3d/rules/*.gd. `turn` 0 =
@@ -652,6 +661,7 @@ func _process(delta: float) -> void:
 	_draw_drops()
 	extras.step(live)
 	life.step(self, run, live, _calm, low)
+	light.step(self, live, _calm)
 	fx.step(live, eye.basis)
 	fx.flats.flush()
 	fx.bars.flush()
@@ -871,13 +881,13 @@ func _on_foot(u: Unit, a: Actor, custom: Color, tone: Color, hero: bool, pace: f
 	py += 0.10 if run.land else 0.03   # over the roads and brooks of world/field.gd
 	if run.land and as_ == "person":   # a long one, away from the low sun, with the dark spot under his feet
 		var tall := a.top * 0.64
-		flats.lay(px + LEAN.x * tall * 0.78, py, pz + LEAN.y * tall * 0.78, a.size * 0.62, tall * 1.087, LEAN_YAW, CAST, 7.0, 0.0)
+		flats.lay(px + light.lean.x * tall * 0.78, py, pz + light.lean.y * tall * 0.78, a.size * 0.62, tall * light.lean.length(), _lean_yaw, CAST, 7.0, 0.0)
 	else:
 		flats.lay(px, py, pz, a.wide, a.long, yaw, _shadow, 0.0, 0.0)
 	var r := u.radius * Coords.M + 0.5
 	if hero:            # the rings of the rules, in the colours of the sides
-		flats.lay(px, py, pz, r + 0.75, r + 0.75, 0.0, Color(UI.INK, 0.6), 1.0, 0.7)
-		flats.lay(px, py, pz, r + 0.5, r + 0.5, 0.0, HIS, 1.0, 0.79)
+		flats.lay(px, py, pz, r + 0.75, r + 0.75, 0.0, Color(UI.INK, 0.5), 1.0, 0.75)
+		flats.lay(px, py, pz, r + 0.5, r + 0.5, 0.0, HIS, 1.0, 0.82)
 		if u == run.player:
 			_dust(u)
 	elif u.team == 0 and u != run.target:
@@ -918,14 +928,14 @@ func _boat(u: Unit, a: Actor, custom: Color, tone: Color, hero: bool, pace: floa
 		turned = turned.scaled(Vector3.ONE * a.size)
 	var x := Transform3D(turned, Vector3(u.position.x * Coords.M, y, u.position.y * Coords.M))
 	a.body.add(x, tone, custom)
-	_flat(u.position + Vector2(8.0 + a.wide * 3.0, 3.0), a.wide * 1.25, a.long * 1.05, a.yaw, SHADOW_WATER, 0.0, 0.0)
+	_flat(u.position + light.lean * (4.0 + a.wide * 3.0), a.wide * 1.25, a.long * 1.05, a.yaw, SHADOW_WATER, 0.0, 0.0)
 	if hero:
 		var who := Scenes.key(a.spec, run.weapon)
 		var b := x * a.at
 		var face := Coords.yaw(u.heading)
 		_batch(who).add(Transform3D(Basis(Vector3.UP, face).scaled(Vector3.ONE * HERO_SIZE), b), tone, Color(custom.r, custom.g if int(custom.g) != ROW else 0.0, custom.b, custom.a))
 		_flat(u.position, u.radius * Coords.M + 1.45, u.radius * Coords.M + 1.45, 0.0, Color(UI.INK, 0.5), 1.0, 0.82)
-		_flat(u.position, u.radius * Coords.M + 1.2, u.radius * Coords.M + 1.2, 0.0, HIS, 1.0, 0.87)   # his own ring: found at a glance
+		_flat(u.position, u.radius * Coords.M + 1.2, u.radius * Coords.M + 1.2, 0.0, HIS, 1.0, 0.89)   # his own ring: found at a glance
 		var dash: bool = run.dash_t > 0.0
 		if u != run.player:
 			dash = false

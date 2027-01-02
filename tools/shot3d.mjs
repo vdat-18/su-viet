@@ -1,4 +1,5 @@
 // Hidden Chrome for tools/shot3d.sh:  node tools/shot3d.mjs URL OUTPREFIX WxH "steps"   (a height under 500 = a phone with touch)
+// SHOT3D_STEP=1 in the environment: frames of equal length (see --stage=hold:N in src/view3d/dev_stage.gd).
 // Steps, separated by spaces:
 //   l            wait until the game is on the screen          w2000        wait 2000 ms
 //   s:name       screenshot OUTPREFIX_name.png                 f:5000       frame rate, script time, draw calls over 5000 ms
@@ -46,6 +47,9 @@ P.shaderSource=function(s,x){src.set(s,x);return ss.call(this,s,x)};P.attachShad
 P.compileShader=function(s){const a=performance.now();cs.call(this,s);c0+=performance.now()-a};P.getShaderParameter=function(...a){const t=performance.now();const v=gs.apply(this,a);c0+=performance.now()-t;return v};
 P.getProgramParameter=function(p,k){const a=performance.now();const v=gp.call(this,p,k);if(k===35714){const x=prog.get(p)||'';const nm=(x.match(/m_(ink_px|deep|turf|canvas|flow)\\b/)||[])[1]||(/INSTANCE_CUSTOM|instance_custom/.test(x)?'flat?':(x.match(/#define (MODE_\\w+|USE_\\w+)/)||[])[1]||'other');
 window.__pg.push([Math.round(a),Math.round(performance.now()-a+c0),nm,x.length,(x.match(/#define \\w+/g)||[]).slice(0,14).map(q=>q.slice(8)).join(' ')]);c0=0}return v}})()` });
+	// SHOT3D_STEP=1: every frame counts as 1/60 s, however long it took, so that --stage=hold:N shows the same moment each time
+	if (process.env.SHOT3D_STEP) await send('Page.addScriptToEvaluateOnNewDocument', { source: `(()=>{let t=1000,n=0;const r=window.requestAnimationFrame.bind(window);performance.now=()=>(++n>5000?t+=1:0,t);Date.now=()=>1.8e12+t;
+window.requestAnimationFrame=f=>r(()=>f(t));(function k(){r(()=>{t+=1000/60;n=0;k()})})()})()` });
 	await send('Page.navigate', { url: URL_ });
 	for (const t of STEPS.split(' ').filter(Boolean)) {
 		const v = t.slice(1), a = v.replace(/^:/, '');

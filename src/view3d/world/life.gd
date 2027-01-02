@@ -45,7 +45,7 @@ func step(v, run, delta: float, calm: bool, low: bool) -> void:
 			v.put("egret/0", Coords.to2(p), -PI * 0.5 + 0.28, 1.15, Color.WHITE, Color(0, 0, 0, i * 0.21), p.y)
 			v.fx.flats.lay(p.x + 15.0, v.level + 0.1, p.z - 3.5, 1.5, 0.5, 0.0, Color(0.09, 0.13, 0.24, 0.26), 0.0, 0.0)
 	if run.land:
-		for i in 7:   # each in its own square of the field, wherever we look
+		for i in 5:   # each in its own square of the field, wherever we look
 			var cell := Vector2(floorf(v.focus.x / 46.0 + i * 0.37) - i * 0.37 + 0.5, floorf(v.focus.z / 34.0 + i * 0.61) - i * 0.61 + 0.5) * Vector2(46.0, 34.0)
 			var a := _t * 0.5 + i * 2.1
 			var p := cell + Vector2(sin(a) * 9.0 + sin(a * 2.7) * 2.0 + 13.0 * sin(i * 3.1), cos(a * 0.8) * 7.0 + 8.0 * cos(i * 1.9))
@@ -68,9 +68,9 @@ func step(v, run, delta: float, calm: bool, low: bool) -> void:
 
 
 func _leaves(v, run, delta: float, low: bool) -> void:
-	if low or run.hud_touchy or not run.land or not run.hud.visible:
+	if low or run.hud_touchy or not run.land or run.fog or not run.hud.visible:   # in a fog they would be white
 		return
-	if _frame % 6 == 0:
+	if _frame % 12 == 0:
 		_in = [false, false]
 		for side: Array in [run.enemies, run.army.allies if run.army != null else [], [run.player]]:
 			for u in side:

@@ -389,9 +389,10 @@ class Minimap extends Control:
 			return
 		var ally: Color = Pal.pick("ally", UI.JADE)
 		var foe: Color = Pal.pick("bad", UI.RED)
-		if frame != null:
-			draw_style_box(frame, Rect2(Vector2.ZERO, sz).grow(RIM))
-		HudSkin.fill_rect(self, Rect2(Vector2.ZERO, sz), Color(UI.PAPER, 0.92))
+		if run.view3d == null:   # in 3D a painted map of the land lies under this one (src/view3d/chart.gd)
+			if frame != null:
+				draw_style_box(frame, Rect2(Vector2.ZERO, sz).grow(RIM))
+			HudSkin.fill_rect(self, Rect2(Vector2.ZERO, sz), Color(UI.PAPER, 0.92))
 		HudSkin.frame_rect(self, Rect2(Vector2.ZERO, sz), UI.INK, 2.0)
 		if run.cam:
 			HudSkin.frame_rect(self, _view(k), UI.INK, 2.0)

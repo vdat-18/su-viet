@@ -10,9 +10,8 @@ extends MeshInstance3D
 const Coords := preload("res://src/view3d/coords.gd")
 const Models := preload("res://src/view3d/models.gd")
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
+const Paint := preload("res://src/view3d/paint.gd")
 const Air := preload("res://src/view3d/world/air.gd")
-const Batch := preload("res://src/view3d/batch.gd")
-const Fx3D := preload("res://src/view3d/fx3d.gd")
 const M := Coords.M
 enum { GROUND, ROAD, STREAM, MARSH, TRENCH, SANDBANK, WOOD, REEDS, TRODDEN }   # land.gdshader, UV2.x
 const ORDER := {"river": STREAM, "sandbar": SANDBANK, "marsh": MARSH, "forest": WOOD, "reeds": REEDS, "grass": REEDS, "stakes": TRODDEN, "road": ROAD, "trench": TRENCH}
@@ -87,12 +86,12 @@ func _colour(m: ShaderMaterial) -> void:
 		var given := {"grass": base.lerp(Color("a9b05c"), 0.5), "grass2": green.lerp(Color("84964a"), 0.35),
 			"earth": pal.get("dirt", Color("b08a5a")), "road": pal.get("road", Color("dcc68e")), "stream": pal.get("water", Color("4f8f9a")), "mist": Color("e6d8b0")}
 		for key: String in given:
-			m.set_shader_parameter(key, given[key])
+			m.set_shader_parameter(key, Paint.mixed(key, given[key]))
 		m.set_shader_parameter("mud", Color("7d6844"))
 		m.set_shader_parameter("haze", 1.0)
 	for key: String in ["grass", "grass2", "earth", "road", "mist", "mud"]:
 		if g.has(key):
-			m.set_shader_parameter(key, Color(str(g[key])))
+			m.set_shader_parameter(key, Paint.mixed(key, Color(str(g[key]))))
 	var w: Dictionary = scene.get("water", {})
 	if w.has("tone"):
 		m.set_shader_parameter("stream", Color(str(w["tone"])))
@@ -606,14 +605,9 @@ func _dress() -> void:
 			float(q.get("haze", 0.0)), bool(q.get("extra", false)), THIN if q.get("thin", Rect2(Vector2.ZERO, size).has_point(p)) else 0.0, float(q.get("y", 0.0)))
 
 
-# ---------------------------------------------------------------- small growth and long shadows
+# ---------------------------------------------------------------- small growth
 
 const STEP := 31.0        # battle pixels between two places where something may grow
-const LEAN := Vector2(1.06, -0.24)   # of a shadow, metres for each metre of height: uniform sun of toon.gdshader
-const SHADE := Color(0.09, 0.13, 0.24, 0.46)
-const CROWNS := {"tree": 0.34, "tree_light": 0.30, "palm_light": 0.55, "peach": 0.35, "old_set": 0.30}   # where the leaves begin
-const BARE := ["reeds", "meadow", "field", "hill", "headland", "sky", "harvest", "survey", "crater", "trench"]   # no shadow of their own
-
 ## Grass, flowers, ferns, pebbles: rows like props(), in drifts, thick along the edges of roads, woods and the map, thin where
 ## the fight is. Only looks; nothing on roads, water, yards and plots.
 func meadow(stands: Array) -> Array:
@@ -646,7 +640,7 @@ func meadow(stands: Array) -> Array:
 		var r := float(s["r"]) + 4.0
 		for i in 6:
 			var a := rng.randf() * TAU
-			_sprout(rng, s["a"] + Vector2.from_angle(a) * r * rng.randf_range(0.95, 1.25), [0, 3, 0, 4, 1, 0][i], i > 2)
+			_sprout(rng, s["a"] + Vector2.from_angle(a) * r * rng.randf_range(0.95, 1.25), [0, 3, 0, 3, 1, 0][i], i > 2)
 	var y := -150.0
 	while y < size.y + 90.0:
 		var x := -190.0
@@ -687,7 +681,7 @@ func meadow(stands: Array) -> Array:
 					free = false
 			if free:
 				var flowers := drift > 0.86
-				_sprout(rng, p, [0, 0, 0, 1 if flowers else 0, 1 if flowers else 0, 3, 0, 4 if pick % 3 == 0 else 0][pick % 8], pick % 5 > 1)
+				_sprout(rng, p, [0, 0, 0, 1 if flowers else 0, 1 if flowers else 0, 3, 0, 0][pick % 8], pick % 5 > 1)
 		y += STEP * 0.9
 	return _out
 
@@ -697,41 +691,6 @@ func _sprout(rng: RandomNumberGenerator, p: Vector2, what: int, extra: bool) -> 
 	var g: Color = ground_mat.get_shader_parameter("grass") if ground_mat != null and ground_mat.get_shader_parameter("grass") != null else Color("93b652")
 	var own := Color(g.r / 0.58, g.g / 0.71, g.b / 0.32).lerp(Color.WHITE, 0.35) if what in [0, 3, 4] else Color.WHITE   # the green of this battle's ground
 	_put(["meadow", what], p, Vector3(s, s * rng.randf_range(0.85, 1.2), s), rng.randf() * TAU, own * rng.randf_range(0.9, 1.08), 0.0, extra)
-
-
-## One quad on the ground for the shadow of each thing that stands: one draw call, never touched again (flat.gdshader 8, 9).
-func shadows(rows: Array) -> Batch:
-	var b := Batch.new(Fx3D.quad_mesh(), 64)
-	if flat:
-		var yaw := atan2(LEAN.x, LEAN.y)
-		for q: Array in rows:
-			var id := str(q[0])
-			if id in BARE or float(q[4]) > 0.16:
-				continue
-			var x: Transform3D = q[2]
-			var box: AABB = Models.mesh(id, q[1]).get_aabb()
-			var s := x.basis.get_scale()
-			var high := minf(box.end.y * s.y, 12.0)
-			if high < 0.5:
-				continue
-			var at := x.origin
-			if id == "wall":   # pieces that close up: each lies beside its own piece
-				var level: bool = box.size.x >= box.size.z
-				var along := Vector2(x.basis.x.x, x.basis.x.z).normalized() if level else Vector2(x.basis.z.x, x.basis.z.z).normalized()
-				var side := Vector2(-along.y, along.x)
-				var off := side * LEAN.dot(side) * high * 0.5
-				b.lay(at.x + off.x, at.y + 0.10, at.z + off.y, off.length() + 0.5, (box.size.x * s.x if level else box.size.z * s.z) * 0.5, atan2(along.x, along.y), SHADE, 9.0, 0.0)
-				continue
-			var crown: float = CROWNS.get(id, 0.0)
-			var long := high * LEAN.length()
-			var wide := minf(box.size.x * s.x, box.size.z * s.z) * 0.5
-			var from := -wide * 0.55 if crown == 0.0 else 0.0
-			var half := (long + wide * 0.5 - from) * 0.5
-			var mid := LEAN.normalized() * (from + half)
-			b.lay(at.x + mid.x, at.y + 0.10, at.z + mid.y, wide * (1.0 if crown > 0.0 else 1.08), half, yaw, Color(SHADE, SHADE.a * (0.62 if id == "tree_light" else 1.0)), 8.0, crown)
-	b.settle()
-	b.multimesh.visible_instance_count = b.count
-	return b
 
 
 # ---------------------------------------------------------------- frame

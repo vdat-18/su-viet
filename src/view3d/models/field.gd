@@ -2,13 +2,14 @@ extends RefCounted
 ## A plot of wet rice, 10 x 7 m, low banks round it: 0 left waste (weeds, old stubble), 1 dry and cracked, 2 green in water,
 ## 3 ripe, the ears hanging. Flat ground as in the delta, no terraces. One walks through it: nothing is higher than 1.3 m.
 ## The rows run along Z; plots laid side by side share the look of their banks. Metres of the scene.
+const Nature := preload("res://src/view3d/nature_kit.gd")
 const MeshKit := preload("res://src/view3d/mesh_kit.gd")
 const Hazard := preload("res://src/view3d/hazard_kit.gd")
 const SIZE := Vector3(10, 1.4, 7)
-const TRIS := 200
+const TRIS := 560
 const VARIANTS := 4
 const BANK := Color("a9824f")
-const FLOOR := [Color("8c7a4e"), Color("c0a466"), Color("86b3a6"), Color("b9a05a")]
+const FLOOR := [Color("8c7a4e"), Color("c0a466"), Color("7fae9f"), Color("b9a05a")]
 
 
 static func build(k: MeshKit, variant := 0) -> void:
@@ -49,16 +50,13 @@ static func build(k: MeshKit, variant := 0) -> void:
 	k.line = 1.0
 
 
-## A clump: narrow at the foot, three points spreading above, the middle sunk between them. Six triangles and no base (it stands in the mud).
-static func _tuft(k: MeshKit, h: Hazard, at: Vector3, w: float, high: float, tone: Color, turn: float) -> void:
-	var p := PackedVector3Array([at - Vector3(0, 0.05, 0)])
-	for i in 3:
-		var a := turn + TAU * i / 3.0
-		p.append(at + Vector3(cos(a) * w * 0.8, high * (0.95 + 0.14 * i), sin(a) * w * 0.8))
-	p.append(at + Vector3(0.03, high * 0.52, 0.02))
-	var t := PackedInt32Array([0, 1, 2, 0, 2, 3, 0, 3, 1, 4, 2, 1, 4, 3, 2, 4, 1, 3])
-	MeshKit._outward(p, t)
-	k.tone = tone
+## A clump of rice as it is planted: five blades out of one root that bow to all sides, pale at the tips (MeshKit.M_BLADE).
+static func _tuft(k: MeshKit, _h: Hazard, at: Vector3, w: float, high: float, tone: Color, turn: float) -> void:
 	k.made = MeshKit.M_BLADE
-	k.solid(p, t)
+	k.line = 0.0
+	for i in 5:
+		var a := turn + TAU * i / 5.0
+		var out := Vector3(cos(a), 0, sin(a))
+		k.tone = tone.lightened(0.10) if i % 2 == 0 else tone.darkened(0.08)
+		Nature.blade(k, at + out * 0.05 - Vector3(0, 0.05, 0), at + out * w * 0.95 + Vector3(0, high * (0.86 + 0.09 * (i % 3)), 0), 0.24, 0.16)
 	k.made = MeshKit.M_PLAIN
