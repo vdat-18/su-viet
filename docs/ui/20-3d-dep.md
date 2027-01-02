@@ -58,7 +58,9 @@ Người phải khác đất ít nhất một bậc. Nét mực giữ cho ngư�
 - Ba lớp loang mỏng, mép rách như cọ hết màu, thêm cụm cỏ khắc ba nhát của tranh Đông Hồ. Tất cả lấy từ `paint.gd`; đừng thêm một kiểu nhiễu khác.
 - Cỏ hoa thật (`meadow`) mọc thành **đám**, dày ở mép đường, mép rừng, chân đá; thưa ở chỗ đánh. Tắt: `"meadow": "none"` (sân gạch, bãi cát, phố).
 - Đường là chỗ sáng nhất của đất: dùng nó dẫn mắt tới nơi phải đến.
-- Ruộng: gốc mạ năm lá xòe trên nước lặng; `field/0..3` là bỏ hoang, khô nứt, mạ xanh, lúa chín.
+- Ruộng: `field/0..3` trong `props` là bỏ hoang, khô nứt, mạ xanh, lúa chín. Nền, nước, bờ ruộng do shader đất vẽ (`PADDY`, `field.gd` hàm `_plot`), nên bóng cây và mây đi qua tự nhiên; mô hình 4–7 chỉ là cây lúa. Đặt các ô cách nhau 10,3 x 7,3 m thì chúng chung một bờ. Luật nào tự dựng ruộng (`khoan_ruong`, `khai_hoang`) vẫn dùng mô hình 0–3 có nền riêng.
+- Suối: bờ phía bắc thấy cả vách đất, bờ phía nam chỉ thấy mép cỏ; bờ phía có nắng đổ bóng xuống nước. Đá và dương xỉ mọc theo bờ.
+- Nét cọ trên cỏ phải ngắn và đứt: nét dài ngang hình trông như màn hình bị sọc.
 
 ## Cây, đá, nhà
 - Dáng trước, chi tiết sau. Cây là vài tán **tròn** to nhỏ khác nhau, không phải một cục.
