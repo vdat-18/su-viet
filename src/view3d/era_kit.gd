@@ -394,7 +394,7 @@ static func wrap(k: MeshKit, tone: Color, lean := 0.0, ends := true, top := 2.03
 	k.tone = tone
 	var b := Basis(Vector3.BACK, lean)
 	var at := Vector3(0, 1.8, 0) - b * Vector3(0, 1.8, 0)
-	turned(k, PackedVector2Array([Vector2(0.335, 1.75), Vector2(0.35, 1.89), Vector2(0.14, top)]), 8, at, b)
+	turned(k, PackedVector2Array([Vector2(0.35, 1.74), Vector2(0.385, 1.9), Vector2(0.15, top + 0.03)]), 8, at, b)
 	if ends:
 		Figure.ribbon(k, PackedVector3Array([Vector3(0.1, 1.82, 0.3), Vector3(0.24, 1.72, 0.58), Vector3(0.3, 1.46, 0.72)]), 0.12, 0.22)
 		head(k)
