@@ -258,6 +258,10 @@ bash tools/shot3d.sh battle out/b "l w9000 s:a w4000 s:b f:5000"   # bot tự đ
 bash tools/shot3d.sh url    out/p "?3d=1" "l w12000 s:a" 844x390   # như người chơi, cỡ điện thoại
 bash tools/shot3d.sh base                                 # xuất lại từ đầu: khi đổi ảnh hoặc project.godot
 ```
+Xem bằng tiếng Anh: đặt `SHOT3D_LANG=en` trước lệnh. Lần đầu mở, game theo ngôn ngữ của trình duyệt, nên tham số `--lang` trong chuỗi địa chỉ không có tác dụng.
+
+Chữ nổi trong trận (`words` của bộ nối, tên sự kiện, thanh máu vật phải giữ) đi qua `extras.fit`: tự trượt khỏi nút bấm, bản đồ nhỏ, bảng máu chủ tướng và khỏi nhau, không ra ngoài hình. Trên điện thoại khung vẽ 1280x720 chỉ hiện bằng khoảng nửa cỡ, chữ dưới 26 là khó đọc. Dấu `✓` được vẽ bằng nét.
+
 Nhiều người làm song song: mỗi người một tiền tố ảnh riêng; cổng tự chọn; dùng chung bản xuất bằng `SHOT3D_BASE=<thư mục>`. Bước `l` chỉ báo trò chơi đã vẽ, chưa phải đã vào trận: chờ thêm `w9000` trở lên. Xuất đầy đủ có thể đụng vào `assets/*.import`; trả lại bằng `git checkout -- assets`.
 
 Cảnh dựng sẵn, thêm `,--stage=<tên>` vào chuỗi của `shot3d.sh url` (2D cũng chạy): `low` nước cạn có cọc, `tide:55` giữ nước ở mức đó, `fall` nước rút trong 20 giây (không có địch), `ebb` thuyền mắc cọc, `marks` mọi loại cảnh báo, `crowd:45` đông quân để đo. `land:30`, `gold:30` bờ sông không HUD (số âm = bờ nam), `vista:10` cảnh mở màn đứng yên; thêm `:low` sau cùng để xem hiệu ứng nhẹ. `--boss` vào thẳng đợt Lưu Hoằng Tháo.

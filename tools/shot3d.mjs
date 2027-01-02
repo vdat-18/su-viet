@@ -10,10 +10,12 @@
 import { spawn } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 const [, , URL_, OUT, SIZE, STEPS] = process.argv;
 const [w, h] = SIZE.split('x').map(Number), phone = h < 500;
+// the game follows the browser's language on a first visit: SHOT3D_LANG=en shows it in English
+const LANG = process.env.SHOT3D_LANG || 'vi';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const CHROME = process.env.CHROME || ['C:/Program Files/Google/Chrome/Application/chrome.exe', '/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find(p => fs.existsSync(p));
 const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'shot3d-'));
-const ch = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + prof, '--no-first-run', '--mute-audio', '--lang=vi', '--ignore-gpu-blocklist', `--window-size=${w},${h}`, 'about:blank'], { stdio: 'ignore' });
+const ch = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + prof, '--no-first-run', '--mute-audio', '--lang=' + LANG, '--ignore-gpu-blocklist', `--window-size=${w},${h}`, 'about:blank'], { stdio: 'ignore' });
 let port; for (let i = 0; i < 100 && !port; i++) { await sleep(150); try { port = fs.readFileSync(path.join(prof, 'DevToolsActivePort'), 'utf8').split('\n')[0]; } catch { } }
 const ws = new WebSocket((await (await fetch(`http://127.0.0.1:${port}/json/version`)).json()).webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
 let id = 0, session; const pend = new Map(), errs = [], prints = [];
