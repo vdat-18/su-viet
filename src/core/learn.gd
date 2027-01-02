@@ -93,10 +93,10 @@ static func start(ep_id: String, args: Dictionary = {}) -> void:
 	_go(with_tide(ep_id, [to[0], keep_view(to[1], args)], args))
 
 
-## The next battle opens in the picture of the last one: whoever won in 3D goes on in 3D (`args`: the results' own).
+## The next battle opens in the picture of the last one: whoever chose 2D for it goes on in 2D (`args`: the results' own).
 static func keep_view(to: Dictionary, args: Dictionary) -> Dictionary:
-	if str(args.get("view", "")) == "3d":
-		to["view"] = "3d"
+	if str(args.get("view", "")) in ["2d", "3d"]:
+		to["view"] = args["view"]
 	return to
 
 

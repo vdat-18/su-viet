@@ -4,6 +4,7 @@ extends Control
 ## Args: back (route, default "menu"), tab (one of TABS, default "text"; kept up to date, so a rebuild stays on it),
 ## _saved (set by this page before a rebuild: the new page shows the seal instead of the entrance).
 
+const ViewPref := preload("res://src/core/view_pref.gd")
 const SR := preload("res://src/ui/setting_row.gd")
 const QuizPanel := preload("res://src/ui/quiz_panel.gd")
 const Playtime := preload("res://src/core/playtime.gd")
@@ -250,7 +251,13 @@ func _tab_see() -> void:
 	_rows.add_child(calm)
 	var shake := _switch(Loc.t("set_shake"), "shake")
 	# fewer particles, no shake, no ambience (strings in transfer.json)
-	_switch(Transfer.text("set_low_fx"), "low_fx")
+	var deep := SR.switch(Loc.t("set_battle_3d"), ViewPref.on(), func(v: bool):
+		Save.set_v(ViewPref.KEY, v)
+		_saved())
+	deep.name = "Set_" + ViewPref.KEY
+	_rows.add_child(deep)
+	var light := _switch(Transfer.text("set_low_fx"), "low_fx")
+	light.toggled.connect(func(_v: bool): deep.set_pressed_no_signal(ViewPref.on()))  # light mode alone means 2D
 	var motion := _switch(Playtime.text("set_motion"), "motion", true)
 	calm.toggled.connect(func(v: bool):
 		Access.set_reduce_motion(v)  # also switches these two, or gives the player's own choice back

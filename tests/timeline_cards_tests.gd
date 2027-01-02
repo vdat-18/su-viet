@@ -195,7 +195,7 @@ func t_two_modes() -> Array:
 		var texts := {}
 		for b: Button in t._detail.find_children("*", "Button", true, false):
 			texts[b.text] = b
-		texts.erase(_loc.t("v3_try"))   # on the picture, where the battle has a 3D view (view3d_tests.gd)
+		texts.erase(_loc.t("v3_in_2d"))   # on the picture, where the battle has a 3D view (view3d_tests.gd)
 		var play: Button = texts.get(_loc.t("btn_story_play" if learn else "jr_play"))
 		var hear := t._detail.find_child("HearStory", true, false) as Button
 		if texts.size() != 4 or play == null or not texts.has(_loc.t("btn_watch")):

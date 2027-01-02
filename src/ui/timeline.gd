@@ -6,6 +6,7 @@ const LEARN := preload("res://src/core/learn.gd")
 const WORDS := preload("res://src/core/brief_words.gd")
 
 const Warmup := preload("res://src/core/warmup.gd")
+const ViewPref := preload("res://src/core/view_pref.gd")
 const Scenes := preload("res://src/view3d/scenes.gd")   # `button` in its scene file: a battle that may be tried in 3D
 var args: Dictionary = {}
 var _detail: PanelContainer
@@ -564,7 +565,7 @@ func _select(ep: Dictionary) -> void:
 		btns.add_child(more)
 		btns.add_child(UI.quiet(UI.button(Loc.t("btn_watch"), func(): Fx.goto("story", {"episode": ep["id"], "beats": "intro", "then": "watch"}), Vector2(150, 56))))
 		if Scenes.ready(str(ep["id"])):
-			var deep := _try_3d(ep)   # on the picture: a fifth button in the row would push the words away
+			var deep := _other_view(ep)   # on the picture: a fifth button in the row would push the words away
 			pic.add_child(deep)
 			deep.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE, 8)
 	else:
@@ -579,16 +580,26 @@ func _select(ep: Dictionary) -> void:
 		why.add_child(hint)
 		why.add_child(more)
 		if Scenes.ready(str(ep["id"])):   # a trial anyone may look at, before the battles leading up to it
-			why.add_child(_try_3d(ep))
+			why.add_child(_try_it(ep))
 		side.add_child(UI.well(why))
 	if not first:
 		UI.enter(hb, "fade")
 
 
-func _try_3d(ep: Dictionary) -> Button:
-	var b: Button = UI.button(Loc.t("v3_try"), func(): Fx.goto("run", {"episode": ep["id"], "view": "3d"}), Vector2(150, 56))
-	b.name = "Try3D"
-	Warmup.want_3d(Fx.main)
+## This battle once in the picture that is not the usual one (core/view_pref.gd).
+func _other_view(ep: Dictionary) -> Button:
+	var to := "2d" if ViewPref.on() else "3d"
+	var b: Button = UI.button(Loc.t("v3_in_" + to), func(): Fx.goto("run", {"episode": ep["id"], "view": to}), Vector2(110, 56))
+	b.name = "OtherView"
+	if to == "3d":
+		Warmup.want_3d(Fx.main)
+	return b
+
+
+## A look at a battle that is still locked.
+func _try_it(ep: Dictionary) -> Button:
+	var b: Button = UI.button(Loc.t("v3_try"), func(): Fx.goto("run", {"episode": ep["id"], "trial": true}), Vector2(150, 56))
+	b.name = "TryIt"
 	return b
 
 

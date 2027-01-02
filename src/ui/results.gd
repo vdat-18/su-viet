@@ -174,6 +174,8 @@ func _ready() -> void:
 	var again := {"episode": ep["id"]}
 	if args.has("view"):
 		again["view"] = args["view"]
+	if trial:
+		again["trial"] = true
 	var played := str(args.get("difficulty", ""))
 	if played != "" and played != Diff.current():  # started from a "try Hard" button: retry the same way
 		again["difficulty"] = played
@@ -810,6 +812,8 @@ func _goals_block(goals: Array, tips: Control) -> Control:
 			var run_args := {"episode": str(args.get("episode", "")), "difficulty": d}
 			if args.has("view"):
 				run_args["view"] = args["view"]
+			if args.has("trial"):
+				run_args["trial"] = true
 			row.add_child(UI.button(Loc.t("goal_btn_" + d), func(): Fx.goto("run", run_args), Vector2(150, 56)))
 	if tips != null:
 		tips.visible = false

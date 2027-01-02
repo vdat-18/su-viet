@@ -47,7 +47,7 @@ func _frames(n: int) -> void:
 
 func _battle(learn := false, episode := "ep11_bachdang938") -> Node:
 	load("res://src/core/learn.gd").set_on(learn)
-	_main._swap("run", {"episode": episode, "no_brief": true, "helper_asked": true, "difficulty": "normal"})
+	_main._swap("run", {"episode": episode, "view": "2d", "no_brief": true, "helper_asked": true, "difficulty": "normal"})
 	await _frames(3)
 	var r: Node = _main.current
 	r.set_process(false)

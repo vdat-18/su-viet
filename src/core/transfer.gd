@@ -47,7 +47,7 @@ const NEVER := ["lang", "bilingual", "music", "sfx", "voice", "shake", "assist",
 	"teacher_pin", "parent_pin", "proxy_url", "ai_enabled", "class_lesson", "class_nick", "class_results", "class_watch",
 	"teacher_lesson", "teacher_lesson_sel", "teacher_lesson_story", "teacher_import", "transfer_undo", "unlock_all",
 	"pt_limit", "pt_day", "pt_seconds", "hub_open", "hub_recent", "big_text", "text_scale", "high_contrast", "low_fx",
-	"auto_attack"]
+	"auto_attack", "battle_3d"]
 
 ## Per-game keys known to hold a {id: int} dictionary (a brand-new key may arrive as a dictionary only for these;
 ## any other new key must be a plain int). Found by reading how the screens use them.

@@ -21,7 +21,7 @@ const NUMBERS := [
 	"wm_quiz_best", "wm_quiz_runs", "wt_order_best", "wt_runs", "yld_runs", "yld_summits", "yld_top",
 ]
 const BOOLS := [
-	"ac_labels", "auto_attack", "banhchung_easy", "bc_relaxed", "bch_easy", "big_text", "brush_easy",
+	"ac_labels", "auto_attack", "battle_3d", "banhchung_easy", "bc_relaxed", "bch_easy", "big_text", "brush_easy",
 	"cb_marks", "cbt_assist", "cbt_seen_help", "cfw_on", "coop", "cou_easy", "cou_help_seen", "cwk_easy",
 	"det_easy", "ds_voice", "dyslexia", "env_assist", "env_seen_help", "erun_easy", "erun_short", "haptics",
 	"hc_assist", "hc_seen", "high_contrast", "hl_light", "hl_seen", "itd_slow", "kq_assist", "kq_seen_help",

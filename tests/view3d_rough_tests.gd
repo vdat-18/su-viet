@@ -90,10 +90,12 @@ func test_flat_trial(errs: Array) -> void:
 	var art: Node = root.get_node("ArtPack")
 	art.packs["view3d"] = {"name": "view3d", "file": "art_view3d.0000abcd.pck", "bytes": 1}
 	art.start(func(_file: String, done: Callable) -> void: done.call_deferred(false, ""), func(_p: String) -> bool: return false)
-	await main._swap("run", {"episode": "ep11_bachdang938", "view": "3d", "no_brief": true, "helper_asked": true})
+	await main._swap("run", {"episode": "ep11_bachdang938", "trial": true, "no_brief": true, "helper_asked": true})
 	var r: Node = main.current
 	if r.view3d != null:
 		errs.append("the pack was not away: this test tests nothing")
+	if r.args.has("view"):
+		errs.append("the missing pack is taken for a wish: %s" % [r.args["view"]])
 	if not r.trial:
 		errs.append("a locked battle opened in 2D for want of the 3D pack counts as a real one")
 	r._end_run(true)

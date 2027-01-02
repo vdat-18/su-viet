@@ -117,7 +117,7 @@ var boss_frac_left := -1.0    # health fraction of a boss that sailed away
 var cam_kick := Vector2.ZERO
 var swing_full := false
 var swing_r := 105.0
-var trial := false            # the 3D trial from a card that is still locked: played for itself, the story goes on where it was
+var trial := false            # a look at a battle whose card is still locked: played for itself, the story goes on where it was
 var view3d = null              # src/view3d/view3d.gd with args.view == "3d": the same battle drawn in 3D; null = the 2D picture
 var drops = null               # drops.gd: what the hero's kills leave on the ground
 var zero_in = null             # zero_in.gd: stones at a hero who stays in one place
@@ -610,7 +610,7 @@ func _build() -> void:
 			if str(a).begins_with("--weapon=") and WEAPONS.has(str(a).get_slice("=", 1)):
 				weapon = str(a).get_slice("=", 1)
 	stakes_left = _stake_cap()
-	trial = (str(args.get("view", "")) == "3d" or bool(args.get("trial", false))) and not endless and not short and not boss_only and not args.has("mutators") and not Data.is_unlocked(ep)
+	trial = bool(args.get("trial", false)) and not endless and not short and not boss_only and not args.has("mutators") and not Data.is_unlocked(ep)
 	if not short and not boss_only and not trial:
 		Save.set_v("runs", int(Save.get_v("runs", 0)) + 1)
 	if not tide_mode and not line_rule:
@@ -5956,8 +5956,8 @@ func _end_run(win: bool) -> void:
 		"boss_hp_frac": _boss_hp_frac(), "best_combo": best_combo, "perfect_dodges": perfect_dodges, "coop": coop != null,
 		"helper": helper, "bonus": bonus, "side": (side.title() if side != null and side.has_method("title") else ""), "formation": briefing_choice,
 		"learn": Learn.on(args), "third": Goals.third_star(third), "facts_kept": facts_kept}
-	if view3d != null or trial:
-		res["view"] = "3d"   # "again" on the results opens the same picture (or tries to, when its pack did not come)
+	if args.has("view"):
+		res["view"] = args["view"]   # "again" on the results opens the same picture
 	if trial:
 		res["trial"] = true
 	if bot:

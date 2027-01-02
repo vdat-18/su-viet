@@ -7,7 +7,8 @@ Tư liệu và phiếu dựng từng mô hình (nguồn sử, cỡ, màu): `docs
 ## Mở bản 3D
 | Cách | Ở đâu |
 |---|---|
-| Nút "Bản 3D (thử)" trên thẻ của trận có `"button": true` trong tệp cảnh (Dòng thời gian), cả khi thẻ còn khóa | mọi bản |
+| **Mặc định**: mọi trận có `"button": true` trong tệp cảnh mở bằng 3D (`src/core/view_pref.gd`, hỏi ở `main._swap`). Tắt ở Cài đặt, "Trận đánh 3D"; ai bật chế độ nhẹ mà chưa chọn thì vẫn 2D | mọi bản |
+| Nút "Chơi bản 2D" (hoặc 3D, khi 2D là mặc định) trên thẻ của Dòng thời gian: chỉ lần này, và các trận kế tiếp sau khi thắng. Thẻ còn khóa: "Chơi thử" (`trial`), thắng không mở bài | mọi bản |
 | `play/?3d=1` (938), `play/?3d=1&ep=ep20` (trận bất kỳ, kể cả chưa có nút) | trang thật lẫn localhost |
 | `Fx.goto("run", {"episode": "ep11_bachdang938", "view": "3d"})` | trong mã |
 | `?args=--scene=run,--ep=ep11_bachdang938,--nobrief,--view=3d` | chỉ localhost |

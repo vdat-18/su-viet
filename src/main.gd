@@ -170,6 +170,7 @@ const SCENES := {
 const Playtime := preload("res://src/core/playtime.gd")
 const Keymap := preload("res://src/core/keymap.gd")
 const Warmup := preload("res://src/core/warmup.gd")
+const ViewPref := preload("res://src/core/view_pref.gd")
 const Telex := preload("res://src/core/telex.gd")
 
 const Pal := preload("res://src/core/palette.gd")
@@ -250,7 +251,7 @@ func _ready() -> void:
 		start = "first_run"
 	if not forced and wants_3d(_query("3d")):   # play/?3d=1 on any host: straight into a 3D battle, &ep=ep08 picks one
 		start = "run"
-		_start_args = {"episode": battle_3d(_query("ep")), "view": "3d"}
+		_start_args = {"episode": battle_3d(_query("ep")), "view": "3d", "trial": true}   # of a battle that is still locked it is a look, not a lesson
 	get_window().size_changed.connect(func(): UI.fit_canvas(get_window(), not UI._wide_ok), CONNECT_DEFERRED)  # inside the signal, the engine puts its old margins back afterwards: a squeezed picture
 	add_child(Playtime.new())
 	if Telex.wanted():
@@ -351,6 +352,8 @@ func _args_from_cmdline() -> Dictionary:
 			out["model"] = a.substr(8)
 		elif a.begins_with("--act=") or a.begins_with("--turn="):  # ... doing this, seen from this side
 			out[a.substr(2).get_slice("=", 0)] = a.get_slice("=", 1)
+		elif a == "--scene=run" and not out.has("view"):  # dev: without --view=3d the 2D picture, whatever the settings say
+			out["view"] = "2d"
 		elif a == "--bot":  # dev: the test bot plays (web too)
 			out["bot"] = true
 		elif a == "--boss":  # dev: only the commander and his guard
@@ -396,6 +399,8 @@ func goto(scene: String, args: Dictionary = {}) -> void:
 func _reveal() -> void:
 	await get_tree().process_frame
 	_busy = false
+	if not _in_battle() and ViewPref.on():
+		Warmup.want_3d(self)   # web: the 3D picture gets ready while the player is still in the menus
 	await get_tree().process_frame
 	if _busy:
 		return  # already on the way to another screen
@@ -453,12 +458,13 @@ func _show_opening(words: Dictionary) -> void:
 ## Done at once, except for a screen that can build itself in parts (run.gd): under the cover that takes a few frames.
 func _swap(scene: String, args: Dictionary) -> void:
 	var flat := false  # asked for in 3D, opened in 2D
+	if scene == "run":
+		args = ViewPref.named(args)
 	if (scene == "model_room" or (scene == "run" and str(args.get("view", "")) == "3d")) and ArtPack.view3d_away():
 		_show_opening({"vi": "Đang tải cảnh 3D…", "en": "Loading the 3D view…"})
 		if not await ArtPack.fetch_view3d():   # no network: the same battle in 2D
 			args = args.duplicate()
-			args.erase("view")
-			args["trial"] = true   # of a card that is still locked it stays one: a win opens no lesson
+			args.erase("view")   # "again" on the results asks for the usual picture once more
 			flat = true
 		if fade.color.a < 1.0:   # a first screen without a cover: nobody takes the card off later
 			_opening.hide()

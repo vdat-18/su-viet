@@ -20,7 +20,7 @@ func _initialize() -> void:
 	var save: Node = root.get_node("Save")
 	var before := JSON.stringify(save.d)
 	for t: Callable in [test_pace, test_round_trip, test_camera_agrees, test_heading, test_models, test_mesh_faces_out, test_ships_break, test_off, test_opens, test_banks, test_water,
-			test_aim, test_camera_keeps_map, test_unit_falls, test_land_battle, test_closes, test_same_battle, test_card, test_entries, test_sweep, test_moments, test_trial]:
+			test_aim, test_camera_keeps_map, test_unit_falls, test_land_battle, test_closes, test_same_battle, test_card, test_entries, test_sweep, test_moments, test_default, test_trial]:
 		var errs: Array = []
 		await t.call(errs)
 		for m in errs:
@@ -400,7 +400,7 @@ func _record(view: String) -> Array:
 	return out
 
 
-## The trial button stands on the card of 938, locked or not, in both languages, and on no other card.
+## The card of an open battle has a button for the other picture, a locked one a trial, in both languages.
 func test_card(errs: Array) -> void:
 	var save: Node = root.get_node("Save")
 	var data: Node = root.get_node("Data")
@@ -420,7 +420,7 @@ func test_card(errs: Array) -> void:
 					t._select(ep)
 					for i in 3:
 						await process_frame
-					var b := t.find_child("Try3D", true, false) as Button
+					var b := t.find_child("OtherView" if data.is_unlocked(ep) else "TryIt", true, false) as Button
 					if (b != null) != load("res://src/view3d/scenes.gd").ready(str(ep["id"])):
 						errs.append("%s, unlocked %s: button %s" % [ep["id"], open_, b])
 					elif b != null and not Rect2(Vector2.ZERO, SIZE).encloses(b.get_global_rect()):
@@ -448,7 +448,22 @@ func test_entries(errs: Array) -> void:
 	await process_frame
 
 
-## A look at 3D from a locked card: a win there opens nothing, its results lead into the story, "again" stays in 3D.
+## Which picture a battle opens in when nobody says so.
+func test_default(errs: Array) -> void:
+	var P: GDScript = load("res://src/core/view_pref.gd")
+	for c: Array in [[{}, "3d"], [{"low_fx": true}, ""], [{"low_fx": true, "battle_3d": true}, "3d"], [{"battle_3d": false}, ""], [{"battle_3d": 7}, "3d"]]:
+		var got := str(P.named({"episode": EP11}, c[0]).get("view", ""))
+		if got != c[1]:
+			errs.append("%s opens '%s', not '%s'" % [c[0], got, c[1]])
+	if P.named({"episode": EP11, "view": "2d"}, {})["view"] != "2d" or P.named({"episode": "nope"}, {}).has("view"):
+		errs.append("a named picture or a battle without a scene")
+	var r := await _make_run(EP11, "3d")   # 3D is no trial by itself: a win counts
+	if r.trial:
+		errs.append("a battle in 3D by default is taken for a trial")
+	await _free(r)
+
+
+## A look at a battle whose card is locked: a win there opens nothing, its results lead into the story.
 func test_trial(errs: Array) -> void:
 	var save: Node = root.get_node("Save")
 	var data: Node = root.get_node("Data")
@@ -462,7 +477,7 @@ func test_trial(errs: Array) -> void:
 				if str(ep["id"]) == EP11:
 					break
 				save.d["done"][str(ep["id"])] = true
-		var r := await _make_run(EP11)
+		var r := await _make_run(EP11, "3d", {"trial": true})
 		if r.trial == open_:
 			errs.append("unlocked %s, trial %s" % [open_, r.trial])
 		var count := (save.d["done"] as Dictionary).size()
